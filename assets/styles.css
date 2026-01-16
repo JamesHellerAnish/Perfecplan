@@ -1,11 +1,9 @@
-/* Import Comic Neue font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
-/* Perfecplan Event Management - Custom Styles */
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Roboto:wght@400;700&display=swap');
 body {
     background-color: #ffecaa;
     color: #456c4d;
-    font-family: 'Comic Neue', 'Segoe UI', Arial, sans-serif !important;
+    font-family: 'Roboto', Arial, sans-serif;
 }
 .header-bg {
     background-color: #456c4d;
@@ -51,6 +49,10 @@ body {
     opacity: 0;
     animation: bannerFadeIn 1.2s ease forwards;
 }
+.banner-img.banner-dimmed {
+  filter: brightness(0.65) contrast(1.08);
+  transition: filter 0.4s;
+}
 @keyframes bannerFadeIn {
     from { opacity: 0; transform: scale(1.05); }
     to { opacity: 1; transform: scale(1); }
@@ -88,7 +90,6 @@ body {
     animation: slideInLeft 1.1s 0.3s cubic-bezier(.77,.2,.05,1) forwards;
 }
 .banner-heading-top {
-    font-family: 'Great Vibes', cursive !important;
     font-size: 1.6rem !important;
     font-weight: 400;
     letter-spacing: 1.5px;
@@ -97,6 +98,14 @@ body {
     background: none;
     text-align: center;
     margin-bottom: 0.5rem;
+}
+.banner-memorable-text {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.32);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2rem !important;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 @media (max-width: 768px) {
   .banner-heading-top {
@@ -124,7 +133,7 @@ body {
 .banner-btn:hover {
     background: rgb(0, 129, 105);
     color: #fff;
-    box-shadow: 0 4px 24px rgba(0,129,105,0.18);
+    box-shadow: 0 4px 24px rgba(37,211,102,0.18);
 }
 .whatsapp-icon {
     width: 2em;
@@ -149,6 +158,8 @@ body {
     padding-bottom: 10px;
     scrollbar-color: #e75480 #ffecaa;
     scrollbar-width: thin;
+    background: transparent !important;
+    padding: 2rem 0;
 }
 .card-slider::-webkit-scrollbar {
     height: 8px;
@@ -163,45 +174,76 @@ body {
 .event-card {
     position: relative;
     min-width: 270px;
-    height: 220px;
-    border: 2px solid #ffecaa;
+    /* Remove fixed height so card grows with content */
+    border: 2px solid #996A71;
     border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    box-shadow: 0 4px 16px rgba(102,50,58,0.10);
     background: #fff;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
+    justify-content: flex-start;
+    align-items: stretch;
     padding: 0;
 }
-.event-card .card-title {
-    color: #456c4d;
-    font-family: 'Comic Neue', 'Segoe UI', Arial, sans-serif !important;
+.event-card .card-img-top {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    background: #FFB5C0;
 }
-.event-card .card-text {
-    color: #e75480;
+.event-card .card-body {
+    padding: 1rem 1rem 0.7rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+}
+.event-card .card-title {
+    background: none;
+    color: #66323A;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 0.7rem;
+    display: inline-block;
+}
+.event-card .card-text.card-desc {
+    color: #66323A;
+    font-size: 0.93rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0 10px;
 }
 .event-card .card-label {
-    position: absolute;
-    left: 16px;
-    bottom: 16px;
-    z-index: 2;
-    background: #fff;
-    color: #23272a;
-    font-weight: 700;
-    font-size: 0.85rem;
-    border-radius: 12px;
-    padding: 5px 14px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-    border: none;
-    letter-spacing: 0.5px;
-    opacity: 0.95;
-    font-family: 'Comic Neue', 'Segoe UI', Arial, sans-serif !important;
+    display: none;
 }
 .whatsapp-section {
-    background: linear-gradient(90deg, #25d366 60%, #ffecaa 100%);
-    color: #23272a;
+    background: #fff;
+    color: #330F14;
+}
+.whatsapp-section p, .whatsapp-section .contact-details, .whatsapp-section .contact-btns, .whatsapp-section a, .whatsapp-section .chat-whatsapp-btn {
+    color: #FFB5C0;
+}
+.whatsapp-section .contact-details strong {
+    color: #996A71;
+}
+.whatsapp-section .contact-details span, .whatsapp-section .contact-btns span {
+    color: #66323A;
+}
+.whatsapp-section .chat-whatsapp-btn {
+    background: #FFB5C0;
+    color: #330F14;
+    border: none;
+}
+.whatsapp-section {
+    background: #ffecaa;
+    color: #25d366;
     padding: 48px 0 56px 0;
     text-align: center;
     border-radius: 32px;
@@ -215,7 +257,7 @@ body {
     font-size: 1.4rem;
     font-weight: 600;
     margin-bottom: 28px;
-    color: #23272a;
+    color: #25d366;
     text-shadow: 0 2px 8px rgba(255,255,255,0.10);
 }
 .whatsapp-btn {
@@ -249,13 +291,34 @@ body {
     padding: 40px 0;
     color: #456c4d;
 }
+.founder-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(51,15,20,0.08);
+  padding: 24px 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 .founder-img {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid gold;
-    margin-bottom: 16px;
+  width: 120px !important;
+  height: 120px !important;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid gold;
+  margin-bottom: 0 !important;
+}
+.founder-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e75480;
+  margin-bottom: 4px;
+}
+.founder-desc {
+  font-size: 1rem;
+  color: #23272a;
+  margin-top: 8px;
+  text-align: center;
 }
 .footer-bg {
     background: #456c4d;
@@ -271,7 +334,6 @@ body {
     color: gold;
 }
 .specialties-header {
-    font-family: 'Comic Neue', 'Segoe UI', Arial, sans-serif !important;
     font-size: 2.5rem;
     font-weight: 800;
     letter-spacing: 2px;
@@ -297,7 +359,7 @@ body {
     opacity: 0.7;
 }
 .slider-section.dark-theme {
-    background: linear-gradient(90deg, #23272a 70%, #343a40 100%);
+    background: linear-gradient(90deg, #FFB5C0 0%, #996A71 40%, #66323A 70%, #330F14 100%);
     color: #ffecaa;
     box-shadow: 0 4px 24px rgba(0,0,0,0.12);
 }
@@ -559,30 +621,18 @@ body {
     display: none !important;
 }
 .contact-section-alt {
-  background: #f8f9fa;
+  background: #fff;
   color: #23272a;
   padding: 40px 0 40px 0;
   text-align: center;
   border-radius: 18px;
   margin: 48px auto 0 auto;
 }
-.contact-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  max-width: 420px;
-  margin: 0 auto;
-  padding: 0 24px;
-  box-sizing: border-box;
-}
 .contact-content h3 {
-  margin: 0 0 10px 0;
-  font-size: 1.6rem;
+  color: #e75480;
+}
+.contact-card, .contact-content p, .contact-details, .contact-btns, .contact-details strong, .contact-details a {
   color: #23272a;
-  font-weight: 700;
-  letter-spacing: 1px;
 }
 .contact-details {
   margin-top: 10px;
@@ -607,11 +657,11 @@ body {
   width: 100%;
 }
 .chat-whatsapp-btn {
-  background: #25d366;
-  color: #fff;
+  background: #ffecaa;
+  color: #456c4d;
   border: none;
-  border-radius: 8px;
-  padding: 10px 22px;
+  border-radius: 16px;
+  padding: 5px 15px;
   font-size: 1rem;
   font-weight: 700;
   display: flex;
@@ -622,13 +672,71 @@ body {
   text-decoration: none;
 }
 .chat-whatsapp-btn:hover {
-  background: #128c7e;
-  color: #fff;
+  background: #ffe1a8;
+  color: #456c4d;
 }
 .chat-whatsapp-btn img {
   width: 22px;
   height: 22px;
   object-fit: contain;
+}
+.our-journey-section {
+  position: relative;
+}
+.our-journey-section .journey-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  margin-left: 40px;
+}
+.our-journey-section .journey-vertical-line {
+  display: none;
+}
+.our-journey-section .journey-step {
+  position: relative;
+  z-index: 2;
+  margin-left: -15px;
+}
+.our-journey-section .journey-icon {
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background: #FFB5C0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #330F14;
+  box-shadow: 0 2px 8px rgba(51,15,20,0.08);
+}
+.our-journey-section .journey-step[data-step="1"] .journey-icon { background: #FFB5C0; color: #330F14; }
+.our-journey-section .journey-step[data-step="2"] .journey-icon { background: #996A71; color: #FFB5C0; }
+.our-journey-section .journey-step[data-step="3"] .journey-icon { background: #66323A; color: #FFB5C0; }
+.our-journey-section .journey-step[data-step="4"] .journey-icon { background: #330F14; color: #FFB5C0; }
+
+/* Animation for filling the vertical line on scroll */
+.our-journey-section .journey-vertical-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to bottom, #66323A 0%, #330F14 100%);
+  transition: height 1s cubic-bezier(.77,.2,.05,1);
+  z-index: 2;
+}
+.our-journey-section .journey-vertical-line.filled::after {
+  height: 100%;
+}
+.our-journey-section .journey-desc {
+  font-size: 0.80rem;
+  line-height: 1.3;
 }
 @media (max-width: 768px) {
     .header-bg .container {
@@ -785,75 +893,35 @@ body {
     max-height: 320px;
   }
 }
-.contact-section-alt {
-  background: #f8f9fa;
-  color: #23272a;
-  padding: 40px 0 40px 0;
-  text-align: center;
-  border-radius: 18px;
-  margin: 48px auto 0 auto;
-}
-.contact-card {
+
+/* Sticky WhatsApp Button */
+.sticky-whatsapp-btn {
+  position: fixed;
+  right: 8px;
+  bottom: 24px;
+  z-index: 9999;
+  background: transparent;
+  color: transparent;
+  border-radius: 50%;
+  box-shadow: none;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  max-width: 420px;
-  margin: 0 auto;
-  padding: 0 24px;
-  box-sizing: border-box;
-}
-.contact-content h3 {
-  margin: 0 0 10px 0;
-  font-size: 1.6rem;
-  color: #23272a;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-.contact-details {
-  margin-top: 10px;
-  font-size: 1.08rem;
-  text-align: left;
-  width: 100%;
-}
-.contact-details a {
-  color: #e75480;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  font-size: 0;
   text-decoration: none;
-  font-weight: 600;
+  transition: box-shadow 0.2s;
 }
-.contact-details a:hover {
-  text-decoration: underline;
+.sticky-whatsapp-btn:hover {
+  background: transparent;
+  box-shadow: 0 0 0 4px rgba(37,211,102,0.18);
 }
-.contact-btns {
-  display: flex;
-  gap: 14px;
-  margin-top: 18px;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  width: 100%;
-}
-.chat-whatsapp-btn {
-  background: #25d366;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 22px;
-  font-size: 1rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
-  text-decoration: none;
-}
-.chat-whatsapp-btn:hover {
-  background: #128c7e;
-  color: #fff;
-}
-.chat-whatsapp-btn img {
-  width: 22px;
-  height: 22px;
+.sticky-whatsapp-btn .whatsapp-icon {
+  width: 56px;
+  height: 56px;
   object-fit: contain;
+  margin: 0;
+  display: block;
 }
