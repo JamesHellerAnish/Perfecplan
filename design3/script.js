@@ -3,40 +3,56 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+
+    // --- FAQ --- (Initialized first for reliability)
+    document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        });
+    });
+
     // --- Preloader ---
     window.addEventListener('load', () => {
-        setTimeout(() => document.getElementById('preloader').classList.add('loaded'), 1200);
+        const preloader = document.getElementById('preloader');
+        if (preloader) setTimeout(() => preloader.classList.add('loaded'), 1200);
     });
 
     // --- Navbar ---
     const navbar = document.getElementById('navbar');
     const btt = document.getElementById('btt');
 
-    window.addEventListener('scroll', () => {
-        const sy = window.scrollY;
-        navbar.classList.toggle('scrolled', sy > 60);
-        btt.classList.toggle('visible', sy > 500);
+    if (navbar && btt) {
+        window.addEventListener('scroll', () => {
+            const sy = window.scrollY;
+            navbar.classList.toggle('scrolled', sy > 60);
+            btt.classList.toggle('visible', sy > 500);
 
-        document.querySelectorAll('section[id]').forEach(sec => {
-            const top = sec.offsetTop - 120;
-            const link = document.querySelector(`.menu-link[href="#${sec.id}"]`);
-            if (link) link.classList.toggle('active', sy >= top && sy < top + sec.offsetHeight);
+            document.querySelectorAll('section[id]').forEach(sec => {
+                const top = sec.offsetTop - 120;
+                const link = document.querySelector(`.menu-link[href="#${sec.id}"]`);
+                if (link) link.classList.toggle('active', sy >= top && sy < top + sec.offsetHeight);
+            });
         });
-    });
 
-    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
 
     // --- Mobile nav ---
     const burger = document.getElementById('burger');
     const menu = document.getElementById('menu');
-    burger.addEventListener('click', () => {
-        burger.classList.toggle('active');
-        menu.classList.toggle('active');
-    });
-    menu.querySelectorAll('.menu-link').forEach(l => l.addEventListener('click', () => {
-        burger.classList.remove('active');
-        menu.classList.remove('active');
-    }));
+    if (burger && menu) {
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            menu.classList.toggle('active');
+        });
+        menu.querySelectorAll('.menu-link').forEach(l => l.addEventListener('click', () => {
+            burger.classList.remove('active');
+            menu.classList.remove('active');
+        }));
+    }
 
     // --- Scroll animations ---
     const revealObs = new IntersectionObserver((entries) => {
@@ -67,53 +83,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Reviews carousel ---
     const revTrack = document.getElementById('revTrack');
-    const revCards = document.querySelectorAll('.rev-card');
-    const revDots = document.getElementById('revDots');
     const revPrev = document.getElementById('revPrev');
     const revNext = document.getElementById('revNext');
-    let revIdx = 0;
+    const revDots = document.getElementById('revDots');
 
-    revCards.forEach((_, i) => {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goRev(i));
-        revDots.appendChild(dot);
-    });
+    if (revTrack && revDots && revPrev && revNext) {
+        const revCards = document.querySelectorAll('.rev-card');
+        let revIdx = 0;
 
-    function goRev(i) {
-        revIdx = i;
-        revTrack.style.transform = `translateX(-${i * 100}%)`;
-        revDots.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+        revCards.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goRev(i));
+            revDots.appendChild(dot);
+        });
+
+        function goRev(i) {
+            revIdx = i;
+            revTrack.style.transform = `translateX(-${i * 100}%)`;
+            revDots.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+        }
+        revPrev.addEventListener('click', () => goRev((revIdx - 1 + revCards.length) % revCards.length));
+        revNext.addEventListener('click', () => goRev((revIdx + 1) % revCards.length));
+        setInterval(() => goRev((revIdx + 1) % revCards.length), 6000);
     }
-    revPrev.addEventListener('click', () => goRev((revIdx - 1 + revCards.length) % revCards.length));
-    revNext.addEventListener('click', () => goRev((revIdx + 1) % revCards.length));
-    setInterval(() => goRev((revIdx + 1) % revCards.length), 6000);
 
     // --- Farmhouse carousel ---
     const fhTrack = document.getElementById('fhTrack');
-    const fhCards = document.querySelectorAll('.fh-card');
     const fhDots = document.getElementById('fhDots');
     const fhPrev = document.getElementById('fhPrev');
     const fhNext = document.getElementById('fhNext');
-    let fhIdx = 0;
 
-    fhCards.forEach((_, i) => {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goFH(i));
-        fhDots.appendChild(dot);
-    });
+    if (fhTrack && fhDots && fhPrev && fhNext) {
+        const fhCards = document.querySelectorAll('.fh-card');
+        let fhIdx = 0;
 
-    function goFH(i) {
-        fhIdx = i;
-        fhTrack.style.transform = `translateX(-${i * 100}%)`;
-        fhDots.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+        fhCards.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goFH(i));
+            fhDots.appendChild(dot);
+        });
+
+        function goFH(i) {
+            fhIdx = i;
+            fhTrack.style.transform = `translateX(-${i * 100}%)`;
+            fhDots.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+        }
+        fhPrev.addEventListener('click', () => goFH((fhIdx - 1 + fhCards.length) % fhCards.length));
+        fhNext.addEventListener('click', () => goFH((fhIdx + 1) % fhCards.length));
+        setInterval(() => goFH((fhIdx + 1) % fhCards.length), 5000);
     }
-    fhPrev.addEventListener('click', () => goFH((fhIdx - 1 + fhCards.length) % fhCards.length));
-    fhNext.addEventListener('click', () => goFH((fhIdx + 1) % fhCards.length));
-    setInterval(() => goFH((fhIdx + 1) % fhCards.length), 5000);
 
     // Touch support
     function addSwipe(el, prevBtn, nextBtn) {
@@ -125,31 +147,26 @@ document.addEventListener('DOMContentLoaded', () => {
             if (diff < -50) prevBtn.click();
         });
     }
-    addSwipe(document.getElementById('revCarousel'), revPrev, revNext);
-    addSwipe(document.getElementById('fhCarousel'), fhPrev, fhNext);
-
-    // --- FAQ ---
-    document.querySelectorAll('.faq-q').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item = btn.parentElement;
-            const wasActive = item.classList.contains('active');
-            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-            if (!wasActive) item.classList.add('active');
-        });
-    });
+    const revCarousel = document.getElementById('revCarousel');
+    if (revCarousel) addSwipe(revCarousel, revPrev, revNext);
+    const fhCarousel = document.getElementById('fhCarousel');
+    if (fhCarousel) addSwipe(fhCarousel, fhPrev, fhNext);
 
     // --- Contact form ---
-    document.getElementById('contactForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const btn = document.getElementById('cSubmit');
-        btn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
-        btn.style.background = '#25D366';
-        setTimeout(() => {
-            btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
-            btn.style.background = '';
-            e.target.reset();
-        }, 3000);
-    });
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const btn = document.getElementById('cSubmit');
+            btn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
+            btn.style.background = '#25D366';
+            setTimeout(() => {
+                btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        });
+    }
 
     // --- Smooth scroll ---
     document.querySelectorAll('a[href^="#"]').forEach(link => {

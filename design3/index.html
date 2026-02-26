@@ -13,7 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -35,15 +35,13 @@
     <nav id="navbar">
         <div class="nav-inner">
             <a href="#" class="logo">
-                <span class="logo-mark">❀</span>
-                <span class="logo-word">Perfec<em>plan</em></span>
+                <img src="assets/logo/perfecplan_logo.jpeg" alt="Perfecplan" class="logo-img">
             </a>
             <ul class="menu" id="menu">
                 <li><a href="#hero" class="menu-link active">Home</a></li>
                 <li><a href="#about" class="menu-link">About</a></li>
                 <li><a href="#services" class="menu-link">Services</a></li>
                 <li><a href="#gallery" class="menu-link">Gallery</a></li>
-                <li><a href="#reviews" class="menu-link">Reviews</a></li>
                 <li><a href="#team" class="menu-link">Team</a></li>
                 <li><a href="#faq" class="menu-link">FAQ</a></li>
                 <li><a href="#contact" class="menu-link menu-cta">Book a Call ✦</a></li>
@@ -58,7 +56,7 @@
     <section id="hero" class="hero-section">
         <div class="hero-bg">
             <video autoplay muted loop playsinline>
-                <source src="https://cdn.coverr.co/videos/coverr-flowers-close-up-1584/1080p.mp4" type="video/mp4">
+                <source src="assets/entry-grand-2.mp4" type="video/mp4">
             </video>
             <div class="hero-dim"></div>
             <div class="hero-floral-overlay"></div>
@@ -81,18 +79,33 @@
         </div>
     </section>
 
-    <!-- Upcoming Event Banner -->
+    <!-- Upcoming Event Banner — Holi & Pool Party -->
     <section id="banner" class="banner-section">
         <div class="wrap">
-            <div class="banner-card">
-                <div class="banner-deco">🌸</div>
-                <div class="banner-body">
-                    <span class="banner-chip">Upcoming Event</span>
-                    <h2>Grand Wedding Showcase 2026</h2>
-                    <p>Join us for an exclusive preview of the season's most stunning wedding trends.<br>March 15, 2026
-                        — The Imperial, New Delhi</p>
+            <div class="banner-card banner-card--event">
+                <div class="banner-img-wrap">
+                    <img src="assets/banner/holi-party.png" alt="Holi Party Celebration by Perfecplan">
+                    <div class="banner-img-overlay"></div>
                 </div>
-                <a href="#contact" class="btn-fill">Reserve Spot</a>
+                <div class="banner-content">
+                    <div class="banner-deco">🎨</div>
+                    <span class="banner-chip"><i class="fas fa-fire"></i> Now Open for Booking</span>
+                    <h2>Holi Party 2026 🌈</h2>
+                    <p>Celebrate the festival of colours with Perfecplan! We are now <strong>open for booking</strong>
+                        for an
+                        unforgettable Holi party experience — vibrant colours, music, dance & more.</p>
+                    <div class="banner-highlight">
+                        <i class="fas fa-swimming-pool"></i>
+                        <span><strong>Pool Party Venue</strong> also available — <em>4th February onwards</em></span>
+                    </div>
+                    <div class="banner-actions">
+                        <a href="#contact" class="btn-fill">Book Now <i class="fas fa-arrow-right"></i></a>
+                        <a href="https://wa.me/919910947123?text=Hi%20Perfecplan!%20I'd%20like%20to%20book%20for%20Holi%20party."
+                            class="btn-line banner-wa-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Us
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -220,212 +233,126 @@
                 <span class="label-sm">~ Our Portfolio ~</span>
                 <h2>Event <i>Gallery</i></h2>
             </div>
-            <div class="gallery-tabs reveal">
-                <button class="gt active" data-f="all">All</button>
-                <button class="gt" data-f="wedding">Wedding</button>
-                <button class="gt" data-f="birthday">Birthday</button>
-                <button class="gt" data-f="corporate">Corporate</button>
-            </div>
+
             <div class="gallery-grid">
-                <div class="g-item reveal" data-cat="wedding">
-                    <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&h=500&fit=crop"
-                        alt="Royal Wedding">
-                    <div class="g-hover"><span>Wedding</span>
-                        <h4>The Royal Affair</h4>
-                    </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-1.png" alt="Event Decor" loading="lazy">
                 </div>
-                <div class="g-item reveal" data-cat="corporate">
-                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&h=400&fit=crop"
-                        alt="Corporate Gala">
-                    <div class="g-hover"><span>Corporate</span>
-                        <h4>Tech Summit 2025</h4>
-                    </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-2.png" alt="Event Decor" loading="lazy">
                 </div>
-                <div class="g-item reveal" data-cat="birthday">
-                    <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=600&h=450&fit=crop"
-                        alt="Birthday Bash">
-                    <div class="g-hover"><span>Birthday</span>
-                        <h4>Golden Jubilee Bash</h4>
-                    </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-3.png" alt="Event Decor" loading="lazy">
                 </div>
-                <div class="g-item reveal" data-cat="wedding">
-                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=400&fit=crop"
-                        alt="Garden Wedding">
-                    <div class="g-hover"><span>Wedding</span>
-                        <h4>Garden of Dreams</h4>
-                    </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-4.png" alt="Event Decor" loading="lazy">
                 </div>
-                <div class="g-item reveal" data-cat="corporate">
-                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=600&h=500&fit=crop"
-                        alt="Brand Launch">
-                    <div class="g-hover"><span>Corporate</span>
-                        <h4>Luxe Brand Launch</h4>
-                    </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-5.jpeg" alt="Event Decor" loading="lazy">
                 </div>
-                <div class="g-item reveal" data-cat="birthday">
-                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&h=400&fit=crop"
-                        alt="Theme Party">
-                    <div class="g-hover"><span>Birthday</span>
-                        <h4>Enchanted Forest</h4>
-                    </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-6.jpeg" alt="Event Decor" loading="lazy">
+                </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-7.jpeg" alt="Event Decor" loading="lazy">
+                </div>
+                <div class="g-item reveal">
+                    <img src="assets/gallery/decor-8.jpeg" alt="Event Decor" loading="lazy">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials / Reviews -->
+    <!-- Testimonials / Reviews — MUTED (will add testimonials later) -->
+    <!--
     <section id="reviews" class="reviews-section sec">
-        <div class="wrap">
-            <div class="sec-head reveal">
-                <span class="label-sm">~ Client Love ~</span>
-                <h2>What They <i>Say</i></h2>
-            </div>
-            <div class="reviews-carousel" id="revCarousel">
-                <div class="rev-track" id="revTrack">
-                    <div class="rev-card">
-                        <div class="rev-top">
-                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ananya Kapoor">
-                            <div><strong>Ananya & Rohan Kapoor</strong><span>Wedding • Dec 2025</span></div>
-                        </div>
-                        <p>"Perfecplan transformed our wedding into an absolute fairy tale. Every detail was
-                            meticulously planned and the execution was flawless. Pragati and her team went above and
-                            beyond to make our special day truly magical."</p>
-                        <div class="rev-stars">★★★★★</div>
-                    </div>
-                    <div class="rev-card">
-                        <div class="rev-top">
-                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Vikram Mehta">
-                            <div><strong>Vikram Mehta</strong><span>Corporate • Oct 2025</span></div>
-                        </div>
-                        <p>"We hired Perfecplan for our company's annual gala and they exceeded every expectation. The
-                            venue setup was breathtaking, the coordination was seamless, and our guests were thoroughly
-                            impressed."</p>
-                        <div class="rev-stars">★★★★★</div>
-                    </div>
-                    <div class="rev-card">
-                        <div class="rev-top">
-                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya Bansal">
-                            <div><strong>Priya Bansal</strong><span>Birthday • Aug 2025</span></div>
-                        </div>
-                        <p>"My daughter's first birthday was made into an unforgettable experience by the Perfecplan
-                            team. The theme, decorations, and activities were all perfectly curated. Simply magical."
-                        </p>
-                        <div class="rev-stars">★★★★★</div>
-                    </div>
-                    <div class="rev-card">
-                        <div class="rev-top">
-                            <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Suresh Gupta">
-                            <div><strong>Suresh & Meena Gupta</strong><span>Anniversary • Jun 2025</span></div>
-                        </div>
-                        <p>"For our 25th anniversary, Perfecplan created the most beautiful celebration we could have
-                            imagined. The attention to detail was simply outstanding. A night we'll cherish forever."
-                        </p>
-                        <div class="rev-stars">★★★★★</div>
-                    </div>
-                </div>
-                <div class="rev-nav">
-                    <button id="revPrev"><i class="fas fa-arrow-left"></i></button>
-                    <div class="rev-dots" id="revDots"></div>
-                    <button id="revNext"><i class="fas fa-arrow-right"></i></button>
-                </div>
-            </div>
-        </div>
+        ...
     </section>
+    -->
 
-    <!-- Team -->
+    <!-- Team — Founder Only -->
     <section id="team" class="team-section sec">
         <div class="wrap">
             <div class="sec-head reveal">
-                <span class="label-sm">~ The People ~</span>
-                <h2>Meet The <i>Team</i></h2>
+                <span class="label-sm">~ The Visionary ~</span>
+                <h2>Meet The <i>Founder</i></h2>
             </div>
-            <div class="team-cards">
-                <div class="tm-card reveal" id="tm-founder">
-                    <div class="tm-photo">
-                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=520&fit=crop"
-                            alt="Pragati Sharma">
-                        <div class="tm-hover">
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <div class="founder-showcase">
+                <div class="founder-card reveal" id="tm-founder">
+                    <div class="founder-photo">
+                        <img src="assets/founder/pragati-sharma.jpeg" alt="Pragati Sharma — Founder & Lead Curator">
+                        <div class="founder-social">
+                            <a href="https://www.instagram.com/pragatiisharma999_?igsh=MTcyZjU2anAwMHczMw=="
+                                target="_blank" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
                         </div>
                     </div>
-                    <h3>Pragati Sharma</h3>
-                    <span>Founder & Lead Curator</span>
-                </div>
-                <div class="tm-card reveal" id="tm-creative">
-                    <div class="tm-photo">
-                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=520&fit=crop"
-                            alt="Neha Verma">
-                        <div class="tm-hover">
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        </div>
+                    <div class="founder-info">
+                        <h3>Pragati Sharma</h3>
+                        <span class="founder-role">Founder & Lead Curator</span>
+                        <p>With deep expertise in hosting celebration-style parties and events, Pragati is also a model
+                            and an aspiring actress. Yet her true passion and unwavering focus remains on curating
+                            unforgettable event experiences.</p>
+                        <a href="https://www.instagram.com/pragatiisharma999_?igsh=MTcyZjU2anAwMHczMw==" target="_blank"
+                            class="founder-ig-link">
+                            <i class="fab fa-instagram"></i> Follow on Instagram
+                        </a>
                     </div>
-                    <h3>Neha Verma</h3>
-                    <span>Creative Director</span>
-                </div>
-                <div class="tm-card reveal" id="tm-coordinator">
-                    <div class="tm-photo">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=520&fit=crop"
-                            alt="Arjun Malhotra">
-                        <div class="tm-hover">
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        </div>
-                    </div>
-                    <h3>Arjun Malhotra</h3>
-                    <span>Event Coordinator</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Also Check — Farmhouse -->
+    <!-- Also Check — Jade Garden Farmhouse -->
     <section id="farmhouse" class="farmhouse-section sec">
         <div class="wrap">
             <div class="sec-head reveal">
                 <span class="label-sm">~ Also Check ~</span>
-                <h2>Our Associated <i>Farmhouses</i></h2>
-                <p>Handpicked luxury venues for your celebrations</p>
+                <h2>Our Associated <i>Venue</i></h2>
+                <p>An exclusive luxury farmhouse for your celebrations</p>
             </div>
-            <div class="fh-carousel" id="fhCarousel">
-                <div class="fh-track" id="fhTrack">
-                    <div class="fh-card">
-                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&h=500&fit=crop"
-                            alt="Heritage Farmhouse">
-                        <div class="fh-info">
-                            <h4>The Grand Heritage Farmhouse</h4>
-                            <p><i class="fas fa-map-marker-alt"></i> Chattarpur, New Delhi</p>
-                        </div>
-                    </div>
-                    <div class="fh-card">
-                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&h=500&fit=crop"
-                            alt="Rose Valley">
-                        <div class="fh-info">
-                            <h4>Rose Valley Estate</h4>
-                            <p><i class="fas fa-map-marker-alt"></i> Gurugram, Haryana</p>
-                        </div>
-                    </div>
-                    <div class="fh-card">
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&h=500&fit=crop"
-                            alt="Sunset Meadows">
-                        <div class="fh-info">
-                            <h4>Sunset Meadows</h4>
-                            <p><i class="fas fa-map-marker-alt"></i> Faridabad, Haryana</p>
-                        </div>
-                    </div>
-                    <div class="fh-card">
-                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&h=500&fit=crop"
-                            alt="Orchid Villa">
-                        <div class="fh-info">
-                            <h4>The Orchid Villa</h4>
-                            <p><i class="fas fa-map-marker-alt"></i> Noida, UP</p>
-                        </div>
+            <div class="fh-showcase">
+                <!-- Hero image -->
+                <div class="fh-hero reveal">
+                    <img src="assets/farmhouse/photo-3.jpeg" alt="Jade Garden — Poolside Night View">
+                    <div class="fh-hero-overlay">
+                        <span class="fh-tag">Featured Venue</span>
+                        <h3>Jade Garden</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Delhi NCR, India</p>
                     </div>
                 </div>
-                <button class="fh-btn fh-p" id="fhPrev"><i class="fas fa-chevron-left"></i></button>
-                <button class="fh-btn fh-n" id="fhNext"><i class="fas fa-chevron-right"></i></button>
-                <div class="fh-dots" id="fhDots"></div>
+                <!-- Photo grid -->
+                <div class="fh-grid reveal">
+                    <div class="fh-grid-item">
+                        <img src="assets/farmhouse/photo-1.jpeg" alt="Jade Garden — Exterior & Pool">
+                        <div class="fh-grid-label">Poolside & Exterior</div>
+                    </div>
+                    <div class="fh-grid-item">
+                        <img src="assets/farmhouse/photo-2.jpeg" alt="Jade Garden — Grand Staircase">
+                        <div class="fh-grid-label">Grand Staircase</div>
+                    </div>
+                    <div class="fh-grid-item">
+                        <img src="assets/farmhouse/photo-4.jpeg" alt="Jade Garden — Lounge Interior">
+                        <div class="fh-grid-label">Luxury Lounge</div>
+                    </div>
+                </div>
+                <!-- Info bar -->
+                <div class="fh-info-bar reveal">
+                    <div class="fh-amenities">
+                        <span><i class="fas fa-swimming-pool"></i> Pool</span>
+                        <span><i class="fas fa-couch"></i> Lounge</span>
+                        <span><i class="fas fa-tree"></i> Garden</span>
+                        <span><i class="fas fa-parking"></i> Parking</span>
+                        <span><i class="fas fa-music"></i> DJ Setup</span>
+                    </div>
+                    <div class="fh-actions">
+                        <a href="https://share.google/MWBMm5aTvBN6uk7K6" target="_blank" class="btn-line fh-map-btn">
+                            <i class="fas fa-map-marker-alt"></i> View on Map
+                        </a>
+                        <a href="#contact" class="btn-fill">Inquire Now</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -573,7 +500,8 @@
         <div class="wrap">
             <div class="ft-top">
                 <div class="ft-about">
-                    <div class="logo"><span class="logo-mark">❀</span><span class="logo-word">Perfec<em>plan</em></span>
+                    <div class="logo"><img src="assets/logo/perfecplan_logo.jpeg" alt="Perfecplan"
+                            class="logo-img footer-logo-img">
                     </div>
                     <p>We Plan Your Vision. Premium event planning for those who expect the extraordinary.</p>
                     <div class="ft-social">
@@ -587,7 +515,7 @@
                 <div class="ft-links">
                     <h4>Quick Links</h4>
                     <a href="#about">About Us</a><a href="#services">Services</a>
-                    <a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+                    <a href="#gallery">Gallery</a><a href="#contact">Contact</a>
                 </div>
                 <div class="ft-links">
                     <h4>Services</h4>
@@ -617,7 +545,7 @@
     <!-- Back to top -->
     <button id="btt" class="btt-btn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 </body>
 
 </html>
