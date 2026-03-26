@@ -19,6 +19,15 @@
     --text-light: #9A8A82;
     --white: #FFFFFF;
     --gold: #C9A96E;
+    /* Subtle yellow & green accents */
+    --sage: #8BA888;
+    --sage-light: #E8F0E4;
+    --sage-soft: #A8C5A0;
+    --sage-deep: #6B8E68;
+    --marigold: #D4A843;
+    --marigold-light: #FFF8E1;
+    --marigold-soft: #E8C96A;
+    --marigold-deep: #B8922E;
     --shadow-soft: 0 4px 20px rgba(90, 74, 66, 0.06);
     --shadow-md: 0 10px 40px rgba(90, 74, 66, 0.08);
     --shadow-lg: 0 20px 60px rgba(90, 74, 66, 0.12);
@@ -78,7 +87,7 @@ ul {
     position: relative;
 }
 
-/* Floral Background Pattern */
+/* Floral Background Pattern — salmon + sage mixed */
 body::before {
     content: '';
     position: fixed;
@@ -89,7 +98,7 @@ body::before {
     pointer-events: none;
     z-index: 0;
     opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23FA8072'%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Ccircle cx='40' cy='28' r='4'/%3E%3Ccircle cx='40' cy='52' r='4'/%3E%3Ccircle cx='28' cy='40' r='4'/%3E%3Ccircle cx='52' cy='40' r='4'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Ccircle cx='48' cy='32' r='3'/%3E%3Ccircle cx='32' cy='48' r='3'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23FA8072'%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Ccircle cx='40' cy='28' r='4'/%3E%3Ccircle cx='40' cy='52' r='4'/%3E%3Ccircle cx='28' cy='40' r='4'/%3E%3Ccircle cx='52' cy='40' r='4'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Ccircle cx='48' cy='32' r='3'/%3E%3C/g%3E%3Cg fill='%238BA888'%3E%3Ccircle cx='120' cy='120' r='5'/%3E%3Ccircle cx='120' cy='108' r='3'/%3E%3Ccircle cx='120' cy='132' r='3'/%3E%3Ccircle cx='108' cy='120' r='3'/%3E%3Ccircle cx='132' cy='120' r='3'/%3E%3C/g%3E%3Cg fill='%23D4A843'%3E%3Ccircle cx='40' cy='120' r='3'/%3E%3Ccircle cx='120' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* -- Preloader -- */
@@ -565,7 +574,7 @@ body::before {
 .banner-chip {
     display: inline-block;
     padding: 4px 14px;
-    background: var(--salmon);
+    background: linear-gradient(135deg, var(--salmon), var(--marigold));
     color: var(--white);
     border-radius: 20px;
     font-size: 0.78rem;
@@ -786,10 +795,26 @@ body::before {
     color: var(--salmon);
 }
 
+.about-pills span:nth-child(2) i {
+    color: var(--sage);
+}
+
+.about-pills span:nth-child(4) i {
+    color: var(--marigold);
+}
+
 .about-pills span:hover {
     background: var(--salmon);
     color: var(--white);
     transform: translateY(-2px);
+}
+
+.about-pills span:nth-child(2):hover {
+    background: var(--sage);
+}
+
+.about-pills span:nth-child(4):hover {
+    background: var(--marigold);
 }
 
 .about-pills span:hover i {
@@ -853,6 +878,22 @@ body::before {
     justify-content: center;
     font-size: 1rem;
     box-shadow: 0 4px 12px rgba(250, 128, 114, 0.3);
+}
+
+/* Alternating badge colors — green & yellow */
+#srv-birthday .srv-badge {
+    background: var(--sage);
+    box-shadow: 0 4px 12px rgba(139, 168, 136, 0.3);
+}
+
+#srv-corporate .srv-badge {
+    background: var(--marigold);
+    box-shadow: 0 4px 12px rgba(212, 168, 67, 0.3);
+}
+
+#srv-festival .srv-badge {
+    background: var(--sage-deep);
+    box-shadow: 0 4px 12px rgba(107, 142, 104, 0.3);
 }
 
 .srv-body {
@@ -965,6 +1006,14 @@ body::before {
     font-weight: 600;
 }
 
+.g-item[data-cat="corporate"] .g-hover span {
+    color: var(--marigold-soft);
+}
+
+.g-item[data-cat="birthday"] .g-hover span {
+    color: var(--sage-soft);
+}
+
 .g-hover h4 {
     font-family: var(--font-display);
     color: var(--white);
@@ -1039,7 +1088,7 @@ body::before {
 }
 
 .rev-stars {
-    color: var(--salmon);
+    color: var(--marigold);
     font-size: 1rem;
     letter-spacing: 3px;
 }
@@ -1201,14 +1250,7 @@ body::before {
     background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
     color: var(--white);
     font-size: 0.85rem;
-    font-weight: 600;
-    transition: var(--transition);
-    box-shadow: 0 4px 12px rgba(220, 39, 67, 0.3);
-}
-
-.founder-ig-link:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(220, 39, 67, 0.4);
+    font-weight: 500;
 }
 
 #tm-creative span {
@@ -1287,7 +1329,7 @@ body::before {
 }
 
 .fh-info i {
-    color: var(--salmon-soft);
+    color: var(--sage-soft);
     margin-right: 6px;
 }
 
@@ -1747,7 +1789,7 @@ body::before {
 }
 
 .ft-links p i {
-    color: var(--accent-green);
+    color: var(--salmon);
 }
 
 .ft-links p:nth-child(2) i {
