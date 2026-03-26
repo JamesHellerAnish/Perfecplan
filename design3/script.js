@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Floating petals animation ---
     function createPetal() {
         const petal = document.createElement('div');
-        petal.innerHTML = ['🌸', '✿', '❀', '🌺', '💮'][Math.floor(Math.random() * 5)];
+        petal.innerHTML = ['🌸', '✿', '❀', '🌺', '💮', '🍃', '🌿', '🌼', '✦'][Math.floor(Math.random() * 9)];
         petal.style.cssText = `
             position: fixed; top: -40px; font-size: ${Math.random() * 20 + 14}px;
             left: ${Math.random() * 100}vw; pointer-events: none; z-index: 1;
