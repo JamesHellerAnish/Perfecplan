@@ -44,6 +44,7 @@
                 <li><a href="#gallery" class="menu-link">Gallery</a></li>
                 <li><a href="#team" class="menu-link">Team</a></li>
                 <li><a href="#faq" class="menu-link">FAQ</a></li>
+                <li><a href="#estimator" class="menu-link">Estimator</a></li>
                 <li><a href="#contact" class="menu-link menu-cta">Book a Call ✦</a></li>
             </ul>
             <button class="burger" id="burger" aria-label="Toggle menu">
@@ -414,6 +415,242 @@
                         <div class="faq-a">
                             <p>2nd-generation expertise, deeply personal touch, premium vendor network, and a passion
                                 for Indian celebrations that sets us apart.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Cost Estimator -->
+    <section id="estimator" class="estimator-section sec">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="label-sm">~ Plan Smart ~</span>
+                <h2>Event Cost <i>Estimator</i></h2>
+                <p>Upload a reference image of your dream event and get an instant budget estimate</p>
+            </div>
+
+            <!-- ===== PHASE 1: Image Upload Zone ===== -->
+            <div class="est-upload-section reveal">
+                <div class="est-upload-zone" id="estUploadZone">
+                    <input type="file" id="estFileInput" accept="image/*" multiple hidden>
+                    <div class="est-upload-content" id="estUploadContent">
+                        <div class="est-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Drop your reference images here</h3>
+                        <p>or <button type="button" class="est-browse-btn" id="estBrowseBtn">browse files</button> (up to 3 images)</p>
+                        <span class="est-upload-hint"><i class="fas fa-info-circle"></i> Upload photos of events you love — we'll analyze the style and estimate costs instantly</span>
+                    </div>
+                    <!-- Analyzing overlay -->
+                    <div class="est-analyzing" id="estAnalyzing">
+                        <div class="est-analyzing-inner">
+                            <div class="est-analyzing-spinner"></div>
+                            <h4>Analyzing your vision…</h4>
+                            <p>Detecting event style, decor level & more</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Thumbnail Strip -->
+                <div class="est-thumbnails" id="estThumbnails"></div>
+                <!-- Analysis Tags (shown after analysis) -->
+                <div class="est-detected-tags" id="estDetectedTags"></div>
+            </div>
+
+            <!-- ===== PHASE 2: Controls + Results ===== -->
+            <div class="est-layout" id="estLayout">
+                <!-- Form -->
+                <div class="est-form-wrap reveal">
+                    <div class="est-form-header">
+                        <h3><i class="fas fa-sliders-h"></i> Customize Your Estimate</h3>
+                        <p>Adjust any option below — the estimate updates live</p>
+                    </div>
+                    <form id="estimatorForm" class="est-form">
+                        <div class="est-form-grid">
+                            <!-- Event Type -->
+                            <div class="fg">
+                                <label for="estEvent">Event Type</label>
+                                <select id="estEvent">
+                                    <option value="" disabled selected>Select event type</option>
+                                    <option value="birthday">🎂 Birthday</option>
+                                    <option value="anniversary">💝 Anniversary</option>
+                                    <option value="corporate">🏢 Corporate</option>
+                                    <option value="festival">🎉 Festival / Holi / Pool Party</option>
+                                </select>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="fg">
+                                <label for="estLocation">Location</label>
+                                <select id="estLocation">
+                                    <option value="" disabled selected>Select area</option>
+                                    <option value="south_delhi">South Delhi</option>
+                                    <option value="noida">Noida</option>
+                                    <option value="gurgaon">Gurgaon</option>
+                                    <option value="faridabad">Faridabad</option>
+                                    <option value="ghaziabad">Ghaziabad</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Venue Type -->
+                            <div class="fg">
+                                <label for="estVenue">Venue Type</label>
+                                <select id="estVenue">
+                                    <option value="" disabled selected>Select venue</option>
+                                    <option value="farmhouse">🏡 Farmhouse</option>
+                                    <option value="banquet">🏛️ Banquet Hall</option>
+                                    <option value="outdoor">🌳 Outdoor / Lawn</option>
+                                    <option value="own_venue">🏠 Own Venue</option>
+                                </select>
+                            </div>
+
+                            <!-- Food Type -->
+                            <div class="fg">
+                                <label for="estFood">Food Type</label>
+                                <select id="estFood">
+                                    <option value="" disabled selected>Select food</option>
+                                    <option value="veg">🥗 Vegetarian</option>
+                                    <option value="nonveg">🍗 Non-Vegetarian</option>
+                                    <option value="multi_cuisine">🍽️ Multi-Cuisine</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Guest Count Slider -->
+                        <div class="est-slider-wrap">
+                            <label for="estGuests">Number of Guests</label>
+                            <div class="est-slider-row">
+                                <input type="range" id="estGuests" min="50" max="2000" value="200" step="10">
+                                <span class="est-guest-val" id="estGuestVal">200</span>
+                            </div>
+                            <div class="est-slider-labels">
+                                <span>50</span>
+                                <span>500</span>
+                                <span>1000</span>
+                                <span>2000</span>
+                            </div>
+                        </div>
+
+                        <!-- Decor Level -->
+                        <div class="est-decor-wrap">
+                            <label>Decor Level</label>
+                            <div class="est-decor-cards">
+                                <label class="est-decor-card">
+                                    <input type="radio" name="decorLevel" value="standard" checked>
+                                    <div class="est-decor-inner">
+                                        <i class="fas fa-leaf"></i>
+                                        <strong>Standard</strong>
+                                        <span>Elegant basics</span>
+                                    </div>
+                                </label>
+                                <label class="est-decor-card">
+                                    <input type="radio" name="decorLevel" value="premium">
+                                    <div class="est-decor-inner">
+                                        <i class="fas fa-gem"></i>
+                                        <strong>Premium</strong>
+                                        <span>Luxe & detailed</span>
+                                    </div>
+                                </label>
+                                <label class="est-decor-card">
+                                    <input type="radio" name="decorLevel" value="luxury">
+                                    <div class="est-decor-inner">
+                                        <i class="fas fa-crown"></i>
+                                        <strong>Luxury</strong>
+                                        <span>Grand & lavish</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Toggles -->
+                        <div class="est-toggles">
+                            <div class="est-toggle">
+                                <span><i class="fas fa-wine-glass-alt"></i> Alcohol</span>
+                                <label class="est-switch">
+                                    <input type="checkbox" id="estAlcohol">
+                                    <span class="est-slider-toggle"></span>
+                                </label>
+                            </div>
+                            <div class="est-toggle">
+                                <span><i class="fas fa-music"></i> DJ / Entertainment</span>
+                                <label class="est-switch">
+                                    <input type="checkbox" id="estDJ" checked>
+                                    <span class="est-slider-toggle"></span>
+                                </label>
+                            </div>
+                            <div class="est-toggle">
+                                <span><i class="fas fa-camera"></i> Photography & Video</span>
+                                <label class="est-switch">
+                                    <input type="checkbox" id="estPhoto" checked>
+                                    <span class="est-slider-toggle"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Duration -->
+                        <div class="est-duration-wrap">
+                            <label for="estDuration">Event Duration</label>
+                            <div class="est-duration-btns">
+                                <button type="button" class="est-dur-btn active" data-days="1">1 Day</button>
+                                <button type="button" class="est-dur-btn" data-days="2">2 Days</button>
+                                <button type="button" class="est-dur-btn" data-days="3">3 Days</button>
+                                <button type="button" class="est-dur-btn" data-days="5">5 Days</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-fill full est-submit-btn" id="estSubmitBtn">
+                            <i class="fas fa-calculator"></i> Get Instant Estimate
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class="est-results-wrap reveal" id="estResultsWrap">
+                    <div class="est-results-placeholder" id="estPlaceholder">
+                        <div class="est-placeholder-icon">✦</div>
+                        <h3>Your Estimate Awaits</h3>
+                        <p>Upload a reference image above or fill in the details to see a detailed cost breakdown for your event.</p>
+                    </div>
+
+                    <div class="est-results" id="estResults" style="display:none;">
+                        <div class="est-total-card">
+                            <span class="est-total-label">Estimated Total</span>
+                            <div class="est-total-amount">
+                                <span class="est-currency">₹</span>
+                                <span class="est-total-num" id="estTotalNum">0</span>
+                            </div>
+                            <span class="est-total-note">*Approximate estimate based on current market rates</span>
+                            <div class="est-live-badge" id="estLiveBadge" style="display:none;">
+                                <span class="est-live-dot"></span> LIVE
+                            </div>
+                        </div>
+
+                        <div class="est-breakdown" id="estBreakdown">
+                            <!-- JS-populated breakdown items -->
+                        </div>
+
+                        <button type="button" class="btn-fill full est-ai-btn" id="estAiBtn">
+                            <i class="fas fa-magic"></i> Refine with AI ✨
+                        </button>
+
+                        <div class="est-ai-result" id="estAiResult" style="display:none;">
+                            <div class="est-ai-header">
+                                <i class="fas fa-robot"></i>
+                                <span>AI-Powered Detailed Analysis</span>
+                            </div>
+                            <div class="est-ai-content" id="estAiContent">
+                                <!-- AI response rendered here -->
+                            </div>
+                        </div>
+
+                        <div class="est-cta-row">
+                            <a href="#contact" class="btn-fill">Plan My Event <i class="fas fa-arrow-right"></i></a>
+                            <a href="https://wa.me/919910947123?text=Hi%20Perfecplan!%20I%20used%20your%20cost%20estimator%20and%20want%20to%20discuss%20my%20event."
+                                class="btn-line est-wa-link" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Discuss on WhatsApp
+                            </a>
                         </div>
                     </div>
                 </div>

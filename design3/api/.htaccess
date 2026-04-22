@@ -1,0 +1,13 @@
+# Protect config and pricing files from direct browser access
+<Files "config.php">
+    Require all denied
+</Files>
+
+<Files "pricing.json">
+    Require all denied
+</Files>
+
+# Allow estimate.php to be accessed via POST only
+<Files "estimate.php">
+    Require all granted
+</Files>
