@@ -14,6 +14,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- Venue Tabs ---
+    const venueTabs = document.querySelectorAll('.venue-tab-btn');
+    const venuePanels = document.querySelectorAll('.venue-panel');
+    if (venueTabs.length > 0) {
+        venueTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetVenue = tab.dataset.venue;
+                venueTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                venuePanels.forEach(panel => {
+                    if (panel.id === `venue-${targetVenue}`) {
+                        panel.classList.add('active');
+                    } else {
+                        panel.classList.remove('active');
+                    }
+                });
+            });
+        });
+    }
+
     // --- Preloader ---
     window.addEventListener('load', () => {
         const preloader = document.getElementById('preloader');
@@ -155,16 +175,66 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Contact form ---
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
-        contactForm.addEventListener('submit', e => {
+        contactForm.addEventListener('submit', async e => {
             e.preventDefault();
             const btn = document.getElementById('cSubmit');
-            btn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
-            btn.style.background = '#25D366';
-            setTimeout(() => {
-                btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
-                btn.style.background = '';
-                e.target.reset();
-            }, 3000);
+            const respBox = document.getElementById('cResponseMsg');
+            const originalBtnHtml = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+            if (respBox) {
+                respBox.style.display = 'none';
+                respBox.className = 'c-response-msg';
+            }
+
+            try {
+                const formData = new FormData(contactForm);
+                const response = await fetch('send-mail.php', {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
+                    btn.style.background = '#25D366';
+                    
+                    if (respBox) {
+                        respBox.style.display = 'block';
+                        respBox.style.background = '#E8F5E9';
+                        respBox.style.color = '#2E7D32';
+                        respBox.style.border = '1px solid #C8E6C9';
+                        respBox.innerHTML = result.message || 'Thank you! Your message has been sent successfully.';
+                    }
+
+                    contactForm.reset();
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalBtnHtml;
+                        btn.style.background = '';
+                        btn.disabled = false;
+                    }, 4000);
+                } else {
+                    throw new Error(result.message || 'Failed to send message. Please try again.');
+                }
+            } catch (err) {
+                btn.innerHTML = originalBtnHtml;
+                btn.disabled = false;
+
+                if (respBox) {
+                    respBox.style.display = 'block';
+                    respBox.style.background = '#FFEBEE';
+                    respBox.style.color = '#C62828';
+                    respBox.style.border = '1px solid #FFCDD2';
+                    respBox.innerHTML = err.message || 'Something went wrong. Please check your connection and try again.';
+                }
+            }
         });
     }
 

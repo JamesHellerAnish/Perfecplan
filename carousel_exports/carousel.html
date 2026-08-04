@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080">
+    <title>Perfecplan Instagram Carousel</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           INSTAGRAM CAROUSEL — 1080×1440 (3:4)
+           Brand: Perfecplan Floral Opulence
+           ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 80px;
+            padding: 60px 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* ── Each slide is a fixed 1080×1440 card ── */
+        .slide {
+            width: 1080px;
+            height: 1440px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Slide label (for export clarity) ── */
+        .slide::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -40px;
+            left: 0;
+            color: #666;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        /* ── Gradient Backgrounds ── */
+        .slide-1 {
+            background: linear-gradient(175deg, #2B1B17 0%, #3D2520 30%, #4A2F28 60%, #2B1B17 100%);
+        }
+        .slide-2 {
+            background: linear-gradient(175deg, #1B2B24 0%, #203D2C 30%, #284A33 60%, #1B2B24 100%);
+        }
+        .slide-3 {
+            background: linear-gradient(175deg, #2B1B2B 0%, #3D2040 30%, #4A284A 60%, #2B1B2B 100%);
+        }
+        .slide-4 {
+            background: linear-gradient(175deg, #2B2517 0%, #3D3420 30%, #4A3F28 60%, #2B2517 100%);
+        }
+
+        /* ── Decorative floral pattern overlay ── */
+        .slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23FA8072'%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Ccircle cx='40' cy='28' r='4'/%3E%3Ccircle cx='40' cy='52' r='4'/%3E%3Ccircle cx='28' cy='40' r='4'/%3E%3Ccircle cx='52' cy='40' r='4'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Ccircle cx='48' cy='32' r='3'/%3E%3C/g%3E%3Cg fill='%238BA888'%3E%3Ccircle cx='120' cy='120' r='5'/%3E%3Ccircle cx='120' cy='108' r='3'/%3E%3Ccircle cx='120' cy='132' r='3'/%3E%3Ccircle cx='108' cy='120' r='3'/%3E%3Ccircle cx='132' cy='120' r='3'/%3E%3C/g%3E%3Cg fill='%23D4A843'%3E%3Ccircle cx='40' cy='120' r='3'/%3E%3Ccircle cx='120' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* ── Content area (above the image) ── */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 70px 72px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ── Slide Number Badge ── */
+        .slide-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .slide-number span {
+            display: inline-block;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FA8072, #D65D50);
+            color: #fff;
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(250, 128, 114, 0.4);
+        }
+
+        .slide-number em {
+            font-style: normal;
+            font-size: 18px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            font-weight: 600;
+        }
+
+        /* ── The quote / person talking ── */
+        .quote-block {
+            background: rgba(255, 255, 255, 0.07);
+            border-left: 5px solid #FA8072;
+            border-radius: 0 20px 20px 0;
+            padding: 28px 36px;
+            margin-bottom: 28px;
+        }
+
+        .quote-block .emoji {
+            font-size: 36px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .quote-block p {
+            font-size: 34px;
+            color: #fff;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: -0.3px;
+        }
+
+        /* ── Chowder reaction line ── */
+        .reaction {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-left: 8px;
+        }
+
+        .reaction .emoji {
+            font-size: 36px;
+        }
+
+        .reaction p {
+            font-size: 26px;
+            color: rgba(255, 255, 255, 0.45);
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* ── The reality paragraph ── */
+        .reality {
+            padding: 0 8px;
+        }
+
+        .reality p {
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.55;
+            font-weight: 500;
+        }
+
+        .reality p strong {
+            color: #FA8072;
+            font-weight: 700;
+        }
+
+        /* ── Slide 4 CTA Specific ── */
+        .cta-yes {
+            font-family: 'DM Serif Display', serif;
+            font-size: 56px;
+            color: #FA8072;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .cta-text {
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.6;
+            font-weight: 500;
+            margin-bottom: 36px;
+        }
+
+        .cta-text strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .cta-dm {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #FA8072, #D65D50);
+            color: #fff;
+            padding: 22px 44px;
+            border-radius: 60px;
+            font-size: 26px;
+            font-weight: 700;
+            box-shadow: 0 8px 32px rgba(250, 128, 114, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .cta-dm .dm-emoji {
+            font-size: 30px;
+        }
+
+        /* ── Logo watermark ── */
+        .logo-watermark {
+            position: absolute;
+            top: 28px;
+            right: 36px;
+            z-index: 5;
+            opacity: 0.7;
+        }
+
+        .logo-watermark img {
+            height: 72px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        /* ── Chowder image area at the bottom ── */
+        .image-area {
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        /* Gradient fade from slide bg into image */
+        .image-area::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .slide-1 .image-area::before {
+            background: linear-gradient(to bottom, transparent, #2B1B17);
+        }
+        .slide-2 .image-area::before {
+            background: linear-gradient(to bottom, transparent, #1B2B24);
+        }
+        .slide-3 .image-area::before {
+            background: linear-gradient(to bottom, transparent, #2B1B2B);
+        }
+        .slide-4 .image-area::before {
+            background: linear-gradient(to bottom, transparent, #2B2517);
+        }
+
+        .image-area img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ── Divider decoration between slides ── */
+        .slide-divider {
+            width: 1080px;
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .slide-divider::before,
+        .slide-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 35%;
+            height: 1px;
+            background: #444;
+        }
+
+        .slide-divider::before { left: 0; }
+        .slide-divider::after { right: 0; }
+
+        /* ── Decorative corner elements ── */
+        .corner-deco {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.08;
+        }
+
+        .corner-deco.top-left {
+            top: 20px;
+            left: 20px;
+            width: 160px;
+            height: 160px;
+            border-top: 3px solid #FA8072;
+            border-left: 3px solid #FA8072;
+            border-radius: 20px 0 0 0;
+        }
+
+        .corner-deco.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            width: 160px;
+            height: 160px;
+            border-bottom: 3px solid #FA8072;
+            border-right: 3px solid #FA8072;
+            border-radius: 0 0 20px 0;
+        }
+
+        /* ── Carousel dot indicators ── */
+        .dots {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .dots span.active {
+            background: #FA8072;
+            width: 28px;
+            border-radius: 6px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ======================= SLIDE 1 — The Overconfidence ======================= -->
+    <div class="slide slide-1" data-label="Slide 1 of 4">
+        <div class="corner-deco top-left"></div>
+        <div class="corner-deco bottom-right"></div>
+
+        <div class="logo-watermark">
+            <img src="Logo_final.jpeg" alt="Perfecplan">
+        </div>
+
+        <div class="slide-content">
+            <div class="slide-number">
+                <span>1</span>
+                <em>The Overconfidence</em>
+            </div>
+
+            <div class="quote-block">
+                <span class="emoji">🙋‍♀️</span>
+                <p>"I don't need an event planner. I have Pinterest and a group chat."</p>
+            </div>
+
+            <div class="reality">
+                <p>The decorator bailed. The caterer sent the <strong>wrong food</strong>. The group chat went <strong>silent</strong>. You're crying in the parking lot in a lehenga.</p>
+            </div>
+        </div>
+
+        <div class="image-area">
+            <img src="chowder_no_watermark.jpg" alt="Chowder disappointed stare">
+        </div>
+    </div>
+
+    <div class="slide-divider">✦ ✦ ✦</div>
+
+    <!-- ======================= SLIDE 2 — The Budget ======================= -->
+    <div class="slide slide-2" data-label="Slide 2 of 4">
+        <div class="corner-deco top-left"></div>
+        <div class="corner-deco bottom-right"></div>
+
+        <div class="logo-watermark">
+            <img src="Logo_final.jpeg" alt="Perfecplan">
+        </div>
+
+        <div class="slide-content">
+            <div class="slide-number">
+                <span>2</span>
+                <em>The Budget</em>
+            </div>
+
+            <div class="quote-block">
+                <span class="emoji">🙋‍♀️</span>
+                <p>"We'll save so much money doing it ourselves!"</p>
+            </div>
+
+            <div class="reality">
+                <p>Last minute tent rental. <strong>Emergency flowers</strong>. Extra chairs nobody ordered. Overtime for everything. Congrats, you spent <strong>double</strong> and got <strong>half</strong>.</p>
+            </div>
+        </div>
+
+        <div class="image-area">
+            <img src="chowder_no_watermark.jpg" alt="Chowder disappointed stare">
+        </div>
+    </div>
+
+    <div class="slide-divider">✦ ✦ ✦</div>
+
+    <!-- ======================= SLIDE 3 — The Day Of ======================= -->
+    <div class="slide slide-3" data-label="Slide 3 of 4">
+        <div class="corner-deco top-left"></div>
+        <div class="corner-deco bottom-right"></div>
+
+        <div class="logo-watermark">
+            <img src="Logo_final.jpeg" alt="Perfecplan">
+        </div>
+
+        <div class="slide-content">
+            <div class="slide-number">
+                <span>3</span>
+                <em>The Day Of</em>
+            </div>
+
+            <div class="quote-block">
+                <span class="emoji">🙋‍♀️</span>
+                <p>"It's MY party. I just want to have fun!"</p>
+            </div>
+
+            <div class="reality">
+                <p>You haven't eaten. You've taken <strong>zero photos</strong>. You've had <strong>11 calls</strong> from the DJ, the caterer & your mum. You haven't <strong>sat down once</strong>.</p>
+            </div>
+        </div>
+
+        <div class="image-area">
+            <img src="chowder_no_watermark.jpg" alt="Chowder disappointed stare">
+        </div>
+    </div>
+
+    <div class="slide-divider">✦ ✦ ✦</div>
+
+    <!-- ======================= SLIDE 4 — The CTA ======================= -->
+    <div class="slide slide-4" data-label="Slide 4 of 4">
+        <div class="corner-deco top-left"></div>
+        <div class="corner-deco bottom-right"></div>
+
+        <div class="logo-watermark">
+            <img src="Logo_final.jpeg" alt="Perfecplan">
+        </div>
+
+        <div class="slide-content">
+            <div class="slide-number">
+                <span>4</span>
+                <em>The CTA</em>
+            </div>
+
+            <div class="quote-block">
+                <span class="emoji">🙋‍♀️</span>
+                <p>"Okay I should've just hired someone from the start."</p>
+            </div>
+
+            <div class="reality">
+                <p class="cta-yes">YES. FINALLY.</p>
+                <p class="cta-text">We handle <strong>every single thing</strong> — vendors, décor, timelines, chaos — so you actually show up as a <strong>guest at your own event</strong>.</p>
+                <div class="cta-dm">
+                    <span class="dm-emoji">📩</span>
+                    DM us before your next "I'll do it myself" moment.
+                </div>
+            </div>
+        </div>
+
+        <div class="image-area">
+            <img src="clean_no_watermark.png" alt="Chowder smiling">
+        </div>
+    </div>
+
+</body>
+</html>

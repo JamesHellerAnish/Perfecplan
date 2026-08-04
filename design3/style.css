@@ -1,36 +1,44 @@
 /* ============================================
-   DESIGN 3: FLORAL OPULENCE
-   Floral patterns, warm tones, decorative
+   DESIGN 3: SHAADI SEASON — DELHI NCR WEDDINGS
+   Rich maroon, gold, blush — Indian wedding opulence
    ============================================ */
 
 :root {
-    --salmon: #FA8072;
-    --salmon-soft: #FFB4AB;
-    --salmon-deep: #D65D50;
-    --rose: #E8A0BF;
-    --blush: #FFF0ED;
-    --peach: #FFE8D6;
-    --linen: #FFF7F0;
+    /* Primary — Deep Maroon / Burgundy */
+    --salmon: #8B1A2B;
+    --salmon-soft: #C2405A;
+    --salmon-deep: #6B0F1F;
+    --rose: #D4748B;
+    --blush: #FFF0F2;
+    --peach: #FFE8EC;
+    --linen: #FFF7F5;
     --ivory: #FFFDF8;
-    --warm-bg: linear-gradient(180deg, #FFFDF8 0%, #FFF0ED 50%, #FFFDF8 100%);
+    --warm-bg: linear-gradient(180deg, #FFFDF8 0%, #FFF0F2 50%, #FFFDF8 100%);
     --dark: #2B1B17;
-    --brown: #4A3228;
-    --text: #5A4A42;
-    --text-light: #9A8A82;
+    --brown: #3D1A1A;
+    --text: #4A2C2C;
+    --text-light: #8A6A6A;
     --white: #FFFFFF;
     --gold: #C9A96E;
-    /* Subtle yellow & green accents */
-    --sage: #8BA888;
-    --sage-light: #E8F0E4;
-    --sage-soft: #A8C5A0;
-    --sage-deep: #6B8E68;
+    /* Rich gold & warm accents */
+    --sage: #C9A96E;
+    --sage-light: #FFF8E8;
+    --sage-soft: #D4B87A;
+    --sage-deep: #A88B4A;
     --marigold: #D4A843;
     --marigold-light: #FFF8E1;
     --marigold-soft: #E8C96A;
     --marigold-deep: #B8922E;
-    --shadow-soft: 0 4px 20px rgba(90, 74, 66, 0.06);
-    --shadow-md: 0 10px 40px rgba(90, 74, 66, 0.08);
-    --shadow-lg: 0 20px 60px rgba(90, 74, 66, 0.12);
+    /* Wedding-specific palette */
+    --maroon: #8B1A2B;
+    --maroon-soft: #A83248;
+    --maroon-deep: #6B0F1F;
+    --bridal-red: #C41E3A;
+    --bridal-pink: #F5D0D6;
+    --henna: #8B4513;
+    --shadow-soft: 0 4px 20px rgba(74, 44, 44, 0.06);
+    --shadow-md: 0 10px 40px rgba(74, 44, 44, 0.08);
+    --shadow-lg: 0 20px 60px rgba(74, 44, 44, 0.12);
     --font-display: 'DM Serif Display', Georgia, serif;
     --font-body: 'Outfit', -apple-system, sans-serif;
     --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -87,7 +95,7 @@ ul {
     position: relative;
 }
 
-/* Floral Background Pattern — salmon + sage mixed */
+/* Mandala Background Pattern — maroon + gold wedding motif */
 body::before {
     content: '';
     position: fixed;
@@ -97,8 +105,8 @@ body::before {
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23FA8072'%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Ccircle cx='40' cy='28' r='4'/%3E%3Ccircle cx='40' cy='52' r='4'/%3E%3Ccircle cx='28' cy='40' r='4'/%3E%3Ccircle cx='52' cy='40' r='4'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Ccircle cx='48' cy='32' r='3'/%3E%3C/g%3E%3Cg fill='%238BA888'%3E%3Ccircle cx='120' cy='120' r='5'/%3E%3Ccircle cx='120' cy='108' r='3'/%3E%3Ccircle cx='120' cy='132' r='3'/%3E%3Ccircle cx='108' cy='120' r='3'/%3E%3Ccircle cx='132' cy='120' r='3'/%3E%3C/g%3E%3Cg fill='%23D4A843'%3E%3Ccircle cx='40' cy='120' r='3'/%3E%3Ccircle cx='120' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%238B1A2B' stroke-width='0.8'%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Ccircle cx='100' cy='100' r='20'/%3E%3Ccircle cx='100' cy='100' r='10'/%3E%3Cpath d='M100 70 Q115 85 100 100 Q85 85 100 70'/%3E%3Cpath d='M100 130 Q85 115 100 100 Q115 115 100 130'/%3E%3Cpath d='M70 100 Q85 85 100 100 Q85 115 70 100'/%3E%3Cpath d='M130 100 Q115 115 100 100 Q115 85 130 100'/%3E%3C/g%3E%3Cg fill='%23D4A843' opacity='0.6'%3E%3Ccircle cx='100' cy='100' r='3'/%3E%3Ccircle cx='100' cy='70' r='2'/%3E%3Ccircle cx='100' cy='130' r='2'/%3E%3Ccircle cx='70' cy='100' r='2'/%3E%3Ccircle cx='130' cy='100' r='2'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* -- Preloader -- */
@@ -334,7 +342,7 @@ body::before {
     gap: 8px;
     padding: 14px 34px;
     border-radius: 50px;
-    background: var(--salmon);
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--bridal-red) 100%);
     color: var(--white);
     font-family: var(--font-body);
     font-size: 0.9rem;
@@ -342,13 +350,13 @@ body::before {
     border: none;
     cursor: pointer;
     transition: var(--transition);
-    box-shadow: 0 4px 15px rgba(250, 128, 114, 0.3);
+    box-shadow: 0 4px 15px rgba(139, 26, 43, 0.3);
 }
 
 .btn-fill:hover {
-    background: var(--salmon-deep);
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 100%);
     transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(250, 128, 114, 0.4);
+    box-shadow: 0 8px 30px rgba(139, 26, 43, 0.4);
 }
 
 .btn-fill.full {
@@ -381,7 +389,7 @@ body::before {
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 2px;
-    color: var(--salmon);
+    color: var(--maroon);
     display: block;
     margin-bottom: 10px;
 }
@@ -1382,7 +1390,7 @@ body::before {
     background: var(--white);
     border-radius: var(--radius);
     box-shadow: var(--shadow-soft);
-    border: 1px solid rgba(250, 128, 114, 0.08);
+    border: 1px solid rgba(139, 26, 43, 0.08);
 }
 
 .fh-amenities {
@@ -1427,9 +1435,195 @@ body::before {
 }
 
 .fh-map-btn:hover {
-    background: var(--accent-green) !important;
+    background: var(--gold) !important;
     color: var(--white) !important;
-    border-color: var(--accent-green) !important;
+    border-color: var(--gold) !important;
+}
+
+/* -- Venue Tabs -- */
+.venue-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.venue-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    border: 2px solid var(--peach);
+    background: var(--white);
+    color: var(--brown);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-soft);
+}
+
+.venue-tab-btn:hover {
+    border-color: var(--maroon-soft);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.venue-tab-btn.active {
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--bridal-red) 100%);
+    color: var(--white);
+    border-color: var(--maroon);
+    box-shadow: 0 8px 30px rgba(139, 26, 43, 0.25);
+}
+
+.venue-tab-btn.active i {
+    color: var(--gold);
+}
+
+.venue-tab-btn i {
+    font-size: 1rem;
+}
+
+/* Venue panels */
+.venue-panel {
+    display: none;
+    animation: venueFadeIn 0.5s ease;
+}
+
+.venue-panel.active {
+    display: block;
+}
+
+@keyframes venueFadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* -- Gold Shimmer -- */
+@keyframes goldShimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.shimmer-gold {
+    background: linear-gradient(90deg, var(--gold) 0%, #F5E6A8 50%, var(--gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShimmer 3s linear infinite;
+}
+
+/* -- Wedding Packages -- */
+.packages-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, var(--blush) 0%, var(--ivory) 100%);
+}
+
+.pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.pkg-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px 28px;
+    text-align: center;
+    border: 1px solid var(--peach);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.pkg-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon));
+}
+
+.pkg-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--maroon-soft);
+}
+
+.pkg-card.featured {
+    border-color: var(--gold);
+    box-shadow: 0 12px 40px rgba(212, 168, 67, 0.15);
+}
+
+.pkg-card.featured::before {
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--marigold-soft), var(--gold));
+}
+
+.pkg-badge {
+    display: inline-block;
+    padding: 4px 16px;
+    background: linear-gradient(135deg, var(--gold), var(--marigold-soft));
+    color: var(--dark);
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.pkg-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--blush);
+    color: var(--maroon);
+}
+
+.pkg-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--brown);
+    margin-bottom: 8px;
+}
+
+.pkg-card .pkg-guests {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.pkg-features {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.pkg-features li {
+    padding: 8px 0;
+    font-size: 0.88rem;
+    color: var(--text);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pkg-features li i {
+    color: var(--gold);
+    font-size: 0.8rem;
 }
 
 /* -- FAQ -- */
@@ -2876,6 +3070,13 @@ body::before {
         grid-template-columns: 1fr;
     }
 
+    .pkg-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .venue-tabs {
+        flex-wrap: wrap;
+    }
 
 
     .srv-cards {
@@ -2949,6 +3150,12 @@ body::before {
         margin: 0 auto;
     }
 
+
+    .pkg-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+    }
 
     .founder-card {
         grid-template-columns: 1fr;
