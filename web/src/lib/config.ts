@@ -1,0 +1,13 @@
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://perfecplan.in'
+export const SITE_NAME = 'Perfecplan'
+export const SITE_DESCRIPTION = "Delhi NCR's Premier Wedding & Event Planners — From intimate ceremonies to grand celebrations"
+export const PHONE = '+91 99109 47123'
+export const PHONE_LINK = 'tel:+919910947123'
+export const EMAIL = 'pragati.sharma@perfecplan.in'
+export const WHATSAPP_NUMBER = '919910947123'
+export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`
+export const INSTAGRAM_URL = 'https://instagram.com/perfecplan.events'
+export const CALENDLY_URL = 'https://calendly.com/pragati-sharma-perfecplan/30min'
+export const FOUNDER_NAME = 'Pragati Sharma'
+export const FOUNDER_TITLE = 'Founder & Lead Curator'
+export const YEARS_OF_EXPERIENCE = '15+'
