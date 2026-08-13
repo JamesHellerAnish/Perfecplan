@@ -11,6 +11,7 @@ export interface ServiceConfig {
   longDescription: string
   icon: string
   keywords: string[]
+  heroImage?: string
   faqTemplates: { question: string; answer: string }[]
 }
 
