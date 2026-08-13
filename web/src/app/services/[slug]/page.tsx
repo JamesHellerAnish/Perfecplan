@@ -4,7 +4,7 @@
  */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, OG_IMAGE } from '@/lib/config'
 import { SERVICES, getServiceBySlug, getAllServiceSlugs, getServiceFAQs } from '@/lib/constants/services'
 import { ALL_LOCATIONS } from '@/lib/constants/locations'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -12,6 +12,9 @@ import { FAQSection } from '@/components/seo/FAQSection'
 import { CTABanner } from '@/components/seo/CTABanner'
 import { InternalLinks } from '@/components/seo/InternalLinks'
 import { ServiceJsonLd, FAQPageJsonLd } from '@/components/seo/JsonLd'
+// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
+// still returns the full set, so every page stays prerendered on the CDN.
+export const revalidate = 86400
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -33,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `${SITE_URL}/services/${slug}` },
-    openGraph: { title, description, url: `${SITE_URL}/services/${slug}`, type: 'website' },
+    openGraph: { title, description, url: `${SITE_URL}/services/${slug}`, type: 'website', images: [OG_IMAGE] },
     keywords: [...service.keywords, 'Perfecplan', 'Delhi NCR', 'event planner'],
   }
 }

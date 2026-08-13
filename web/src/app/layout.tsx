@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Outfit } from "next/font/google";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
-import { SITE_NAME, SITE_URL, PHONE, EMAIL, INSTAGRAM_URL, WHATSAPP_LINK } from "@/lib/config";
+import { Design3Client } from "@/components/Design3Client";
+import { SITE_NAME, SITE_URL, PHONE, PHONE_LINK, EMAIL, INSTAGRAM_URL, WHATSAPP_LINK } from "@/lib/config";
 import Link from "next/link";
 import "./globals.css";
 
@@ -59,11 +60,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OrganizationJsonLd />
       </head>
       <body>
-        {/* Navbar */}
+        {/* Preloader */}
+        <div id="preloader">
+          <div className="loader-wrap">
+            <div className="loader-petals">
+              <div className="petal p1" />
+              <div className="petal p2" />
+              <div className="petal p3" />
+              <div className="petal p4" />
+              <div className="petal p5" />
+            </div>
+            <p className="loader-name">Perfecplan</p>
+          </div>
+        </div>
+
+        {/* Navigation */}
         <nav id="navbar">
           <div className="nav-inner">
             <Link href="/" className="logo">
-              <img src="/assets/logo/perfecplan_logo.jpeg" alt="Perfecplan Logo" className="logo-img" />
+              <img src="/assets/logo/perfecplan_logo.jpeg" alt="Perfecplan" className="logo-img" />
             </Link>
             <ul className="menu" id="menu">
               <li><Link href="/" className="menu-link">Home</Link></li>
@@ -73,8 +88,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <li><Link href="/venues" className="menu-link">Venues</Link></li>
               <li><Link href="/guides" className="menu-link">Guides</Link></li>
               <li><Link href="/cost-guide" className="menu-link">Pricing</Link></li>
-              <li><Link href={WHATSAPP_LINK} target="_blank" className="menu-link menu-cta">Book a Call ✦</Link></li>
+              <li><Link href="/#contact" className="menu-link menu-cta">Book a Call ✦</Link></li>
             </ul>
+            <button className="burger" id="burger" aria-label="Toggle menu">
+              <span /><span /><span />
+            </button>
           </div>
         </nav>
 
@@ -83,55 +101,67 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         {/* Footer */}
         <footer className="site-footer">
-          <div className="container footer-grid">
-            <div className="footer-brand">
-              <Link href="/">
-                <img src="/assets/logo/perfecplan_logo.jpeg" alt="Perfecplan" className="logo-img footer-logo-img" />
-              </Link>
-              <p>We Plan Your Vision. Premium event planning for those who expect the extraordinary.</p>
-              <div className="footer-social">
-                <Link href={INSTAGRAM_URL} target="_blank" aria-label="Instagram">
-                  <i className="fab fa-instagram" />
-                </Link>
+          <div className="wrap">
+            <div className="ft-top">
+              <div className="ft-about">
+                <div className="logo">
+                  <Link href="/">
+                    <img src="/assets/logo/perfecplan_logo.jpeg" alt="Perfecplan" className="logo-img footer-logo-img" />
+                  </Link>
+                </div>
+                <p>We Plan Your Vision. Premium event planning for those who expect the extraordinary.</p>
+                <div className="ft-social">
+                  <Link href={INSTAGRAM_URL} target="_blank" aria-label="Instagram">
+                    <i className="fab fa-instagram" />
+                  </Link>
+                </div>
+              </div>
+              <div className="ft-links">
+                <h4>Services</h4>
+                <Link href="/services/wedding-planning">Wedding Planning</Link>
+                <Link href="/services/birthday-party">Birthday Parties</Link>
+                <Link href="/services/corporate-event">Corporate Events</Link>
+                <Link href="/services/sangeet-night">Sangeet Night</Link>
+                <Link href="/services/destination-wedding">Destination Wedding</Link>
+              </div>
+              <div className="ft-links">
+                <h4>Popular Locations</h4>
+                <Link href="/wedding-planner-in/south-delhi">South Delhi</Link>
+                <Link href="/wedding-planner-in/gurgaon">Gurgaon</Link>
+                <Link href="/wedding-planner-in/noida">Noida</Link>
+                <Link href="/wedding-planner-in/jaipur">Jaipur</Link>
+                <Link href="/wedding-planner-in/udaipur">Udaipur</Link>
+              </div>
+              <div className="ft-links">
+                <h4>Contact</h4>
+                <p><i className="fas fa-map-marker-alt" /> Delhi NCR, India</p>
+                <p><i className="fas fa-phone-alt" /> <Link href={PHONE_LINK}>{PHONE}</Link></p>
+                <p><i className="fas fa-envelope" /> <Link href={`mailto:${EMAIL}`}>{EMAIL}</Link></p>
               </div>
             </div>
-            <div className="footer-links">
-              <h4>Services</h4>
-              <Link href="/services/wedding-planning">Wedding Planning</Link>
-              <Link href="/services/birthday-party">Birthday Parties</Link>
-              <Link href="/services/corporate-event">Corporate Events</Link>
-              <Link href="/services/sangeet-night">Sangeet Night</Link>
-              <Link href="/services/destination-wedding">Destination Wedding</Link>
+            <div className="ft-bottom">
+              <p>© {new Date().getFullYear()} Perfecplan. All rights reserved. | Made with <i className="fas fa-heart" /> in India</p>
             </div>
-            <div className="footer-links">
-              <h4>Popular Locations</h4>
-              <Link href="/wedding-planner-in/south-delhi">South Delhi</Link>
-              <Link href="/wedding-planner-in/gurgaon">Gurgaon</Link>
-              <Link href="/wedding-planner-in/noida">Noida</Link>
-              <Link href="/wedding-planner-in/jaipur">Jaipur</Link>
-              <Link href="/wedding-planner-in/udaipur">Udaipur</Link>
-            </div>
-            <div className="footer-links">
-              <h4>Contact</h4>
-              <p><i className="fas fa-map-marker-alt" /> Delhi NCR, India</p>
-              <p><i className="fas fa-phone-alt" /> <Link href={`tel:${PHONE}`}>{PHONE}</Link></p>
-              <p><i className="fas fa-envelope" /> <Link href={`mailto:${EMAIL}`}>{EMAIL}</Link></p>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Perfecplan. All rights reserved. | Made with <i className="fas fa-heart" /> in India</p>
           </div>
         </footer>
 
         {/* WhatsApp Float */}
         <Link
           href={`${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Perfecplan! I'd like to inquire about event planning.")}`}
-          className="wa-float"
+          className="wa-btn"
+          id="waBtn"
           target="_blank"
           aria-label="WhatsApp"
         >
           <i className="fab fa-whatsapp" />
         </Link>
+
+        {/* Back to top */}
+        <button id="btt" className="btt-btn" aria-label="Back to top">
+          <i className="fas fa-arrow-up" />
+        </button>
+
+        <Design3Client />
       </body>
     </html>
   );

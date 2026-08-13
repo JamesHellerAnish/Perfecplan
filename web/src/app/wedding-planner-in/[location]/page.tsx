@@ -1,10 +1,10 @@
 /**
  * /wedding-planner-in/[location] — Location landing pages.
- * 167 locations × generateStaticParams = 167 unique SEO pages.
+ * One prerendered page per ALL_LOCATIONS entry (197 at time of writing).
  */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, OG_IMAGE } from '@/lib/config'
 import { ALL_LOCATIONS, getLocationBySlug, getAllLocationSlugs, getLocationFullName, getLocationKeywords, getLocationFAQs } from '@/lib/constants/locations'
 import { SERVICES } from '@/lib/constants/services'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -12,6 +12,9 @@ import { FAQSection } from '@/components/seo/FAQSection'
 import { CTABanner } from '@/components/seo/CTABanner'
 import { InternalLinks } from '@/components/seo/InternalLinks'
 import { LocalBusinessJsonLd, FAQPageJsonLd } from '@/components/seo/JsonLd'
+// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
+// still returns the full set, so every page stays prerendered on the CDN.
+export const revalidate = 86400
 
 interface Props {
   params: Promise<{ location: string }>
@@ -34,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `${SITE_URL}/wedding-planner-in/${slug}` },
-    openGraph: { title, description, url: `${SITE_URL}/wedding-planner-in/${slug}`, type: 'website' },
+    openGraph: { title, description, url: `${SITE_URL}/wedding-planner-in/${slug}`, type: 'website', images: [OG_IMAGE] },
     keywords: getLocationKeywords(loc),
   }
 }

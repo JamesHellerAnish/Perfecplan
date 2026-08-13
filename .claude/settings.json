@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash",
+      "PowerShell",
+      "Read",
+      "Edit(./**)",
+      "Edit(**)",
+      "Write(./**)",
+      "Write(**)",
+      "Edit(//C:/Users/naben/Downloads/Perfecplan/**)",
+      "Write(//C:/Users/naben/Downloads/Perfecplan/**)"
+    ]
+  }
+}

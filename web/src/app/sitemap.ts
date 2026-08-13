@@ -1,5 +1,10 @@
 /**
- * Auto-generated sitemap.xml — covers all 5,000+ pages.
+ * Auto-generated sitemap.xml.
+ *
+ * Counts below are derived from the constants files at build time, never
+ * hardcoded — the `[Sitemap] Generated N URLs` log line is the source of truth.
+ * As of this writing: 197 locations × 25 services = 4,925 cross-product URLs,
+ * ~5,157 total.
  */
 import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/config'
@@ -12,7 +17,7 @@ import { getAllVenueSlugs } from '@/lib/constants/venues'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL
 
-  // 1. Static pages (~10)
+  // 1. Static index pages
   const staticRoutes = [
     '', '/services', '/wedding-planner-in', '/wedding-themes',
     '/venues', '/guides', '/cost-guide',
@@ -23,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1.0 : 0.9,
   }))
 
-  // 2. Service pages (25)
+  // 2. Service pages — one per SERVICES entry
   const serviceRoutes = getAllServiceSlugs().map(slug => ({
     url: `${baseUrl}/services/${slug}`,
     lastModified: new Date(),
@@ -31,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  // 3. Location pages (167)
+  // 3. Location pages — one per ALL_LOCATIONS entry
   const locationRoutes = getAllLocationSlugs().map(slug => ({
     url: `${baseUrl}/wedding-planner-in/${slug}`,
     lastModified: new Date(),
@@ -39,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
-  // 4. Service × Location cross-product (25 × 167 = 4,175) — THE BIG ONE
+  // 4. Service × Location cross-product (SERVICES × ALL_LOCATIONS) — THE BIG ONE
   const crossProductRoutes: MetadataRoute.Sitemap = []
   for (const service of SERVICES) {
     for (const loc of ALL_LOCATIONS) {
@@ -52,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // 5. Theme pages (30)
+  // 5. Theme pages — one per THEMES entry
   const themeRoutes = getAllThemeSlugs().map(slug => ({
     url: `${baseUrl}/wedding-themes/${slug}`,
     lastModified: new Date(),
@@ -60,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  // 6. Guide pages (20)
+  // 6. Guide pages — one per GUIDES entry
   const guideRoutes = getAllGuideSlugs().map(slug => ({
     url: `${baseUrl}/guides/${slug}`,
     lastModified: new Date(),
@@ -68,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }))
 
-  // 7. Cost guide pages (15)
+  // 7. Cost guide pages — one per cost-guide entry
   const costGuideRoutes = getAllCostGuideSlugs().map(slug => ({
     url: `${baseUrl}/cost-guide/${slug}`,
     lastModified: new Date(),
@@ -76,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  // 8. Venue pages (2)
+  // 8. Venue pages — one per VENUES entry
   const venueRoutes = getAllVenueSlugs().map(slug => ({
     url: `${baseUrl}/venues/${slug}`,
     lastModified: new Date(),

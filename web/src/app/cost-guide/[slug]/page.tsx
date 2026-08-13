@@ -4,13 +4,16 @@
  */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, OG_IMAGE } from '@/lib/config'
 import { COST_GUIDES, getCostGuideBySlug, getAllCostGuideSlugs } from '@/lib/constants/guides'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { CTABanner } from '@/components/seo/CTABanner'
 import { InternalLinks } from '@/components/seo/InternalLinks'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { FAQPageJsonLd } from '@/components/seo/JsonLd'
+// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
+// still returns the full set, so every page stays prerendered on the CDN.
+export const revalidate = 86400
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -29,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${guide.title} | Perfecplan`,
     description: guide.description,
     alternates: { canonical: `${SITE_URL}/cost-guide/${slug}` },
-    openGraph: { title: guide.title, description: guide.description, url: `${SITE_URL}/cost-guide/${slug}`, type: 'article' },
+    openGraph: { title: guide.title, description: guide.description, url: `${SITE_URL}/cost-guide/${slug}`, type: 'article', images: [OG_IMAGE] },
     keywords: [...guide.keywords, 'cost guide', 'pricing guide', 'Perfecplan'],
   }
 }
