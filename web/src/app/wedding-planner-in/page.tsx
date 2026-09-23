@@ -5,9 +5,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { getNCRLocations, getDestinationLocations } from '@/lib/constants/locations'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: 'Wedding Planner in Delhi NCR & All India — Perfecplan',

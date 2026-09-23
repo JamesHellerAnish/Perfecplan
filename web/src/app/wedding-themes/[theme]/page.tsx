@@ -11,9 +11,6 @@ import { CTABanner } from '@/components/seo/CTABanner'
 import { InternalLinks } from '@/components/seo/InternalLinks'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { FAQPageJsonLd } from '@/components/seo/JsonLd'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
 
 interface Props {
   params: Promise<{ theme: string }>

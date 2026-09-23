@@ -3,6 +3,11 @@
  * Perfecplan - Hostinger Contact Form PHP Mail Handler
  * Domain: perfecplan.in
  * Recipient: pragati.sharma@perfecplan.in
+ *
+ * Lives in public/, so `next build` copies it verbatim into out/ and it is
+ * deployed to Hostinger alongside the static HTML. The Next.js /api/contact
+ * route cannot exist in a static export; src/components/ContactForm.tsx posts
+ * here instead and expects the same JSON shape: { status, message }.
  */
 
 // Set time zone
@@ -63,7 +68,12 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 // 1. Save Lead to Backup File (Hostinger failsafe)
-$leadFile = __DIR__ . '/leads_backup.json';
+$leadFile = __DIR__ . '/../leads_backup.json';
+if (!is_writable(dirname($leadFile))) {
+    // Fall back to the web root only if the parent directory is read-only;
+    // .htaccess blocks direct access to the file in that case.
+    $leadFile = __DIR__ . '/leads_backup.json';
+}
 $leadData = [
     'timestamp' => date('Y-m-d H:i:s'),
     'name'      => $name,
@@ -153,10 +163,18 @@ $headers[] = 'X-Mailer: PHP/' . phpversion();
 // Send Mail
 $mailSent = @mail($to, $subject, $emailBody, implode("\r\n", $headers));
 
-$response = [
-    'status'  => 'success',
-    'message' => 'Thank you! Your message has been sent successfully. Pragati will get back to you shortly.'
-];
+if ($mailSent) {
+    $response = [
+        'status'  => 'success',
+        'message' => 'Thank you! Your message has been sent successfully. Pragati will get back to you shortly.'
+    ];
+} else {
+    error_log('[send-mail] mail() rejected the message for ' . $email);
+    $response = [
+        'status'  => 'error',
+        'message' => 'We could not send your message right now. Please WhatsApp us on +91 99109 47123 - we reply within the hour.'
+    ];
+}
 
 if ($isAjax) {
     echo json_encode($response);
@@ -164,4 +182,4 @@ if ($isAjax) {
 }
 
 // Fallback for non-AJAX POST request
-echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Message Sent - Perfecplan</title><style>body{font-family:sans-serif;text-align:center;padding:50px;background:#FFFDF8;color:#4A2C2C;}.box{max-width:500px;margin:0 auto;background:#fff;padding:40px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1);border:1px solid #FFE8EC;}a{display:inline-block;margin-top:20px;padding:12px 30px;background:#8B1A2B;color:#fff;text-decoration:none;border-radius:30px;}</style></head><body><div class='box'><h2>🎉 Thank You, " . htmlspecialchars($name) . "!</h2><p>" . $response['message'] . "</p><a href='index.html'>Return to Website</a></div></body></html>";
+echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Message Sent - Perfecplan</title><style>body{font-family:sans-serif;text-align:center;padding:50px;background:#FFFDF8;color:#4A2C2C;}.box{max-width:500px;margin:0 auto;background:#fff;padding:40px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1);border:1px solid #FFE8EC;}a{display:inline-block;margin-top:20px;padding:12px 30px;background:#8B1A2B;color:#fff;text-decoration:none;border-radius:30px;}</style></head><body><div class='box'><h2>🎉 Thank You, " . htmlspecialchars($name) . "!</h2><p>" . $response['message'] . "</p><a href='/'>Return to Website</a></div></body></html>";

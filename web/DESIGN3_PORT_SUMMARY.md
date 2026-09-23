@@ -1,12 +1,41 @@
 # Design3 → Next.js UI Port — Working Document
 
-**Last updated:** 2026-08-13 (session 3)
-**Status:** SEO verified ✅ · Port implemented ✅ · Build + HTML spot-check passed ✅ · 1 open defect ⚠️
+**Last updated:** 2026-09-23 (session 4)
+**Status:** SEO verified ✅ · Port implemented ✅ · Static export for Hostinger ✅ · Repo cleaned ✅ · 1 open defect ⚠️
 **Purpose:** Living handoff doc. Update as work proceeds so progress survives a context reset or app restart.
+**Companion doc:** [CONTENT_AUDIT.md](CONTENT_AUDIT.md) — page categories ranked by landing probability, with per-category content recommendations.
 
 ---
 
 ## 0. Read this first (session handoff)
+
+### Session 4 — hosting switched from Vercel to Hostinger (static export)
+
+The deployment target changed. The site is now a **static export** (`output: 'export'`)
+uploaded to Hostinger shared hosting; there is no Node runtime in production. Everything below
+that assumes Vercel is superseded by this section. Deployment steps live in [README.md](README.md).
+
+| File | Change |
+|---|---|
+| `next.config.ts` | `output: 'export'`, `trailingSlash: false`, `images.unoptimized`, pinned `turbopack.root` |
+| `src/app/api/contact/route.ts` | **Deleted** — route handlers cannot exist in a static export |
+| `public/send-mail.php` | **New** (moved from `design3/`) — the contact endpoint again, hardened |
+| `public/.htaccess` | **New** — clean URLs, HTTPS/non-www, caching, `ForceType` for the OG image |
+| `src/components/ContactForm.tsx` | Posts to `/send-mail.php` with `X-Requested-With: XMLHttpRequest` |
+| all 14 `page.tsx` | `export const revalidate = 86400` **removed** — no ISR without a server |
+| `robots.ts`, `sitemap.ts`, `opengraph-image.tsx` | `export const dynamic = 'force-static'` (required by `output: 'export'`) |
+| `README.md` | Rewritten — build + Hostinger deploy runbook |
+| repo root | `design3/`, `design1/`, `design2/`, `D2/`, `assets/`, `carousel_exports/`, `index.html`, `slide*.png` **deleted** |
+
+Build verified: `npm run build` → exit 0, `out/` contains ~5,200 HTML pages plus `.htaccess`,
+`send-mail.php`, `404.html`, `sitemap.xml`, `robots.txt`.
+
+**The legacy `design3/` source is gone from the working tree** — it is preserved in git history
+(commit `c4762fa` and earlier). The `design3/*` links in §6 are historical, not live paths.
+
+---
+
+### Session 3 — the port itself
 
 Session 3 implemented the port. Files changed/created:
 
@@ -17,11 +46,11 @@ Session 3 implemented the port. Files changed/created:
 | `src/app/page.tsx` | Rebuilt with the full design3 section set |
 | `src/components/Design3Client.tsx` | **New** — `script.js` behaviours as a client component |
 | `src/components/ContactForm.tsx` | **New** — design3 contact form with React state |
-| `src/app/api/contact/route.ts` | **New** — replaces `send-mail.php` |
+| `src/app/api/contact/route.ts` | **New** — replaced `send-mail.php` (⚠️ deleted again in session 4) |
 | `src/app/opengraph-image.tsx` | **New** — Gap 2 |
 | `src/app/sitemap.ts` | Gap 4 — stale comments corrected |
 | `src/app/wedding-planner-in/[location]/page.tsx` | Gap 4 — stale header comment |
-| all 14 `page.tsx` | Gap 3 — `export const revalidate = 86400` |
+| all 14 `page.tsx` | Gap 3 — `export const revalidate = 86400` (⚠️ removed in session 4) |
 | `src/lib/config.ts` | `OG_IMAGE` export (Gap 2 fallback) |
 | 6 `generateMetadata` blocks | `images: [OG_IMAGE]` added |
 | `.claude/settings.json` | `permissions.defaultMode: "acceptEdits"` + absolute-path Edit/Write rules |
@@ -120,8 +149,13 @@ Re-verified after rebuild — `og:image` + `canonical` present on all 7 route fa
 `next.config.ts` does **not** enable `cacheComponents`, so the previous caching model applies and
 `revalidate` works. If someone enables Cache Components later, these exports must be migrated.
 
-Build time is unchanged — the full prerender set is retained deliberately. If Vercel builds start
+Build time is unchanged — the full prerender set is retained deliberately. If builds start
 timing out, trimming the prerender set is a separate, explicit decision.
+
+> **Superseded in session 4.** A static export has no server to revalidate on, so every
+> `export const revalidate = 86400` was removed. The prerender set is unchanged — those pages were
+> already fully prerendered; only the background-refresh behaviour is gone. Content changes now ship
+> by rebuilding and re-uploading.
 
 ---
 
@@ -229,21 +263,26 @@ re-observe `.reveal` elements. All listeners are cleaned up.
 Not ported: estimator, reviews carousel, `.gt` gallery filter, `#fhTrack` carousel — none exist in the
 ported markup.
 
-### Contact form → `/api/contact`
-`ContactForm.tsx` (React state) posts to `src/app/api/contact/route.ts`, which returns the same
-`{ status, message }` shape the PHP did. Email goes through **Resend's REST API via plain `fetch`** —
-no new npm dependency.
+### Contact form → `/send-mail.php`
 
-**⚠️ Vercel env vars still required before the form works in production:**
+Session 3 routed the form through `src/app/api/contact/route.ts` (Resend REST API). **Session 4
+reverted that**: a static export ships no route handlers, so the endpoint is PHP again.
 
-| Var | Required | Default |
-|---|---|---|
-| `RESEND_API_KEY` | **yes** | — |
-| `CONTACT_TO_EMAIL` | no | `pragati.sharma@perfecplan.in` |
-| `CONTACT_FROM_EMAIL` | no | `Perfecplan Website <noreply@perfecplan.in>` (domain must be verified with Resend) |
+`ContactForm.tsx` posts `FormData` to `/send-mail.php` with an `X-Requested-With: XMLHttpRequest`
+header — without that header the PHP answers with an HTML thank-you page instead of JSON. The
+response shape is unchanged: `{ status: 'success' | 'error', message: string }`.
 
-Without `RESEND_API_KEY` the route returns a 503 and an honest "please WhatsApp us" message. This is a
-deliberate behaviour change: the PHP version reported success even when `mail()` failed.
+`public/send-mail.php` is the original `design3/send-mail.php` with three fixes:
+
+1. **`leads_backup.json` moved out of the web root** (`__DIR__ . '/../'`). In design3 it was written
+   next to the script, i.e. every lead was downloadable at `/leads_backup.json`. If the parent
+   directory is not writable it falls back to the web root, where `.htaccess` denies access.
+2. **`mail()` failure is reported**, not swallowed — the design3 version always claimed success.
+   This keeps the honest-failure behaviour the Resend route introduced.
+3. The non-AJAX fallback links to `/`, not `index.html`.
+
+No env vars are needed. After the first deploy, submit a real test inquiry and confirm delivery —
+if the plan has `mail()` disabled, switch the handler to SMTP.
 
 ---
 
@@ -256,16 +295,20 @@ deliberate behaviour change: the PHP version reported success even when `mail()`
 | 3 | Rewrite `layout.tsx` chrome to design3 markup | ✅ done |
 | 4 | Port `script.js` → `Design3Client.tsx` | ✅ done |
 | 5 | Rebuild `page.tsx` with all design3 sections | ✅ done |
-| 6 | `api/contact/route.ts` + wire the form | ✅ code done · ⬜ needs Vercel env vars |
+| 6 | Contact endpoint + wire the form | ✅ done · now `public/send-mail.php` (no env vars) |
 | 7 | Gap 1 — home canonical | ✅ done |
 | 8 | Gap 2 — OG image | ✅ implemented · ⬜ **verify against built HTML** |
-| 9 | Gap 3 — `revalidate`, full prerender retained | ✅ done |
+| 9 | Gap 3 — `revalidate`, full prerender retained | ✅ done · `revalidate` removed in session 4 |
 | 10 | Gap 4 — fix stale comments | ✅ done |
 | 11 | `npm run build` — page count | ✅ **5,229 pages**, sitemap 5,222 URLs, exit 0 |
 | 12 | Spot-check built HTML | ✅ see below |
 | 13 | Render check in `next dev` | ✅ see below |
 | 14 | Fix duplicated brand suffix in titles (§2b) | ⬜ **needs a decision** |
-| 15 | Set `RESEND_API_KEY` on Vercel | ⬜ **blocks the contact form** |
+| 15 | ~~Set `RESEND_API_KEY` on Vercel~~ | ❌ dropped — no longer applicable |
+| 16 | Switch to `output: 'export'` for Hostinger | ✅ done · build exit 0 |
+| 17 | `public/.htaccess` — clean URLs, caching, redirects | ✅ done · ⬜ **verify on the live host** |
+| 18 | Clean legacy folders out of the repo | ✅ done |
+| 19 | Upload `out/` to `public_html` + test the contact form | ⬜ **next action** |
 
 ### What §12 actually verified
 
@@ -311,9 +354,12 @@ That type is generated into `.next/types` by `next build`; run the build first.
 
 ## 6. Reference
 
-- [design3/index.html](../design3/index.html) — 913 lines, source markup
-- [design3/style.css](../design3/style.css) — 3,334 lines, source design system
-- [design3/script.js](../design3/script.js) — 1,047 lines, source interactions
+- `design3/index.html` — 913 lines, source markup — **deleted in session 4, see git history**
+- `design3/style.css` — 3,334 lines, source design system — **deleted, see git history**
+- `design3/script.js` — 1,047 lines, source interactions — **deleted, see git history**
+- [public/.htaccess](public/.htaccess) — Apache rules the export depends on
+- [public/send-mail.php](public/send-mail.php) — contact endpoint
+- [README.md](README.md) — build + deploy runbook
 - [src/app/services/[slug]/[location]/page.tsx](src/app/services/%5Bslug%5D/%5Blocation%5D/page.tsx) — the cross-product generator
 - [src/app/globals.css](src/app/globals.css)
 - [src/app/layout.tsx](src/app/layout.tsx)
@@ -321,4 +367,5 @@ That type is generated into `.next/types` by `next build`; run the build first.
 - Next 16 docs: `node_modules/next/dist/docs/` (this Next version has breaking changes — read before coding)
 
 **Stack:** Next.js 16.3.0, React 19.2.8, App Router, Tailwind v4 present but unused by these styles.
-Cache Components **not** enabled. Vercel root directory = `web`.
+Cache Components **not** enabled. **Deploy target: Hostinger shared hosting, static export from
+`web/out/` → `public_html/`.** The `web/` directory is the whole repository now.

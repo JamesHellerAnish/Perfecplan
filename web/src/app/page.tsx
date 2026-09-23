@@ -25,9 +25,6 @@ import {
   PHONE_LINK,
   EMAIL,
 } from '@/lib/config'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },

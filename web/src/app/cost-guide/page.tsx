@@ -5,9 +5,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { COST_GUIDES } from '@/lib/constants/guides'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: 'Event Cost Guides & Pricing — Delhi NCR 2026 | Perfecplan',

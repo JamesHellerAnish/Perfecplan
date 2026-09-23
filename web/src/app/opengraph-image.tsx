@@ -13,6 +13,10 @@
  */
 import { ImageResponse } from 'next/og'
 
+// Metadata routes are route handlers under the hood; with output: 'export'
+// Next requires them to opt into static generation explicitly.
+export const dynamic = 'force-static'
+
 export const alt = "Perfecplan — Delhi NCR's Premier Wedding & Event Planners"
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
@@ -44,7 +48,9 @@ export default async function OpengraphImage() {
             color: '#E8C96A',
           }}
         >
-          ✦ Perfecplan ✦
+          {/* Plain ASCII only: next/og fetches a font per glyph, and the
+              lookup for U+2726 (✦) returns 400, so it rendered as tofu. */}
+          &#183; Perfecplan &#183;
         </div>
         <div
           style={{
