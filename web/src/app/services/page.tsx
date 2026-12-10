@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { SERVICES } from '@/lib/constants/services'
+import { PageHero } from '@/components/seo/PageHero'
 
 export const metadata: Metadata = {
   title: 'Wedding & Event Planning Services — Perfecplan',
@@ -15,22 +16,21 @@ export const metadata: Metadata = {
 export default function ServicesIndex() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <div className="hero-chip">✦ Our Services ✦</div>
-          <h1>Wedding & Event <em>Services</em></h1>
-          <p>From dream weddings to milestone celebrations — explore our complete range of event planning services across Delhi NCR.</p>
-        </div>
-      </section>
+      <PageHero
+        chip="Our services"
+        title={<>Wedding &amp; Event <em>Services</em></>}
+        lead="From dream weddings to milestone celebrations — every service we plan across Delhi NCR."
+      />
 
-      <section style={{ padding: '60px 0' }}>
+      <section className="hub-section">
         <div className="container">
-          <div className="card-grid">
+          <div className="hub-grid" data-anim="stagger">
             {SERVICES.map(service => (
-              <Link key={service.slug} href={`/services/${service.slug}`} className="card">
-                <div className="card-icon"><i className={service.icon} /></div>
-                <h3>{service.name}</h3>
+              <Link key={service.slug} href={`/services/${service.slug}`} className="hub-card">
+                <span className="hub-card-ico" aria-hidden="true"><i className={service.icon} /></span>
+                <h2>{service.name}</h2>
                 <p>{service.description}</p>
+                <span className="hub-card-go" aria-hidden="true">Explore <i className="fas fa-arrow-right" /></span>
               </Link>
             ))}
           </div>

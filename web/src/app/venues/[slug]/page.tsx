@@ -2,10 +2,13 @@
  * /venues/[slug] — Individual venue pages.
  */
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SITE_URL } from '@/lib/config'
 import { VENUES, getVenueBySlug, getAllVenueSlugs } from '@/lib/constants/venues'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { PageHero } from '@/components/seo/PageHero'
+import { RelatedLinks } from '@/components/seo/RelatedLinks'
 import { CTABanner } from '@/components/seo/CTABanner'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { FAQPageJsonLd } from '@/components/seo/JsonLd'
@@ -43,65 +46,63 @@ export default async function VenuePage({ params }: Props) {
   ]
 
   const otherVenues = VENUES.filter(v => v.slug !== slug).map(v => ({ label: v.name, href: `/venues/${v.slug}` }))
+  const type = venue.type.charAt(0).toUpperCase() + venue.type.slice(1)
 
   return (
     <>
       <FAQPageJsonLd faqs={faqs} />
 
-      <section className="page-hero">
-        <div className="container">
+      <PageHero
+        breadcrumbs={
           <Breadcrumbs items={[
             { label: 'Venues', href: '/venues' },
             { label: venue.name, href: `/venues/${slug}` },
           ]} />
-          <div className="hero-chip">✦ {venue.type.charAt(0).toUpperCase() + venue.type.slice(1)} ✦</div>
-          <h1><em>{venue.name}</em> — {venue.location}</h1>
-          <p>{venue.description}</p>
-        </div>
-      </section>
+        }
+        chip={`${type} · ${venue.city}`}
+        title={<><em>{venue.name}</em> — {venue.location}</>}
+        lead={venue.description}
+      />
 
       <section className="content-section">
         <div className="container">
-          <div className="content-body">
-            <h2>About {venue.name}</h2>
-            <p>{venue.description}</p>
-
-            <h3>Capacity</h3>
-            <p><strong>{venue.capacity}</strong></p>
-
-            <h3>Amenities</h3>
-            <ul>
+          {venue.images.length > 0 && (
+            <div className="venue-gallery" data-anim="stagger">
+              {venue.images.map((img, i) => (
+                <img key={img} src={img} alt={`${venue.name} — photo ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} />
+              ))}
+            </div>
+          )}
+          <div className="venue-facts" data-anim="up">
+            <div className="venue-fact">
+              <i className="fas fa-users" aria-hidden="true" />
+              <span><small>Capacity</small>{venue.capacity}</span>
+            </div>
+            {venue.mapUrl && (
+              <Link href={venue.mapUrl} target="_blank" rel="noopener noreferrer" className="venue-fact venue-fact--link">
+                <i className="fas fa-map-marker-alt" aria-hidden="true" />
+                <span><small>Location</small>View on Google Maps</span>
+              </Link>
+            )}
+          </div>
+          <div className="content-body" data-anim="up">
+            <h2>Amenities at {venue.name}</h2>
+            <ul className="chip-list chip-list--static">
               {venue.amenities.map(a => (
-                <li key={a}>{a}</li>
+                <li key={a}><span className="chip">{a}</span></li>
               ))}
             </ul>
-
-            {venue.mapUrl && (
-              <>
-                <h3>Location</h3>
-                <p><a href={venue.mapUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-gold)' }}>📍 View on Google Maps →</a></p>
-              </>
-            )}
           </div>
         </div>
       </section>
 
-      <CTABanner serviceName={`event at ${venue.name}`} />
+      <CTABanner serviceName={`an event at ${venue.name}`} />
 
       <FAQSection faqs={faqs} />
 
-      {otherVenues.length > 0 && (
-        <section style={{ padding: '40px 0' }}>
-          <div className="container">
-            <h2 className="section-title">Other Venues</h2>
-            <div className="internal-links-grid">
-              {otherVenues.map(v => (
-                <a key={v.href} href={v.href} className="internal-link-card">{v.label}</a>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <RelatedLinks
+        groups={[{ title: 'Other venues', links: otherVenues, more: { label: 'All venues', href: '/venues' } }]}
+      />
     </>
   )
 }

@@ -326,3 +326,35 @@ export function getLocationFAQs(loc: LocationConfig): { question: string; answer
 
 // Quick stats
 export const LOCATION_COUNT = ALL_LOCATIONS.length
+
+// ─── DIRECTORY GROUPS ──────────────────────────────────────────────
+/** Location directory sections (service hubs and /wedding-planner-in), in display order. */
+export const LOCATION_GROUPS: { name: string; match: (l: LocationConfig) => boolean }[] = [
+  { name: 'Delhi', match: l => !l.isDestination && l.city === 'Delhi' },
+  { name: 'Gurgaon', match: l => !l.isDestination && l.city === 'Gurgaon' },
+  { name: 'Noida & Greater Noida', match: l => !l.isDestination && (l.city === 'Noida' || l.city === 'Greater Noida') },
+  { name: 'Ghaziabad', match: l => !l.isDestination && l.city === 'Ghaziabad' },
+  { name: 'Faridabad', match: l => !l.isDestination && l.city === 'Faridabad' },
+  { name: 'More of NCR', match: l => !l.isDestination && !['Delhi', 'Gurgaon', 'Noida', 'Greater Noida', 'Ghaziabad', 'Faridabad'].includes(l.city) },
+  { name: 'Destination Weddings', match: l => !!l.isDestination },
+]
+
+export function getLocationGroups(): { name: string; locations: LocationConfig[] }[] {
+  return LOCATION_GROUPS.map(g => ({ name: g.name, locations: ALL_LOCATIONS.filter(g.match) }))
+}
+
+/**
+ * "Nearby" links: the next `n` areas in the same directory group (wrapping),
+ * topped up from the start of ALL_LOCATIONS when the group is small.
+ */
+export function getNearbyLocations(loc: LocationConfig, n: number): LocationConfig[] {
+  const group = getLocationGroups().find(g => g.locations.includes(loc))?.locations ?? ALL_LOCATIONS
+  const i = group.indexOf(loc)
+  const out: LocationConfig[] = []
+  for (let k = 1; k < group.length && out.length < n; k++) out.push(group[(i + k) % group.length])
+  for (const l of ALL_LOCATIONS) {
+    if (out.length >= n) break
+    if (l !== loc && !out.includes(l)) out.push(l)
+  }
+  return out
+}

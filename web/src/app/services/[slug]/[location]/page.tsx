@@ -7,11 +7,16 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SITE_URL, OG_IMAGE } from '@/lib/config'
 import { SERVICES, getServiceBySlug, getServiceFAQs } from '@/lib/constants/services'
-import { ALL_LOCATIONS, getLocationBySlug, getLocationFullName } from '@/lib/constants/locations'
+import { ALL_LOCATIONS, getLocationBySlug, getNearbyLocations, getLocationFullName } from '@/lib/constants/locations'
+import { LOCATION_PHOTOS } from '@/lib/constants/placePhotos'
+import { nextAfter } from '@/lib/related'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { PageHero, HERITAGE_STATS } from '@/components/seo/PageHero'
+import { PlacePhotos } from '@/components/seo/PlacePhotos'
+import { Highlights, Steps } from '@/components/seo/Highlights'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { CTABanner } from '@/components/seo/CTABanner'
-import { InternalLinks } from '@/components/seo/InternalLinks'
+import { RelatedLinks } from '@/components/seo/RelatedLinks'
 import { ServiceJsonLd, LocalBusinessJsonLd, FAQPageJsonLd } from '@/components/seo/JsonLd'
 
 interface Props {
@@ -35,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service || !loc) return {}
 
   const fullName = getLocationFullName(loc)
-  
+
   // SEO Optimized Title & Description with Intent Keywords
   const title = `Best ${service.name} in ${fullName} — Rates & Packages | Perfecplan`
   const description = `Looking for top-rated ${service.name.toLowerCase()} in ${fullName}? Perfecplan offers end-to-end event management, decor, catering & venues. 15+ years legacy. Get free quotes.`
@@ -75,24 +80,20 @@ export default async function ServiceLocationPage({ params }: Props) {
 
   const fullName = getLocationFullName(loc)
   const faqs = getServiceFAQs(service, fullName)
+  const photos = LOCATION_PHOTOS[loc.slug] ?? []
+  const shortLower = service.shortName.toLowerCase()
 
-  // Same service, other locations
-  const otherLocations = ALL_LOCATIONS
-    .filter(l => l.slug !== location)
-    .slice(0, 16)
-    .map(l => ({
-      label: `${service.shortName} in ${l.name}`,
-      href: `/services/${slug}/${l.slug}`,
-    }))
+  // Same service, next locations in the list
+  const nearby = getNearbyLocations(loc, 6).map(l => ({
+    label: l.name,
+    href: `/services/${slug}/${l.slug}`,
+  }))
 
-  // Same location, other services
-  const otherServices = SERVICES
-    .filter(s => s.slug !== slug)
-    .slice(0, 12)
-    .map(s => ({
-      label: `${s.shortName} in ${loc.name}`,
-      href: `/services/${s.slug}/${location}`,
-    }))
+  // Same location, next services in the list
+  const otherServices = nextAfter(SERVICES, SERVICES.indexOf(service), 6).map(s => ({
+    label: s.shortName,
+    href: `/services/${s.slug}/${location}`,
+  }))
 
   return (
     <>
@@ -100,71 +101,81 @@ export default async function ServiceLocationPage({ params }: Props) {
       <LocalBusinessJsonLd areaServed={fullName} />
       <FAQPageJsonLd faqs={faqs} />
 
-      <section className="page-hero">
-        <div className="container">
+      <PageHero
+        photo={photos[0]}
+        breadcrumbs={
           <Breadcrumbs items={[
             { label: 'Services', href: '/services' },
             { label: service.name, href: `/services/${slug}` },
             { label: loc.name, href: `/services/${slug}/${location}` },
           ]} />
-          <div className="hero-chip">✦ {service.shortName} • {loc.name} ✦</div>
-          <h1>Best <em>{service.name}</em> in {fullName}</h1>
-          <p>Premier {service.name.toLowerCase()} services in {fullName}. 15+ years of royal heritage expertise, luxury venue access, bespoke decor & flawless execution.</p>
-          <div className="stats-row">
-            <div className="stat-item"><span className="stat-num">15+</span><span className="stat-label">Years Heritage</span></div>
-            <div className="stat-item"><span className="stat-num">500+</span><span className="stat-label">Successful Events</span></div>
-            <div className="stat-item"><span className="stat-num">4.9 ★</span><span className="stat-label">Client Rating</span></div>
-          </div>
-        </div>
-      </section>
+        }
+        chip={`${service.shortName} · ${loc.name}`}
+        title={<>Best <em>{service.name}</em> in {fullName}</>}
+        lead={`Premier ${service.name.toLowerCase()} in ${fullName} — 15+ years of heritage expertise, luxury venue access, bespoke decor and flawless execution.`}
+        stats={HERITAGE_STATS}
+      />
 
       <section className="content-section">
         <div className="container">
-          <div className="content-body">
+          <div className="content-body" data-anim="up">
             <h2>Professional {service.name} Management in {fullName}</h2>
             <p>{service.longDescription}</p>
-
-            <h3>Why Hire Perfecplan for {service.name} in {fullName}?</h3>
-            <p>Planning an event in {fullName} requires deep local knowledge, vendor relationships, and seamless on-ground coordination. Perfecplan brings over 15 years of industry experience, ensuring your celebration is executed with unmatched perfection.</p>
-            <ul>
-              <li><strong>Local Venue Expertise:</strong> Access to premier farmhouses, banquet halls, and luxury outdoor lawns in {loc.name} and {loc.region}.</li>
-              <li><strong>Curated Themes & Floral Decor:</strong> Tailored royal, pastel, modern, or traditional Rajasthani/Punjabi setups designed specifically for your event.</li>
-              <li><strong>Multi-Cuisine Catering:</strong> Mouthwatering vegetarian, non-vegetarian, and live food counters with strict quality standards.</li>
-              <li><strong>Complete Entertainment Coordination:</strong> Professional DJs, live bands, dhol players, celebrity artists, and sound-light setups.</li>
-              <li><strong>End-to-End Budget Optimization:</strong> Transparent pricing packages with zero hidden costs, customized to your exact budget requirements.</li>
-            </ul>
-
-            <h3>Our {service.name} Process in {loc.name}</h3>
-            <ol>
-              <li><strong>Initial Consultation:</strong> We discuss your vision, estimated guest count, theme preferences, and target budget for {fullName}.</li>
-              <li><strong>Venue & Concept Selection:</strong> Shortlisting ideal locations and drafting a 3D visual concept layout.</li>
-              <li><strong>Vendor Booking & Coordination:</strong> Securing top decorators, caterers, photographers, and artists.</li>
-              <li><strong>On-Ground Execution:</strong> Our lead curators manage timing, guest flow, and vendor coordination on the event day so you can enjoy stress-free.</li>
-            </ol>
-
             {loc.isDestination && (
-              <>
-                <h3>Destination {service.name} Planning in {loc.name}</h3>
-                <p>{loc.name} is one of India&apos;s most magical destinations for {service.name.toLowerCase()}. Our team handles all travel logistics, guest accommodation, hospitality desks, and multi-day function schedules to deliver an unforgettable destination event in {loc.state}.</p>
-              </>
+              <p>
+                {loc.name} is one of India&apos;s most magical destinations for {service.name.toLowerCase()}. We
+                handle travel logistics, guest stays, hospitality desks and multi-day function schedules
+                across {loc.state}.
+              </p>
             )}
           </div>
+
+          <PlacePhotos ids={photos} city={photos.some(p => p.includes(loc.slug)) ? loc.name : loc.city} />
+
+          <Highlights
+            title={<>Why hire Perfecplan in {loc.name}?</>}
+            items={[
+              { icon: 'fas fa-map-marked-alt', title: 'Local venue access', text: `Farmhouses, banquets and lawns in ${loc.name} and ${loc.region}.` },
+              { icon: 'fas fa-spa', title: 'Curated themes & florals', text: 'Royal, pastel, modern or traditional setups.' },
+              { icon: 'fas fa-utensils', title: 'Multi-cuisine catering', text: 'Veg, non-veg and live counters.' },
+              { icon: 'fas fa-music', title: 'Entertainment', text: 'DJs, live bands, dhol and celebrity artists.' },
+              { icon: 'fas fa-wallet', title: 'Transparent budgets', text: 'Packages built to your number, no hidden costs.' },
+              { icon: 'fas fa-user-check', title: 'On-ground team', text: 'Lead curators run the day so you can enjoy it.' },
+            ]}
+          />
+
+          <Steps
+            title={<>Our {shortLower} process in {loc.name}</>}
+            items={PROCESS_STEPS}
+          />
         </div>
       </section>
 
       <CTABanner serviceName={service.name} locationName={fullName} />
 
-      <FAQSection faqs={faqs} title={`Frequently Asked Questions — ${service.name} in ${fullName}`} />
+      <FAQSection faqs={faqs} title={`${service.name} in ${fullName} — FAQ`} />
 
-      <InternalLinks
-        title={`${service.shortName} in Nearby Locations`}
-        links={otherLocations}
-      />
-
-      <InternalLinks
-        title={`Other Event Services in ${loc.name}`}
-        links={otherServices}
+      <RelatedLinks
+        groups={[
+          {
+            title: `${service.shortName} nearby`,
+            links: nearby,
+            more: { label: `All ${shortLower} locations`, href: `/services/${slug}` },
+          },
+          {
+            title: `More in ${loc.name}`,
+            links: otherServices,
+            more: { label: `All services in ${loc.name}`, href: `/wedding-planner-in/${location}` },
+          },
+        ]}
       />
     </>
   )
 }
+
+const PROCESS_STEPS = [
+  { title: 'Consultation', text: 'Your vision, guest count, theme and budget.' },
+  { title: 'Venue & concept', text: 'Shortlisted venues and a 3D concept layout.' },
+  { title: 'Vendors booked', text: 'Decor, catering, photography and artists.' },
+  { title: 'Event day', text: 'We run timing, guest flow and vendors.' },
+]

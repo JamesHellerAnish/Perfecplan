@@ -4,11 +4,13 @@
  */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SITE_URL, OG_IMAGE } from '@/lib/config'
+import { SITE_URL, OG_IMAGE, FOUNDER_NAME } from '@/lib/config'
 import { GUIDES, getGuideBySlug, getAllGuideSlugs } from '@/lib/constants/guides'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { CTABanner } from '@/components/seo/CTABanner'
-import { InternalLinks } from '@/components/seo/InternalLinks'
+import { PageHero } from '@/components/seo/PageHero'
+import { RelatedLinks } from '@/components/seo/RelatedLinks'
+import { nextAfter } from '@/lib/related'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -37,42 +39,44 @@ export default async function GuidePage({ params }: Props) {
   const guide = getGuideBySlug(slug)
   if (!guide) notFound()
 
-  const otherGuides = GUIDES
-    .filter(g => g.slug !== slug)
-    .slice(0, 8)
+  const otherGuides = nextAfter(GUIDES, GUIDES.indexOf(guide), 6)
     .map(g => ({ label: g.title, href: `/guides/${g.slug}` }))
+  const category = guide.category.charAt(0).toUpperCase() + guide.category.slice(1)
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
+      <PageHero
+        breadcrumbs={
           <Breadcrumbs items={[
             { label: 'Guides', href: '/guides' },
             { label: guide.title, href: `/guides/${slug}` },
           ]} />
-          <div className="hero-chip">✦ {guide.category.charAt(0).toUpperCase() + guide.category.slice(1)} Guide ✦</div>
-          <h1><em>{guide.title}</em></h1>
-          <p>{guide.description}</p>
-        </div>
-      </section>
+        }
+        chip={`${category} guide`}
+        title={<em>{guide.title}</em>}
+        lead={guide.description}
+      />
 
       <section className="content-section">
         <div className="container">
-          <div className="content-body">
-            <p>{guide.content}</p>
-
-            <h2>Why Trust Perfecplan&apos;s Advice?</h2>
-            <p>With 15+ years of hands-on event planning experience in Delhi NCR, Perfecplan has curated 500+ events. Our guides are based on real experience, not just theory. Founded by Pragati Sharma, a 2nd-generation event curator, we bring deep expertise to every piece of advice we share.</p>
-
-            <h3>Need Help Planning Your Event?</h3>
-            <p>Our guides are a starting point — but nothing beats a personal consultation. Book a free 30-minute call with our expert team to discuss your specific requirements, budget, and vision. We&apos;ll create a customised plan just for you.</p>
-          </div>
+          <article className="content-body" data-anim="up">
+            <p className="lede">{guide.content}</p>
+          </article>
+          <aside className="author-card" data-anim="up">
+            <img src="/img/own/founder-700.webp" alt="" width="64" height="64" loading="lazy" />
+            <div>
+              <strong>{FOUNDER_NAME}</strong>
+              <span>Founder, Perfecplan · 15+ years and 500+ events in Delhi NCR</span>
+            </div>
+          </aside>
         </div>
       </section>
 
       <CTABanner />
 
-      <InternalLinks title="More Guides & Tips" links={otherGuides} />
+      <RelatedLinks
+        groups={[{ title: 'More guides & tips', links: otherGuides, more: { label: 'All guides', href: '/guides' } }]}
+      />
     </>
   )
 }

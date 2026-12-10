@@ -1,10 +1,11 @@
 /**
- * /wedding-themes — Themes index page.
+ * /wedding-themes — Theme index page.
  */
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { THEMES } from '@/lib/constants/themes'
+import { PageHero } from '@/components/seo/PageHero'
 
 export const metadata: Metadata = {
   title: 'Wedding Themes & Decor Ideas 2026 — Perfecplan',
@@ -15,28 +16,24 @@ export const metadata: Metadata = {
 export default function ThemesIndex() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <div className="hero-chip">✦ Wedding Themes ✦</div>
-          <h1>Wedding <em>Themes & Decor</em> Ideas</h1>
-          <p>Explore 30+ stunning wedding themes curated by Perfecplan. Find the perfect aesthetic for your celebration.</p>
-        </div>
-      </section>
+      <PageHero
+        chip="Wedding themes"
+        title={<>Wedding <em>Themes &amp; Decor</em> Ideas</>}
+        lead={`${THEMES.length} wedding themes curated by Perfecplan. Find the aesthetic for your celebration.`}
+      />
 
-      <section style={{ padding: '60px 0' }}>
+      <section className="hub-section">
         <div className="container">
-          <div className="card-grid">
+          <div className="hub-grid" data-anim="stagger">
             {THEMES.map(theme => (
-              <Link key={theme.slug} href={`/wedding-themes/${theme.slug}`} className="card">
-                <h3>{theme.name}</h3>
+              <Link key={theme.slug} href={`/wedding-themes/${theme.slug}`} className="hub-card">
+                <h2>{theme.name}</h2>
                 <p>{theme.description}</p>
-                <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <span className="hub-tags">
                   {theme.colors.map(color => (
-                    <span key={color} style={{ fontSize: '0.8rem', padding: '4px 12px', background: 'var(--color-blush)', borderRadius: 'var(--radius-full)' }}>
-                      {color}
-                    </span>
+                    <span key={color} className="tag">{color}</span>
                   ))}
-                </div>
+                </span>
               </Link>
             ))}
           </div>
