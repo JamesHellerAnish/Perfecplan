@@ -88,17 +88,25 @@ export default function Home() {
             <a className="at-pill at-pill--fill" href="#contact">Plan your event</a>
             <a className="at-pill at-pill--line" href="#season">See the season</a>
           </div>
-          <div className="at-hero-media">
-            <img
-              src="/img/own/crystal-farms-lanterns-1600.webp"
-              srcSet="/img/own/crystal-farms-lanterns-700.webp 700w, /img/own/crystal-farms-lanterns-1600.webp 1600w"
-              sizes="(min-width: 900px) 90vw, 100vw"
-              alt="Lanterns strung over a lawn and pool at dusk"
-              fetchPriority="high"
-            />
-            <video autoPlay muted loop playsInline preload="metadata" poster="/img/events/hero-reel-poster.webp" aria-label="A wedding entrance lit for the evening">
-              <source src="/assets/home/hero-reel.mp4" type="video/mp4" />
-            </video>
+          <div className="at-hero-collage">
+            {[
+              ['vip-modi', 'Narendra Modi on the LED screen at Rudraksh Convention Centre', 'modi'],
+              ['vip-yogi', 'Yogi Adityanath speaking at the Namo Book Fest', 'yogi'],
+              ['vip-japan', 'The First Lady of Japan at the Abe Memorial Corridor inauguration', 'japan'],
+              ['namo-guest-2', 'Pragati in conversation with a guest backstage', 'g2'],
+              ['namo-guest-3', 'Pragati with a guest at the press wall', 'g3'],
+              ['namo-guest-1', 'Pragati with a guest from abroad at the press wall', 'g1'],
+            ].map(([slug, alt, cls], i) => (
+              <img
+                key={slug}
+                className={cls}
+                src={`/img/events/${slug}-700.webp`}
+                srcSet={`/img/events/${slug}-700.webp 700w, /img/events/${slug}-1600.webp 1600w`}
+                sizes="(min-width: 900px) 35vw, 50vw"
+                alt={alt}
+                fetchPriority={i < 2 ? 'high' : undefined}
+              />
+            ))}
           </div>
         </div>
       </section>

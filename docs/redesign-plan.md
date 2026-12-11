@@ -309,3 +309,4 @@ Each phase is its own commit, so any step can be reverted alone.
 - Instagram is now @events_perfectplan, and Pragati's own Instagram is linked in the contact section.
 - Section backgrounds use the original site's pink gradients again (ivory to blush), not plain white.
 - Namo interview photos are shown whole, never cropped.
+- The cover now shows a collage of the fest's important guests (Narendra Modi on the Rudraksh LED screen, Yogi Adityanath, the First Lady of Japan, and Pragati with guests) in place of the venue photo.
