@@ -222,13 +222,13 @@ export default function Home() {
               <source src="/assets/home/namo-stall.mp4" type="video/mp4" />
             </video>
           </div>
-          <div className="at-guests">
+          <div className="at-namo-guests">
             {[
-              ['namo-guest-1', 'Pragati with a guest from abroad at the press wall'],
-              ['namo-guest-2', 'Pragati in conversation with a guest backstage'],
-              ['namo-guest-3', 'Pragati with a guest at the press wall'],
-            ].map(([slug, alt]) => (
-              <figure key={slug} className="at-sl">
+              ['namo-guest-1', 'Pragati with a guest from abroad at the press wall', '9 / 16'],
+              ['namo-guest-2', 'Pragati in conversation with a guest backstage', '16 / 9'],
+              ['namo-guest-3', 'Pragati with a guest at the press wall', '16 / 9'],
+            ].map(([slug, alt, ratio]) => (
+              <figure key={slug} className="at-sl" style={{ aspectRatio: ratio, '--g': ratio === '9 / 16' ? 0.5625 : 1.7778 } as React.CSSProperties}>
                 <img src={`/img/events/${slug}-700.webp`} srcSet={`/img/events/${slug}-700.webp 700w, /img/events/${slug}-1600.webp 1600w`} sizes="(min-width: 900px) 30vw, 80vw" alt={alt} loading="lazy" />
               </figure>
             ))}
