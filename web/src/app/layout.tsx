@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Outfit } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { Design3Client } from "@/components/Design3Client";
 import { SITE_NAME, SITE_URL, PHONE, PHONE_LINK, EMAIL, INSTAGRAM_URL, WHATSAPP_LINK } from "@/lib/config";
 import Link from "next/link";
 import "./globals.css";
+import "./atelier.css";
 
-const dmSerif = DM_Serif_Display({
-  weight: ["400"],
+/* Atelier type: a high-contrast Didone for headings, a geometric sans for text. */
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const outfit = Outfit({
+const jost = Jost({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -51,149 +52,86 @@ export const metadata: Metadata = {
 
 const WA_ENQUIRY_LINK = `${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Perfecplan! I'd like to inquire about event planning.")}`;
 
+const NAV = [
+  { href: "/services", label: "Services" },
+  { href: "/wedding-themes", label: "Themes" },
+  { href: "/venues", label: "Venues" },
+  { href: "/wedding-planner-in", label: "Locations" },
+  { href: "/guides", label: "Guides" },
+  { href: "/cost-guide", label: "Pricing" },
+];
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSerif.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${jost.variable}`}>
       <head>
+        {/* Font Awesome stays until the inner-page templates move to inline icons. */}
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         />
         <OrganizationJsonLd />
-        {/* Hide .reveal content before paint; Design3Client sets __pfMotion and
-            animates it in. If that never happens, drop the class after load so
-            nothing stays invisible. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('js');window.addEventListener('load',function(){setTimeout(function(){if(!window.__pfMotion)document.documentElement.classList.remove('js')},2500)})",
-          }}
-        />
       </head>
       <body>
-        <div id="scroll-progress" aria-hidden="true" />
-
-        {/* Preloader */}
-        <div id="preloader">
-          <div className="loader-wrap">
-            <div className="loader-petals">
-              <div className="petal p1" />
-              <div className="petal p2" />
-              <div className="petal p3" />
-              <div className="petal p4" />
-              <div className="petal p5" />
-            </div>
-            <p className="loader-name">Perfecplan</p>
-          </div>
-        </div>
-
-        {/* Navigation */}
-        <nav id="navbar">
-          <div className="nav-inner">
-            <Link href="/" className="logo">
-              <img src="/assets/logo/perfecplan_logo.jpeg" alt="Perfecplan" className="logo-img" />
-            </Link>
-            <ul className="menu" id="menu">
-              <li><Link href="/" className="menu-link">Home</Link></li>
-              <li><Link href="/services" className="menu-link">Services</Link></li>
-              <li><Link href="/wedding-planner-in" className="menu-link">Locations</Link></li>
-              <li><Link href="/wedding-themes" className="menu-link">Themes</Link></li>
-              <li><Link href="/venues" className="menu-link">Venues</Link></li>
-              <li><Link href="/guides" className="menu-link">Guides</Link></li>
-              <li><Link href="/cost-guide" className="menu-link">Pricing</Link></li>
-              <li><Link href="/#contact" className="menu-link menu-cta">Book a Call ✦</Link></li>
+        <header className="at-nav" id="site-nav">
+          <div className="at-nav-in">
+            <Link href="/" className="at-mark">Perfecplan</Link>
+            <ul className="at-links" id="nav-menu">
+              {NAV.map(n => (
+                <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+              ))}
+              <li className="at-links-cta"><Link href="/#contact">Book a call</Link></li>
             </ul>
-            <button className="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
-              <span /><span /><span />
+            <Link href="/#contact" className="at-pill at-pill--fill at-nav-cta">Book a call</Link>
+            <button className="at-menu-btn" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+              <span className="at-menu-open">Menu</span><span className="at-menu-close">Close</span>
             </button>
           </div>
-        </nav>
+        </header>
 
-        {/* Main Content */}
         <main>{children}</main>
 
-        {/* Footer */}
-        <footer className="site-footer">
-          <div className="wrap">
-            <div className="ft-top">
-              <div className="ft-about">
-                <div className="logo">
-                  <Link href="/">
-                    <img src="/assets/logo/perfecplan_logo.jpeg" alt="Perfecplan" className="logo-img footer-logo-img" />
-                  </Link>
-                </div>
-                <p>We Plan Your Vision. Premium event planning for those who expect the extraordinary.</p>
-                <div className="ft-social">
-                  <Link href={INSTAGRAM_URL} target="_blank" aria-label="Instagram">
-                    <i className="fab fa-instagram" />
-                  </Link>
-                </div>
-              </div>
-              <div className="ft-links">
-                <h4>Services</h4>
-                <Link href="/services/wedding-planning">Wedding Planning</Link>
-                <Link href="/services/birthday-party">Birthday Parties</Link>
-                <Link href="/services/corporate-event">Corporate Events</Link>
-                <Link href="/services/sangeet-night">Sangeet Night</Link>
-                <Link href="/services/destination-wedding">Destination Wedding</Link>
-              </div>
-              <div className="ft-links">
-                <h4>Explore</h4>
-                <Link href="/services">All Services</Link>
-                <Link href="/wedding-planner-in">All Locations</Link>
-                <Link href="/wedding-themes">Wedding Themes</Link>
-                <Link href="/guides">Planning Guides</Link>
-                <Link href="/cost-guide">Cost Guides</Link>
-              </div>
-              <div className="ft-links">
-                <h4>Popular Locations</h4>
-                <Link href="/wedding-planner-in/south-delhi">South Delhi</Link>
-                <Link href="/wedding-planner-in/gurgaon">Gurgaon</Link>
-                <Link href="/wedding-planner-in/noida">Noida</Link>
-                <Link href="/wedding-planner-in/jaipur">Jaipur</Link>
-                <Link href="/wedding-planner-in/udaipur">Udaipur</Link>
-              </div>
-              <div className="ft-links">
-                <h4>Contact</h4>
-                <p><i className="fas fa-map-marker-alt" /> Delhi NCR, India</p>
-                <p><i className="fas fa-phone-alt" /> <Link href={PHONE_LINK}>{PHONE}</Link></p>
-                <p><i className="fas fa-envelope" /> <Link href={`mailto:${EMAIL}`}>{EMAIL}</Link></p>
-              </div>
+        <footer className="at-footer">
+          <div className="at-wrap at-footer-grid">
+            <div className="at-footer-about">
+              <Link href="/" className="at-mark at-mark--light">Perfecplan</Link>
+              <p>Weddings and cultural events across Delhi NCR, planned and hosted by one family team.</p>
+              <Link href={INSTAGRAM_URL} target="_blank" className="at-footer-ig">Instagram @perfecplan.events</Link>
             </div>
-            <div className="ft-bottom">
-              <p>© {new Date().getFullYear()} Perfecplan. All rights reserved. | Made with <i className="fas fa-heart" /> in India</p>
+            <nav aria-label="Services">
+              <h2>Services</h2>
+              <Link href="/services/wedding-planning">Wedding planning</Link>
+              <Link href="/services/sangeet-night">Sangeet night</Link>
+              <Link href="/services/destination-wedding">Destination weddings</Link>
+              <Link href="/services/corporate-event">Corporate events</Link>
+              <Link href="/services/birthday-party">Birthday parties</Link>
+            </nav>
+            <nav aria-label="Explore">
+              <h2>Explore</h2>
+              <Link href="/services">All services</Link>
+              <Link href="/wedding-planner-in">All locations</Link>
+              <Link href="/wedding-themes">Wedding themes</Link>
+              <Link href="/guides">Planning guides</Link>
+              <Link href="/cost-guide">Cost guides</Link>
+            </nav>
+            <div>
+              <h2>Contact</h2>
+              <Link href={PHONE_LINK}>{PHONE}</Link>
+              <Link href={`mailto:${EMAIL}`}>{EMAIL}</Link>
+              <Link href={WA_ENQUIRY_LINK} target="_blank">WhatsApp</Link>
+              <p>Delhi NCR, India</p>
             </div>
+          </div>
+          <div className="at-wrap at-footer-base">
+            <p>© {new Date().getFullYear()} Perfecplan. All rights reserved.</p>
           </div>
         </footer>
 
-        {/* Mobile quick-contact bar */}
-        <nav className="m-bar" aria-label="Quick contact">
-          <Link href={PHONE_LINK} className="m-bar-btn">
-            <i className="fas fa-phone-alt" aria-hidden="true" /> Call
-          </Link>
-          <Link href={WA_ENQUIRY_LINK} className="m-bar-btn m-bar-btn--wa" target="_blank">
-            <i className="fab fa-whatsapp" aria-hidden="true" /> WhatsApp
-          </Link>
-          <Link href="/#contact" className="m-bar-btn m-bar-btn--cta">
-            <i className="fas fa-paper-plane" aria-hidden="true" /> Enquire
-          </Link>
+        {/* Phone booking bar */}
+        <nav className="at-mbar" aria-label="Quick contact">
+          <Link href="/#contact" className="at-pill at-pill--fill">Book a call</Link>
+          <Link href={WA_ENQUIRY_LINK} className="at-pill at-pill--line" target="_blank">WhatsApp</Link>
         </nav>
-
-        {/* WhatsApp Float */}
-        <Link
-          href={WA_ENQUIRY_LINK}
-          className="wa-btn"
-          id="waBtn"
-          target="_blank"
-          aria-label="WhatsApp"
-        >
-          <i className="fab fa-whatsapp" />
-        </Link>
-
-        {/* Back to top */}
-        <button id="btt" className="btt-btn" aria-label="Back to top">
-          <i className="fas fa-arrow-up" />
-        </button>
 
         <Design3Client />
       </body>
