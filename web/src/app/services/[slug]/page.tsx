@@ -7,14 +7,15 @@ import { notFound } from 'next/navigation'
 import { SITE_URL, OG_IMAGE } from '@/lib/config'
 import { SERVICES, getServiceBySlug, getAllServiceSlugs, getServiceFAQs } from '@/lib/constants/services'
 import { ALL_LOCATIONS } from '@/lib/constants/locations'
+import { nextAfter } from '@/lib/related'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { CTABanner } from '@/components/seo/CTABanner'
-import { InternalLinks } from '@/components/seo/InternalLinks'
+import { PageHero } from '@/components/seo/PageHero'
+import { Highlights } from '@/components/seo/Highlights'
+import { LocationDirectory } from '@/components/seo/LocationDirectory'
+import { RelatedLinks } from '@/components/seo/RelatedLinks'
 import { ServiceJsonLd, FAQPageJsonLd } from '@/components/seo/JsonLd'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -48,86 +49,70 @@ export default async function ServicePage({ params }: Props) {
 
   const faqs = getServiceFAQs(service)
 
-  // Related services — others from the same list
-  const relatedServices = SERVICES
-    .filter(s => s.slug !== slug)
-    .slice(0, 8)
+  // Related services — the next ones in the list
+  const relatedServices = nextAfter(SERVICES, SERVICES.indexOf(service), 8)
     .map(s => ({ label: s.name, href: `/services/${s.slug}` }))
-
-  // Location links — top 20 locations for this service
-  const locationLinks = ALL_LOCATIONS
-    .slice(0, 20)
-    .map(loc => ({
-      label: `${service.shortName} in ${loc.name}`,
-      href: `/services/${slug}/${loc.slug}`,
-    }))
 
   return (
     <>
       <ServiceJsonLd name={service.name} description={service.description} />
       <FAQPageJsonLd faqs={faqs} />
 
-      <section className="page-hero">
-        <div className="container">
+      <PageHero
+        breadcrumbs={
           <Breadcrumbs items={[
             { label: 'Services', href: '/services' },
             { label: service.name, href: `/services/${slug}` },
           ]} />
-          <div className="hero-chip">✦ {service.name} ✦</div>
-          <h1>{service.name} in Delhi NCR — <em>Crafted to Perfection</em></h1>
-          <p>{service.description}</p>
-          <div className="stats-row" style={{ marginTop: 32 }}>
-            <div className="stat-item"><span className="stat-num">15+</span><span className="stat-label">Years Experience</span></div>
-            <div className="stat-item"><span className="stat-num">500+</span><span className="stat-label">Events Curated</span></div>
-            <div className="stat-item"><span className="stat-num">200+</span><span className="stat-label">Venues Network</span></div>
-          </div>
-        </div>
-      </section>
+        }
+        chip={service.name}
+        title={<>{service.name} in Delhi NCR — <em>Crafted to Perfection</em></>}
+        lead={service.description}
+        stats={[
+          { label: 'Years experience', value: '15', suffix: '+' },
+          { label: 'Events curated', value: '500', suffix: '+' },
+          { label: 'Areas served', value: String(ALL_LOCATIONS.length) },
+        ]}
+      />
 
       <section className="content-section">
         <div className="container">
-          <div className="content-body">
+          <div className="content-body" data-anim="up">
             <h2>About Our {service.name} Services</h2>
             <p>{service.longDescription}</p>
-
-            <h3>Why Choose Perfecplan for {service.name}?</h3>
-            <ul>
-              <li><strong>15+ Years of Heritage Expertise</strong> — 2nd-generation event curators who understand Indian celebrations deeply.</li>
-              <li><strong>End-to-End Management</strong> — From venue selection and decor to catering, entertainment, and day-of coordination.</li>
-              <li><strong>200+ Venue Network</strong> — Exclusive access to Delhi NCR&apos;s best farmhouses, banquet halls, and event spaces.</li>
-              <li><strong>Budget-Friendly Packages</strong> — We create extraordinary events at every budget, from ₹50,000 to ₹50+ Lakhs.</li>
-              <li><strong>Trusted Vendor Network</strong> — Photographers, DJs, decorators, caterers — all vetted and reliable.</li>
-              <li><strong>Personal Touch</strong> — Founded by Pragati Sharma, every event gets hands-on attention from our leadership team.</li>
-            </ul>
-
-            <h3>What&apos;s Included in Our {service.name} Package</h3>
-            <ul>
-              <li>Free 30-minute consultation to understand your vision</li>
-              <li>Venue selection and booking coordination</li>
-              <li>Custom decor design and installation</li>
-              <li>Catering (vegetarian, non-vegetarian, multi-cuisine)</li>
-              <li>DJ, live music, and entertainment coordination</li>
-              <li>Professional photography and videography</li>
-              <li>Guest management and hospitality</li>
-              <li>Day-of event coordination and management</li>
-            </ul>
           </div>
+          <Highlights title="What's included" items={INCLUDED} />
         </div>
       </section>
 
       <CTABanner serviceName={service.name} />
 
-      <FAQSection faqs={faqs} title={`${service.name} — Frequently Asked Questions`} />
-
-      <InternalLinks
-        title={`${service.shortName} by Location`}
-        links={locationLinks}
+      <LocationDirectory
+        title={<>{service.shortName} <em>near you</em></>}
+        intro={`We plan ${service.name.toLowerCase()} across ${ALL_LOCATIONS.length} areas. Pick yours for local venues, pricing and FAQs.`}
+        href={loc => `/services/${slug}/${loc.slug}`}
       />
 
-      <InternalLinks
-        title="Other Services by Perfecplan"
-        links={relatedServices}
+      <FAQSection faqs={faqs} title={`${service.name} — FAQ`} />
+
+      <RelatedLinks
+        groups={[
+          {
+            title: 'Other services',
+            links: relatedServices,
+            more: { label: 'All services', href: '/services' },
+          },
+        ]}
       />
     </>
   )
 }
+
+const INCLUDED = [
+  { icon: 'fas fa-comments', title: 'Free consultation', text: '30 minutes to shape your vision.' },
+  { icon: 'fas fa-building', title: 'Venue booking', text: 'Farmhouses, banquets and lawns across NCR.' },
+  { icon: 'fas fa-spa', title: 'Custom decor', text: 'Designed and installed by our team.' },
+  { icon: 'fas fa-utensils', title: 'Catering', text: 'Veg, non-veg and multi-cuisine menus.' },
+  { icon: 'fas fa-camera-retro', title: 'Photo & video', text: 'Vetted photographers and cinematographers.' },
+  { icon: 'fas fa-user-check', title: 'Day-of coordination', text: 'Guest management and a team on the ground.' },
+]

@@ -1,13 +1,11 @@
 /**
- * /cost-guide — Cost guides index page.
+ * /cost-guide — Cost guide index.
  */
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { COST_GUIDES } from '@/lib/constants/guides'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
+import { PageHero } from '@/components/seo/PageHero'
 
 export const metadata: Metadata = {
   title: 'Event Cost Guides & Pricing — Delhi NCR 2026 | Perfecplan',
@@ -15,31 +13,30 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/cost-guide` },
 }
 
-export default function CostGuidesIndex() {
+export default function CostGuideIndex() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <div className="hero-chip">✦ Pricing Guides ✦</div>
-          <h1>Event <em>Cost Guides</em> — Delhi NCR 2026</h1>
-          <p>Transparent pricing guides based on real market rates. Know your budget before you plan.</p>
-        </div>
-      </section>
+      <PageHero
+        chip="Pricing guides"
+        title={<>Event <em>Cost Guides</em> — Delhi NCR 2026</>}
+        lead="Transparent pricing from real market rates. Know your budget before you plan."
+      />
 
-      <section style={{ padding: '60px 0' }}>
+      <section className="hub-section">
         <div className="container">
-          <div className="card-grid">
+          <div className="hub-grid" data-anim="stagger">
             {COST_GUIDES.map(guide => (
-              <Link key={guide.slug} href={`/cost-guide/${guide.slug}`} className="card">
-                <h3>{guide.title}</h3>
+              <Link key={guide.slug} href={`/cost-guide/${guide.slug}`} className="hub-card">
+                <h2>{guide.title}</h2>
                 <p>{guide.description}</p>
-                <div style={{ marginTop: 12 }}>
-                  {guide.priceRanges.map((range, i) => (
-                    <div key={i} style={{ fontSize: '0.85rem', marginBottom: 4 }}>
-                      <strong style={{ color: 'var(--color-gold)' }}>{range.tier}:</strong> {range.range}
+                <dl className="hub-prices">
+                  {guide.priceRanges.map(p => (
+                    <div key={p.tier}>
+                      <dt>{p.tier}</dt>
+                      <dd>{p.range}</dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               </Link>
             ))}
           </div>

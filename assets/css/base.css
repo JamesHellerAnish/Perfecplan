@@ -1,9 +1,0 @@
-/* Base styles: fonts, body, global colors, utility classes */
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Roboto:wght@400;700&display=swap');
-body {
-    background-color: #ffecaa;
-    color: #456c4d;
-    font-family: 'Roboto', Arial, sans-serif;
-}
-.rose-pink { color: #e75480; }
-.gold { color: gold; }

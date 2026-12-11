@@ -49,6 +49,8 @@ export const metadata: Metadata = {
   },
 };
 
+const WA_ENQUIRY_LINK = `${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Perfecplan! I'd like to inquire about event planning.")}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${dmSerif.variable} ${outfit.variable}`}>
@@ -58,8 +60,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         />
         <OrganizationJsonLd />
+        {/* Hide .reveal content before paint; Design3Client sets __pfMotion and
+            animates it in. If that never happens, drop the class after load so
+            nothing stays invisible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');window.addEventListener('load',function(){setTimeout(function(){if(!window.__pfMotion)document.documentElement.classList.remove('js')},2500)})",
+          }}
+        />
       </head>
       <body>
+        <div id="scroll-progress" aria-hidden="true" />
+
         {/* Preloader */}
         <div id="preloader">
           <div className="loader-wrap">
@@ -90,7 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <li><Link href="/cost-guide" className="menu-link">Pricing</Link></li>
               <li><Link href="/#contact" className="menu-link menu-cta">Book a Call ✦</Link></li>
             </ul>
-            <button className="burger" id="burger" aria-label="Toggle menu">
+            <button className="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
               <span /><span /><span />
             </button>
           </div>
@@ -125,6 +138,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link href="/services/destination-wedding">Destination Wedding</Link>
               </div>
               <div className="ft-links">
+                <h4>Explore</h4>
+                <Link href="/services">All Services</Link>
+                <Link href="/wedding-planner-in">All Locations</Link>
+                <Link href="/wedding-themes">Wedding Themes</Link>
+                <Link href="/guides">Planning Guides</Link>
+                <Link href="/cost-guide">Cost Guides</Link>
+              </div>
+              <div className="ft-links">
                 <h4>Popular Locations</h4>
                 <Link href="/wedding-planner-in/south-delhi">South Delhi</Link>
                 <Link href="/wedding-planner-in/gurgaon">Gurgaon</Link>
@@ -145,9 +166,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
 
+        {/* Mobile quick-contact bar */}
+        <nav className="m-bar" aria-label="Quick contact">
+          <Link href={PHONE_LINK} className="m-bar-btn">
+            <i className="fas fa-phone-alt" aria-hidden="true" /> Call
+          </Link>
+          <Link href={WA_ENQUIRY_LINK} className="m-bar-btn m-bar-btn--wa" target="_blank">
+            <i className="fab fa-whatsapp" aria-hidden="true" /> WhatsApp
+          </Link>
+          <Link href="/#contact" className="m-bar-btn m-bar-btn--cta">
+            <i className="fas fa-paper-plane" aria-hidden="true" /> Enquire
+          </Link>
+        </nav>
+
         {/* WhatsApp Float */}
         <Link
-          href={`${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Perfecplan! I'd like to inquire about event planning.")}`}
+          href={WA_ENQUIRY_LINK}
           className="wa-btn"
           id="waBtn"
           target="_blank"

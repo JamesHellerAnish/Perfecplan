@@ -1,6 +1,10 @@
 import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/config'
 
+// Metadata routes are route handlers under the hood; with output: 'export'
+// Next requires them to opt into static generation explicitly.
+export const dynamic = 'force-static'
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [

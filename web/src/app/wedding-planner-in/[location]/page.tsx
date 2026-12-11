@@ -4,17 +4,20 @@
  */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import { SITE_URL, OG_IMAGE } from '@/lib/config'
-import { ALL_LOCATIONS, getLocationBySlug, getAllLocationSlugs, getLocationFullName, getLocationKeywords, getLocationFAQs } from '@/lib/constants/locations'
+import { ALL_LOCATIONS, getLocationBySlug, getNearbyLocations, getAllLocationSlugs, getLocationFullName, getLocationKeywords, getLocationFAQs } from '@/lib/constants/locations'
 import { SERVICES } from '@/lib/constants/services'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { CTABanner } from '@/components/seo/CTABanner'
-import { InternalLinks } from '@/components/seo/InternalLinks'
+import { PageHero } from '@/components/seo/PageHero'
+import { PlacePhotos } from '@/components/seo/PlacePhotos'
+import { Highlights } from '@/components/seo/Highlights'
+import { RelatedLinks } from '@/components/seo/RelatedLinks'
+import { LOCATION_PHOTOS } from '@/lib/constants/placePhotos'
+import { nextAfter } from '@/lib/related'
 import { LocalBusinessJsonLd, FAQPageJsonLd } from '@/components/seo/JsonLd'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
 
 interface Props {
   params: Promise<{ location: string }>
@@ -49,77 +52,83 @@ export default async function LocationPage({ params }: Props) {
 
   const fullName = getLocationFullName(loc)
   const faqs = getLocationFAQs(loc)
+  const photos = LOCATION_PHOTOS[loc.slug] ?? []
+  const network = loc.region === 'Delhi NCR' ? 'Delhi NCR' : loc.state
 
-  // Service links for this location
-  const serviceLinks = SERVICES.map(s => ({
-    label: `${s.shortName} in ${loc.name}`,
-    href: `/services/${s.slug}/${slug}`,
+  // Next locations in the list
+  const nearby = getNearbyLocations(loc, 8).map(l => ({
+    label: l.name,
+    href: `/wedding-planner-in/${l.slug}`,
   }))
-
-  // Other locations
-  const otherLocations = ALL_LOCATIONS
-    .filter(l => l.slug !== slug && l.region === loc.region)
-    .slice(0, 16)
-    .map(l => ({
-      label: `Wedding Planner in ${l.name}`,
-      href: `/wedding-planner-in/${l.slug}`,
-    }))
 
   return (
     <>
       <LocalBusinessJsonLd areaServed={fullName} />
       <FAQPageJsonLd faqs={faqs} />
 
-      <section className="page-hero">
-        <div className="container">
+      <PageHero
+        photo={photos[0]}
+        breadcrumbs={
           <Breadcrumbs items={[
             { label: 'Locations', href: '/wedding-planner-in' },
             { label: loc.name, href: `/wedding-planner-in/${slug}` },
           ]} />
-          <div className="hero-chip">✦ {loc.region} ✦</div>
-          <h1>Best Wedding & Event Planner in <em>{fullName}</em></h1>
-          <p>Perfecplan brings 15+ years of premium event planning expertise to {fullName}. From dream weddings to corporate galas — we make every celebration extraordinary.</p>
-          <div className="stats-row" style={{ marginTop: 32 }}>
-            <div className="stat-item"><span className="stat-num">15+</span><span className="stat-label">Years Experience</span></div>
-            <div className="stat-item"><span className="stat-num">500+</span><span className="stat-label">Events in {loc.region}</span></div>
-            <div className="stat-item"><span className="stat-num">100%</span><span className="stat-label">Client Satisfaction</span></div>
-          </div>
-        </div>
-      </section>
+        }
+        chip={loc.isDestination ? `Destination · ${loc.state}` : 'Delhi NCR'}
+        title={<>Best Wedding &amp; Event Planner in <em>{fullName}</em></>}
+        lead={`15+ years of premium event planning in ${fullName} — from dream weddings to corporate galas.`}
+        stats={[
+          { label: 'Years experience', value: '15', suffix: '+' },
+          { label: 'Services here', value: String(SERVICES.length) },
+          { label: 'Client satisfaction', value: '100', suffix: '%' },
+        ]}
+      />
 
       <section className="content-section">
         <div className="container">
-          <div className="content-body">
-            <h2>Wedding & Event Planning Services in {fullName}</h2>
-            <p>Perfecplan is {fullName}&apos;s most trusted wedding and event management company. Whether you&apos;re planning a grand shaadi with 1000+ guests, an intimate engagement ceremony, a milestone birthday bash, or a professional corporate event — our team delivers flawless execution with a personal touch.</p>
-
-            <h3>Our Services in {loc.name}</h3>
-            <ul>
-              <li><strong>Wedding Planning</strong> — Complete wedding management from mehendi to reception</li>
-              <li><strong>Pre-Wedding Events</strong> — Engagement, roka, sangeet, haldi, mehendi ceremonies</li>
-              <li><strong>Birthday Parties</strong> — Themed celebrations for all ages</li>
-              <li><strong>Anniversary Celebrations</strong> — Romantic milestones honoured beautifully</li>
-              <li><strong>Corporate Events</strong> — Conferences, galas, team outings, product launches</li>
-              <li><strong>Festival Parties</strong> — Holi, Diwali, Lohri, and seasonal celebrations</li>
-              <li><strong>Destination Weddings</strong> — Multi-day celebrations at stunning venues</li>
-            </ul>
-
+          <div className="content-body" data-anim="up">
+            <h2>Wedding &amp; Event Planning in {fullName}</h2>
+            <p>
+              Perfecplan is {fullName}&apos;s trusted wedding and event management company. Whether it&apos;s
+              a grand shaadi for 1000+ guests, an intimate engagement, a milestone birthday or a corporate
+              event, our team delivers flawless execution with a personal touch.
+            </p>
             {loc.isDestination && (
-              <>
-                <h3>Destination Wedding in {loc.name}</h3>
-                <p>{loc.name} is one of India&apos;s most sought-after destination wedding locations. Perfecplan has extensive experience coordinating destination weddings in {loc.state}, with trusted local vendors, venue partnerships, and logistics expertise. From palace weddings to beachside ceremonies, we make your {loc.name} dream wedding a reality.</p>
-              </>
+              <p>
+                {loc.name} is one of India&apos;s most sought-after destination wedding locations. We
+                coordinate destination weddings across {loc.state} with trusted local vendors, venue
+                partnerships and full travel logistics — from palace weddings to beachside ceremonies.
+              </p>
             )}
-
-            <h3>Why Choose Perfecplan in {fullName}?</h3>
-            <ul>
-              <li>Local vendor network with vetted, reliable partners in {loc.region}</li>
-              <li>Venue access — farmhouses, banquet halls, resorts, and outdoor spaces</li>
-              <li>Budget-flexible packages from ₹50,000 to ₹50+ Lakhs</li>
-              <li>Dedicated on-ground team for day-of coordination</li>
-              <li>15+ years of experience with 500+ successful events</li>
-            </ul>
           </div>
+
+          <PlacePhotos ids={photos} city={photos.some(p => p.includes(loc.slug)) ? loc.name : loc.city} />
+
+          <Highlights
+            title={<>Why choose Perfecplan in {loc.name}?</>}
+            items={[
+              { icon: 'fas fa-handshake', title: 'Local vendor network', text: `Vetted, reliable partners in ${network}.` },
+              { icon: 'fas fa-building', title: 'Venue access', text: 'Farmhouses, banquets, resorts and lawns.' },
+              { icon: 'fas fa-wallet', title: 'Every budget', text: 'Packages from ₹50,000 to ₹50+ lakhs.' },
+              { icon: 'fas fa-user-check', title: 'On-ground team', text: 'Dedicated day-of coordination.' },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="svc-pick-section">
+        <div className="container">
+          <h2 className="section-title" data-anim="up">Services in <em>{loc.name}</em></h2>
+          <ul className="svc-pick" data-anim="stagger">
+            {SERVICES.map(s => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}/${slug}`} className="svc-pick-item">
+                  <i className={s.icon} aria-hidden="true" />
+                  <span>{s.shortName}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -127,14 +136,14 @@ export default async function LocationPage({ params }: Props) {
 
       <FAQSection faqs={faqs} title={`Event Planning in ${fullName} — FAQ`} />
 
-      <InternalLinks
-        title={`Services Available in ${loc.name}`}
-        links={serviceLinks.slice(0, 12)}
-      />
-
-      <InternalLinks
-        title={`Event Planners in Other ${loc.region} Locations`}
-        links={otherLocations}
+      <RelatedLinks
+        groups={[
+          {
+            title: `Near ${loc.name}`,
+            links: nearby,
+            more: { label: 'All locations', href: '/wedding-planner-in' },
+          },
+        ]}
       />
     </>
   )

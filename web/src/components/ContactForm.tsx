@@ -2,13 +2,16 @@
 
 /**
  * Contact form — design3 markup (.contact-form / .form-2col / .fg), posting to
- * /api/contact instead of send-mail.php. The response shape is unchanged:
- * { status: 'success' | 'error', message: string }.
+ * /send-mail.php. The site is a static export (no Next.js route handlers), so
+ * the PHP file in public/ is the endpoint; it runs on Hostinger's PHP runtime
+ * and answers with the original shape: { status: 'success' | 'error', message }.
  */
 
 import { useState, type FormEvent } from 'react'
 
 type Result = { status: 'success' | 'error'; message: string }
+
+const CONTACT_ENDPOINT = '/send-mail.php'
 
 export function ContactForm() {
   const [sending, setSending] = useState(false)
@@ -21,8 +24,11 @@ export function ContactForm() {
     setResult(null)
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
+        // send-mail.php only answers with JSON when it sees this header;
+        // without it, it renders an HTML thank-you page instead.
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
         body: new FormData(form),
       })
       const data: Result = await res.json()

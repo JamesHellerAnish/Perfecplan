@@ -1,0 +1,5 @@
+# core.autocrlf=true would hand these to Apache/PHP with CRLF endings after a
+# fresh checkout. They are uploaded to Hostinger verbatim from out/, so pin LF.
+*.htaccess text eol=lf
+.htaccess  text eol=lf
+*.php      text eol=lf

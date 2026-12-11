@@ -1,13 +1,11 @@
 /**
- * /guides — Guides index page.
+ * /guides — Planning guides index.
  */
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { GUIDES } from '@/lib/constants/guides'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
+import { PageHero } from '@/components/seo/PageHero'
 
 export const metadata: Metadata = {
   title: 'Wedding & Event Planning Guides — Perfecplan',
@@ -18,24 +16,21 @@ export const metadata: Metadata = {
 export default function GuidesIndex() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <div className="hero-chip">✦ Planning Guides ✦</div>
-          <h1>Wedding & Event <em>Guides</em></h1>
-          <p>Expert guides based on 15+ years of real event planning experience in Delhi NCR.</p>
-        </div>
-      </section>
+      <PageHero
+        chip="Planning guides"
+        title={<>Wedding &amp; Event <em>Guides</em></>}
+        lead="Expert guides from 15+ years of real event planning in Delhi NCR."
+      />
 
-      <section style={{ padding: '60px 0' }}>
+      <section className="hub-section">
         <div className="container">
-          <div className="card-grid">
+          <div className="hub-grid" data-anim="stagger">
             {GUIDES.map(guide => (
-              <Link key={guide.slug} href={`/guides/${guide.slug}`} className="card">
-                <span style={{ fontSize: '0.75rem', padding: '4px 12px', background: 'var(--color-blush)', borderRadius: 'var(--radius-full)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1 }}>
-                  {guide.category}
-                </span>
-                <h3 style={{ marginTop: 12 }}>{guide.title}</h3>
+              <Link key={guide.slug} href={`/guides/${guide.slug}`} className="hub-card">
+                <span className="tag tag--accent">{guide.category}</span>
+                <h2>{guide.title}</h2>
                 <p>{guide.description}</p>
+                <span className="hub-card-go" aria-hidden="true">Read <i className="fas fa-arrow-right" /></span>
               </Link>
             ))}
           </div>

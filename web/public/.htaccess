@@ -1,0 +1,101 @@
+# Perfecplan — Apache config for the Next.js static export on Hostinger.
+#
+# Copied verbatim into out/ by `next build`; upload it to public_html together
+# with the rest of the export. next.config.ts sets trailingSlash: false, so the
+# build emits /services.html while the sitemap and canonical tags advertise
+# /services — the rewrite block below bridges the two.
+
+# ----------------------------------------------------------------------
+# Canonical host + HTTPS
+# Sitemap and canonical tags use https://perfecplan.in (no www). If you serve
+# the site from www instead, comment out the www rule and flip it.
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # --------------------------------------------------------------------
+  # Clean URLs: /services/decor -> /services/decor.html
+  #
+  # The export writes BOTH services.html and a services/ directory (the
+  # directory holds the child pages), so these rules deliberately do not test
+  # for !-d -- the .html file must win over the directory of the same name.
+  # --------------------------------------------------------------------
+  # Drop a trailing slash so /services/ and /services stay one URL.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/+$ /$1 [L,R=301]
+
+  # Serve the matching .html file for an extensionless path.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ /$1.html [L]
+
+  # Never expose the .html suffix: /services.html -> /services
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [L,R=301]
+</IfModule>
+
+# Apache's own directory-slash redirect would undo the rules above, and
+# without -Indexes the directories that have no .html twin (assets/, _next/)
+# would be browsable.
+DirectorySlash Off
+Options -MultiViews -Indexes
+
+ErrorDocument 404 /404.html
+
+# next/og writes the social card as an extensionless file, so Apache cannot
+# infer its type from the name.
+<Files "opengraph-image">
+  ForceType image/png
+</Files>
+
+# ----------------------------------------------------------------------
+# Protect the contact-form lead backup written by send-mail.php
+# ----------------------------------------------------------------------
+<Files "leads_backup.json">
+  Require all denied
+</Files>
+
+# ----------------------------------------------------------------------
+# Compression
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Caching. Everything under /_next/static is content-hashed, so it is safe to
+# cache forever; HTML must stay fresh or deploys will not be picked up.
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                  "access plus 0 seconds"
+  ExpiresByType text/css                   "access plus 1 year"
+  ExpiresByType application/javascript     "access plus 1 year"
+  ExpiresByType image/jpeg                 "access plus 1 year"
+  ExpiresByType image/png                  "access plus 1 year"
+  ExpiresByType image/webp                 "access plus 1 year"
+  ExpiresByType image/svg+xml              "access plus 1 year"
+  ExpiresByType video/mp4                  "access plus 1 year"
+  ExpiresByType font/woff2                 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|jpe?g|png|webp|svg|mp4|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

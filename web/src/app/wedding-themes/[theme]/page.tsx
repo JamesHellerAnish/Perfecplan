@@ -5,15 +5,15 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SITE_URL, OG_IMAGE } from '@/lib/config'
-import { THEMES, getThemeBySlug, getAllThemeSlugs } from '@/lib/constants/themes'
+import { THEMES, COLOR_HEX, getThemeBySlug, getAllThemeSlugs } from '@/lib/constants/themes'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { CTABanner } from '@/components/seo/CTABanner'
-import { InternalLinks } from '@/components/seo/InternalLinks'
+import { PageHero } from '@/components/seo/PageHero'
+import { Highlights } from '@/components/seo/Highlights'
+import { RelatedLinks } from '@/components/seo/RelatedLinks'
+import { nextAfter } from '@/lib/related'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { FAQPageJsonLd } from '@/components/seo/JsonLd'
-// ISR: refresh prerendered HTML in the background once a day. generateStaticParams
-// still returns the full set, so every page stays prerendered on the CDN.
-export const revalidate = 86400
 
 interface Props {
   params: Promise<{ theme: string }>
@@ -52,55 +52,47 @@ export default async function ThemePage({ params }: Props) {
     { question: `How far in advance should I book for a ${theme.name.toLowerCase()} event?`, answer: `We recommend booking 3-6 months in advance for themed events. For peak wedding season (Oct-Feb), booking 8-12 months ahead ensures your preferred dates and venues are available.` },
   ]
 
-  const otherThemes = THEMES
-    .filter(t => t.slug !== slug)
-    .slice(0, 12)
-    .map(t => ({ label: t.name, href: `/wedding-themes/${t.slug}` }))
+  const otherThemes = nextAfter(THEMES, THEMES.indexOf(theme), 8)
+    .map(t => ({ label: t.name.replace(/ Wedding$/, ''), href: `/wedding-themes/${t.slug}` }))
 
   return (
     <>
       <FAQPageJsonLd faqs={faqs} />
 
-      <section className="page-hero">
-        <div className="container">
+      <PageHero
+        breadcrumbs={
           <Breadcrumbs items={[
             { label: 'Wedding Themes', href: '/wedding-themes' },
             { label: theme.name, href: `/wedding-themes/${slug}` },
           ]} />
-          <div className="hero-chip">✦ Wedding Theme ✦</div>
-          <h1><em>{theme.name}</em> — Theme & Decor Ideas</h1>
-          <p>{theme.description}</p>
-        </div>
-      </section>
+        }
+        chip="Wedding theme"
+        title={<><em>{theme.name}</em> — Theme &amp; Decor Ideas</>}
+        lead={theme.description}
+      />
 
       <section className="content-section">
         <div className="container">
-          <div className="content-body">
+          <div className="content-body" data-anim="up">
             <h2>About the {theme.name} Theme</h2>
             <p>{theme.longDescription}</p>
-
-            <h3>Colour Palette</h3>
-            <p>The signature colours for this theme: <strong>{theme.colors.join(', ')}</strong></p>
-
-            <h3>What&apos;s Included in Our {theme.name} Package</h3>
-            <ul>
-              <li>Custom theme design consultation</li>
-              <li>Themed decor installation — entrance, stage, mandap, table settings</li>
-              <li>Floral arrangements matching the colour palette</li>
-              <li>Coordinated lighting and ambiance design</li>
-              <li>Theme-appropriate entertainment and music</li>
-              <li>Photography briefing for theme-consistent coverage</li>
-              <li>Themed favours and giveaway coordination</li>
-            </ul>
-
-            <h3>Perfect For</h3>
-            <ul>
-              <li>Grand weddings and receptions</li>
-              <li>Sangeet and pre-wedding celebrations</li>
-              <li>Milestone birthdays and anniversaries</li>
-              <li>Engagement ceremonies and roka events</li>
+            <h3>Colour palette</h3>
+            <ul className="palette" aria-label={`Colour palette: ${theme.colors.join(', ')}`}>
+              {theme.colors.map(color => (
+                <li key={color}>
+                  <span className="palette-swatch" style={{ background: COLOR_HEX[color] }} aria-hidden="true" />
+                  {color}
+                </li>
+              ))}
             </ul>
           </div>
+
+          <Highlights title={<>What&apos;s in our {theme.name.toLowerCase()} package</>} items={THEME_PACKAGE} />
+
+          <p className="perfect-for" data-anim="up">
+            <strong>Perfect for:</strong> weddings &amp; receptions · sangeet &amp; pre-wedding · milestone birthdays &amp;
+            anniversaries · engagements &amp; roka
+          </p>
         </div>
       </section>
 
@@ -108,7 +100,18 @@ export default async function ThemePage({ params }: Props) {
 
       <FAQSection faqs={faqs} title={`${theme.name} — FAQ`} />
 
-      <InternalLinks title="Explore Other Wedding Themes" links={otherThemes} />
+      <RelatedLinks
+        groups={[{ title: 'More wedding themes', links: otherThemes, more: { label: 'All themes', href: '/wedding-themes' } }]}
+      />
     </>
   )
 }
+
+const THEME_PACKAGE = [
+  { icon: 'fas fa-pencil-ruler', title: 'Theme design', text: 'A custom concept built around you.' },
+  { icon: 'fas fa-archway', title: 'Themed decor', text: 'Entrance, stage, mandap and tables.' },
+  { icon: 'fas fa-spa', title: 'Matching florals', text: 'Arrangements in the theme palette.' },
+  { icon: 'fas fa-lightbulb', title: 'Lighting & ambience', text: 'Coordinated with the decor.' },
+  { icon: 'fas fa-music', title: 'Entertainment', text: 'Music and acts that fit the theme.' },
+  { icon: 'fas fa-gift', title: 'Favours', text: 'Themed giveaways, coordinated.' },
+]

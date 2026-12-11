@@ -14,6 +14,10 @@ import { getAllThemeSlugs } from '@/lib/constants/themes'
 import { getAllGuideSlugs, getAllCostGuideSlugs } from '@/lib/constants/guides'
 import { getAllVenueSlugs } from '@/lib/constants/venues'
 
+// Metadata routes are route handlers under the hood; with output: 'export'
+// Next requires them to opt into static generation explicitly.
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL
 

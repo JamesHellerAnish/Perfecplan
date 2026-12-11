@@ -10,10 +10,21 @@
  *
  * The contact form is handled by ContactForm.tsx with React state instead of
  * the DOM manipulation the original script used.
+ *
+ * Motion: layout.tsx adds `html.js` before paint so `.reveal` / `[data-anim]`
+ * content can start hidden. Setting `window.__pfMotion` tells that inline
+ * script this component took over; if it never runs, the script removes
+ * `html.js` after load so nothing stays invisible.
  */
 
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+
+declare global {
+  interface Window {
+    __pfMotion?: boolean
+  }
+}
 
 export function Design3Client() {
   const pathname = usePathname()
@@ -34,28 +45,41 @@ export function Design3Client() {
     // --- Preloader ---
     const preloader = document.getElementById('preloader')
     if (preloader && !preloader.classList.contains('loaded')) {
-      const dismiss = () => preloader.classList.add('loaded')
-      const timer = window.setTimeout(dismiss, 1200)
+      const timer = window.setTimeout(() => preloader.classList.add('loaded'), 1200)
       cleanups.push(() => window.clearTimeout(timer))
     }
 
-    // --- Navbar scroll state, back-to-top, scroll-spy ---
+    // --- Navbar scroll state, back-to-top, scroll progress, scroll-spy ---
     const navbar = document.getElementById('navbar')
     const btt = document.getElementById('btt')
+    const progress = document.getElementById('scroll-progress')
+    const spy = [...document.querySelectorAll<HTMLElement>('section[id]')]
+      .map(sec => ({ sec, link: document.querySelector(`.menu-link[href="#${sec.id}"]`) }))
+      .filter(s => s.link)
 
-    const onScroll = () => {
+    let ticking = false
+    const update = () => {
+      ticking = false
       const sy = window.scrollY
       navbar?.classList.toggle('scrolled', sy > 60)
       btt?.classList.toggle('visible', sy > 500)
-
-      document.querySelectorAll<HTMLElement>('section[id]').forEach(sec => {
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(sy / max, 1) : 0})`
+      }
+      spy.forEach(({ sec, link }) => {
         const top = sec.offsetTop - 120
-        const link = document.querySelector(`.menu-link[href="#${sec.id}"]`)
-        link?.classList.toggle('active', sy >= top && sy < top + sec.offsetHeight)
+        link!.classList.toggle('active', sy >= top && sy < top + sec.offsetHeight)
       })
     }
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(update)
+    }
     on(window, 'scroll', onScroll, { passive: true })
-    onScroll() // set correct state after a client-side navigation
+    on(window, 'resize', onScroll, { passive: true })
+    update() // set correct state after a client-side navigation
 
     if (btt) {
       on(btt, 'click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
@@ -65,41 +89,77 @@ export function Design3Client() {
     const burger = document.getElementById('burger')
     const menu = document.getElementById('menu')
     if (burger && menu) {
-      const closeMenu = () => {
-        burger.classList.remove('active')
-        menu.classList.remove('active')
+      const setOpen = (open: boolean) => {
+        burger.classList.toggle('active', open)
+        menu.classList.toggle('active', open)
+        burger.setAttribute('aria-expanded', String(open))
+        document.body.classList.toggle('menu-open', open)
       }
-      on(burger, 'click', () => {
-        burger.classList.toggle('active')
-        menu.classList.toggle('active')
+      on(burger, 'click', () => setOpen(!menu.classList.contains('active')))
+      menu.querySelectorAll('.menu-link').forEach(l => on(l, 'click', () => setOpen(false)))
+      on(document, 'keydown', e => {
+        if ((e as KeyboardEvent).key === 'Escape') setOpen(false)
       })
-      menu.querySelectorAll('.menu-link').forEach(l => on(l, 'click', closeMenu))
+      on(document, 'click', e => {
+        const t = e.target as Node
+        if (menu.classList.contains('active') && !menu.contains(t) && !burger.contains(t)) setOpen(false)
+      })
+      cleanups.push(() => setOpen(false))
     }
 
-    // --- Scroll reveal ---
-    // `.reveal` is opacity:0 until `.visible` lands, so anything that stops the
-    // observer firing leaves the page blank. Skip the animation entirely when
-    // the user prefers reduced motion.
+    // --- Scroll reveal, staggered groups and count-up numbers ---
+    window.__pfMotion = true
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reducedMotion) {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'))
+    const animated = [...new Set(document.querySelectorAll<Element>('.reveal, [data-anim]'))]
+
+    document.querySelectorAll<HTMLElement>('[data-anim="stagger"]').forEach(group => {
+      Array.from(group.children).forEach((child, i) => {
+        ;(child as HTMLElement).style.setProperty('--i', String(Math.min(i, 8)))
+      })
+    })
+
+    const countUp = (el: HTMLElement) => {
+      if (el.dataset.counted) return
+      el.dataset.counted = '1'
+      const raw = el.dataset.count ?? ''
+      const target = Number(raw)
+      if (!Number.isFinite(target) || reducedMotion) return
+      const decimals = (raw.split('.')[1] || '').length
+      const start = performance.now()
+      const step = (now: number) => {
+        const p = Math.min((now - start) / 1400, 1)
+        el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals)
+        if (p < 1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
     }
 
-    const revealObs = new IntersectionObserver(
-      entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible')
-            revealObs.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -50px 0px' },
-    )
-    if (!reducedMotion) {
-      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el))
+    const show = (el: Element) => {
+      el.classList.add('visible', 'in')
+      if (el instanceof HTMLElement && el.dataset.count !== undefined) countUp(el)
+      el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp)
     }
-    cleanups.push(() => revealObs.disconnect())
+
+    if (reducedMotion) {
+      animated.forEach(show)
+    } else {
+      const obs = new IntersectionObserver(
+        entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              show(e.target)
+              obs.unobserve(e.target)
+            }
+          })
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
+      )
+      animated.forEach(el => obs.observe(el))
+      document.querySelectorAll('[data-count]').forEach(el => {
+        if (!el.closest('.reveal, [data-anim]')) obs.observe(el)
+      })
+      cleanups.push(() => obs.disconnect())
+    }
 
     // --- FAQ accordion (home page — .faq-q/.faq-a).
     //     SEO pages use native <details>, which needs no JS. ---
@@ -120,7 +180,12 @@ export function Design3Client() {
         const target = tab.dataset.venue
         venueTabs.forEach(t => t.classList.remove('active'))
         tab.classList.add('active')
-        venuePanels.forEach(panel => panel.classList.toggle('active', panel.id === `venue-${target}`))
+        venuePanels.forEach(panel => {
+          const active = panel.id === `venue-${target}`
+          panel.classList.toggle('active', active)
+          // content in a hidden panel never intersected, so reveal it now
+          if (active) panel.querySelectorAll('.reveal, [data-anim]').forEach(show)
+        })
       })
     })
 
@@ -180,7 +245,8 @@ export function Design3Client() {
       }, 16000)
     }
 
-    const interval = window.setInterval(createPetal, 3000)
+    // fewer petals on phones
+    const interval = window.setInterval(createPetal, window.innerWidth < 768 ? 6000 : 3000)
     const burst = [0, 1, 2].map(i => window.setTimeout(createPetal, i * 500))
 
     return () => {
