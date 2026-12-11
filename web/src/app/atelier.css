@@ -381,3 +381,8 @@ body { padding-bottom: 84px; }
   .page-hero.at-phero { padding: 72px 0 88px; }
   .at-phero-photo { aspect-ratio: 16 / 7; border-radius: 28px; margin-top: 48px; }
 }
+
+/* Original site's pink gradients behind sections (user request: not plain white). */
+.at-hero, .page-hero.at-phero { background: radial-gradient(ellipse at 15% 0%, #ffe8ec 0%, transparent 55%), radial-gradient(ellipse at 90% 30%, #fff0f2 0%, transparent 50%), var(--at-ivory); }
+.at-sec:not(.at-sec--stone), .at-proof { background: linear-gradient(180deg, #fffdf8 0%, #fff0f2 50%, #fffdf8 100%); }
+.at-sec--stone { background: linear-gradient(180deg, #fff0f2 0%, #ffe8ec 50%, #fff0f2 100%); }
