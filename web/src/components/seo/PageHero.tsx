@@ -1,6 +1,6 @@
 /**
- * Shared hero for every inner page: optional place-photo backdrop, breadcrumbs,
- * chip, title, lead line and the animated stats row.
+ * Shared hero for every inner page (Atelier): breadcrumbs, a short kicker line,
+ * title, lead, an optional place photo and a row of facts.
  */
 import type { ReactNode } from 'react'
 
@@ -10,50 +10,41 @@ interface Props {
   lead?: ReactNode
   /** rendered before the chip (usually <Breadcrumbs/>) */
   breadcrumbs?: ReactNode
-  /** place photo id (see constants/placePhotos) used as a dimmed backdrop */
+  /** place photo id (see constants/placePhotos), shown under the lead */
   photo?: string
-  /** animated stats row under the lead, e.g. HERITAGE_STATS */
+  /** facts row under the photo, e.g. HERITAGE_STATS */
   stats?: Stat[]
   children?: ReactNode
 }
 
 export function PageHero({ chip, title, lead, breadcrumbs, photo, stats, children }: Props) {
   return (
-    <section className={photo ? 'page-hero page-hero--photo' : 'page-hero'}>
-      {photo && (
-        <img
-          className="page-hero-photo"
-          src={`/img/places/${photo}-1600.webp`}
-          srcSet={`/img/places/${photo}-700.webp 700w, /img/places/${photo}-1600.webp 1600w`}
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-        />
-      )}
-      <div className="page-hero-orbs" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
+    <section className="page-hero at-phero">
       <div className="container">
         {breadcrumbs}
-        <div className="hero-chip" data-anim="up">{chip}</div>
-        <h1 data-anim="up">{title}</h1>
-        {lead && <p className="page-hero-lead" data-anim="up">{lead}</p>}
-        {stats && <StatsRow stats={stats} />}
+        <p className="at-phero-kicker">{chip}</p>
+        <h1>{title}</h1>
+        {lead && <p className="page-hero-lead">{lead}</p>}
         {children}
+        {photo && (
+          <img
+            className="at-phero-photo"
+            src={`/img/places/${photo}-1600.webp`}
+            srcSet={`/img/places/${photo}-700.webp 700w, /img/places/${photo}-1600.webp 1600w`}
+            sizes="(min-width: 900px) 90vw, 100vw"
+            alt=""
+            fetchPriority="high"
+          />
+        )}
+        {stats && <StatsRow stats={stats} />}
       </div>
-      <svg className="page-hero-curve" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,40 C480,80 960,0 1440,40 L1440,60 L0,60 Z" fill="currentColor" />
-      </svg>
     </section>
   )
 }
 
 export interface Stat {
   label: string
-  /** numeric string, counted up on scroll */
+  /** numeric string */
   value: string
   /** printed after the number, e.g. "+" or " ★" */
   suffix?: string
@@ -68,7 +59,7 @@ export const HERITAGE_STATS: Stat[] = [
 
 export function StatsRow({ stats }: { stats: Stat[] }) {
   return (
-    <dl className="stats-row" data-anim="stagger">
+    <dl className="stats-row at-spec">
       {stats.map(s => (
         <div key={s.label} className="stat-item">
           <dt className="stat-label">{s.label}</dt>

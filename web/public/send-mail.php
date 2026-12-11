@@ -1,8 +1,8 @@
 <?php
 /**
  * Perfecplan - Hostinger Contact Form PHP Mail Handler
- * Domain: perfecplan.in
- * Recipient: pragati.sharma@perfecplan.in
+ * Domain: perfectplan.co.in
+ * Recipient: pragati.sharma@perfectplan.co.in
  *
  * Lives in public/, so `next build` copies it verbatim into out/ and it is
  * deployed to Hostinger alongside the static HTML. The Next.js /api/contact
@@ -19,7 +19,7 @@ if ($isAjax || (isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT']
 }
 
 // Allow CORS if needed
-$allowedDomains = ['perfecplan.in', 'www.perfecplan.in'];
+$allowedDomains = ['perfectplan.co.in', 'www.perfectplan.co.in', 'perfecplan.in', 'www.perfecplan.in'];
 $origin = isset($_SERVER['HTTP_ORIGIN']) ? parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST) : '';
 if (in_array($origin, $allowedDomains, true)) {
     header('Access-Control-Allow-Origin: ' . $_SERVER['HTTP_ORIGIN']);
@@ -93,8 +93,8 @@ $existingLeads[] = $leadData;
 @file_put_contents($leadFile, json_encode($existingLeads, JSON_PRETTY_PRINT), LOCK_EX);
 
 // 2. Configure Email Parameters
-$to          = 'pragati.sharma@perfecplan.in';
-$fromEmail   = 'noreply@perfecplan.in';
+$to          = 'pragati.sharma@perfectplan.co.in';
+$fromEmail   = 'noreply@perfectplan.co.in';
 $subject     = "💍 New Event Inquiry: {$name} ({$event})";
 
 // HTML Email Body with Shaadi Season Theme
@@ -145,7 +145,7 @@ $emailBody = "
             </div>
         </div>
         <div class='footer'>
-            Submitted on " . date('d M Y \a\t h:i A') . " IST via perfecplan.in
+            Submitted on " . date('d M Y \a\t h:i A') . " IST via perfectplan.co.in
         </div>
     </div>
 </body>

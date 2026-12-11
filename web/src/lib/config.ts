@@ -6,7 +6,7 @@ export const PHONE_LINK = 'tel:+919910947123'
 export const EMAIL = 'pragati.sharma@perfectplan.co.in'
 export const WHATSAPP_NUMBER = '919910947123'
 export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`
-export const INSTAGRAM_URL = 'https://instagram.com/perfecplan.events'
+export const INSTAGRAM_URL = 'https://www.instagram.com/events_perfectplan/'
 export const CALENDLY_URL = 'https://calendly.com/pragati-sharma-perfecplan/30min'
 export const FOUNDER_NAME = 'Pragati Sharma'
 export const FOUNDER_TITLE = 'Founder & Lead Curator'
@@ -26,3 +26,4 @@ export const OG_IMAGE = {
   height: 630,
   alt: `${SITE_NAME} — Delhi NCR's Premier Wedding & Event Planners`,
 }
+export const FOUNDER_INSTAGRAM_URL = 'https://www.instagram.com/pragatti.sharrmaa/'
