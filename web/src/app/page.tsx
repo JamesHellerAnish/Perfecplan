@@ -103,8 +103,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Experience strip (same figures as the original site) */}
+      <section className="at-proof" aria-label="Perfecplan in numbers">
+        <dl className="at-wrap at-proof-row">
+          <div><dt>Years of experience</dt><dd>15+</dd></div>
+          <div><dt>Celebrations hosted</dt><dd>500+</dd></div>
+          <div><dt>Areas served</dt><dd>197</dd></div>
+          <div><dt>Services</dt><dd>25</dd></div>
+        </dl>
+      </section>
+
       {/* Wedding season + upcoming event */}
-      <section id="season" className="at-sec" style={{ paddingTop: 0 }} aria-labelledby="season-title">
+      <section id="season" className="at-sec" aria-labelledby="season-title">
         <div className="at-wrap at-banner">
           <article className="at-season">
             <div className="at-collage">

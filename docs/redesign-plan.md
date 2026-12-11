@@ -304,3 +304,4 @@ Each phase is its own commit, so any step can be reverted alone.
   - floating WhatsApp button
   - back-to-top
   - scroll progress line
+- The experience strip (15+ years, 500+ celebrations, 197 areas, 25 services) is back under the hero.
