@@ -291,3 +291,16 @@ Each phase is its own commit, so any step can be reverted alone.
 - Prune the dead rules from `globals.css`.
 - Swap Font Awesome icons in the templates for inline SVG.
 - Confirm the 15+ / 500+ / 4.9 claims.
+
+**11 Dec 2026: second pass (user feedback)**
+- Page base is back to the original ivory `#fffdf8`, and alternating panels use the original blush `#fff0f2`.
+- The header and footer use the "PP by Pragati" logo (`/assets/logo/perfecplan-mark.webp`, cropped from the original PNG) in place of the word mark.
+- Namo Book Fest is now a collage:
+  - the chanting reel
+  - three b-roll loops with no identified people: packed hall, red-carpet rangoli, students at a stall
+  - two photos
+- The original utility controls are restored with their original styles:
+  - phone Call / WhatsApp / Enquire bar
+  - floating WhatsApp button
+  - back-to-top
+  - scroll progress line

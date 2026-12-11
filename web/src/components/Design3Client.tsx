@@ -4,8 +4,9 @@
  * Site-wide client behaviour for the Atelier design.
  *
  * The redesign keeps motion to the hover slides in CSS, so the old preloader,
- * floating petals, scroll reveal, count-ups, scroll progress and back-to-top
- * button are gone. What is left is the phone menu, the nav's scrolled state and waking slider photos.
+ * floating petals, scroll reveal and count-ups are gone. Kept from the original:
+ * the phone menu, scroll progress, back-to-top and the nav's scrolled state;
+ * new: waking slider photos.
  */
 
 import { useEffect } from 'react'
@@ -28,7 +29,21 @@ export function Design3Client() {
     const onToggle = () => setOpen(!nav.classList.contains('is-open'))
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
     const onLink = (e: Event) => { if ((e.target as Element).closest('a')) setOpen(false) }
-    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12)
+    const btt = document.getElementById('btt')
+    const progress = document.getElementById('scroll-progress')
+    let ticking = false
+    const update = () => {
+      ticking = false
+      const sy = window.scrollY
+      nav.classList.toggle('is-scrolled', sy > 12)
+      btt?.classList.toggle('visible', sy > 500)
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(sy / max, 1) : 0})`
+      }
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }
+    const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
     // Photos after the first in a slider sit off to the side, where lazy
     // loading never sees them. Load a slider's photos once someone points at,
     // touches or focuses it.
@@ -46,7 +61,8 @@ export function Design3Client() {
     document.addEventListener('pointerover', wake, { passive: true })
     document.addEventListener('touchstart', wake, { passive: true })
     document.addEventListener('focusin', wake)
-    onScroll()
+    btt?.addEventListener('click', toTop)
+    update()
 
     return () => {
       setOpen(false)
@@ -54,6 +70,7 @@ export function Design3Client() {
       menu.removeEventListener('click', onLink)
       document.removeEventListener('keydown', onKey)
       window.removeEventListener('scroll', onScroll)
+      btt?.removeEventListener('click', toTop)
       document.removeEventListener('pointerover', wake)
       document.removeEventListener('touchstart', wake)
       document.removeEventListener('focusin', wake)

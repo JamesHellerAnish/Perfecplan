@@ -73,9 +73,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OrganizationJsonLd />
       </head>
       <body>
+        <div id="scroll-progress" aria-hidden="true" />
         <header className="at-nav" id="site-nav">
           <div className="at-nav-in">
-            <Link href="/" className="at-mark">Perfecplan</Link>
+            <Link href="/" className="at-mark" aria-label="Perfecplan home">
+              <img src="/assets/logo/perfecplan-mark.webp" alt="Perfecplan by Pragati" width="342" height="292" />
+            </Link>
             <ul className="at-links" id="nav-menu">
               {NAV.map(n => (
                 <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
@@ -94,7 +97,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="at-footer">
           <div className="at-wrap at-footer-grid">
             <div className="at-footer-about">
-              <Link href="/" className="at-mark at-mark--light">Perfecplan</Link>
+              <Link href="/" className="at-mark at-mark--light" aria-label="Perfecplan home">
+                <img src="/assets/logo/perfecplan-mark.webp" alt="Perfecplan by Pragati" width="342" height="292" />
+              </Link>
               <p>Weddings and cultural events across Delhi NCR, planned and hosted by one family team.</p>
               <Link href={INSTAGRAM_URL} target="_blank" className="at-footer-ig">Instagram @perfecplan.events</Link>
             </div>
@@ -127,11 +132,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
 
-        {/* Phone booking bar */}
-        <nav className="at-mbar" aria-label="Quick contact">
-          <Link href="/#contact" className="at-pill at-pill--fill">Book a call</Link>
-          <Link href={WA_ENQUIRY_LINK} className="at-pill at-pill--line" target="_blank">WhatsApp</Link>
+        {/* Phone quick-contact bar (same three actions as the original site) */}
+        <nav className="m-bar" aria-label="Quick contact">
+          <Link href={PHONE_LINK} className="m-bar-btn">
+            <i className="fas fa-phone-alt" aria-hidden="true" /> Call
+          </Link>
+          <Link href={WA_ENQUIRY_LINK} className="m-bar-btn m-bar-btn--wa" target="_blank">
+            <i className="fab fa-whatsapp" aria-hidden="true" /> WhatsApp
+          </Link>
+          <Link href="/#contact" className="m-bar-btn m-bar-btn--cta">
+            <i className="fas fa-paper-plane" aria-hidden="true" /> Enquire
+          </Link>
         </nav>
+
+        {/* Floating WhatsApp */}
+        <Link href={WA_ENQUIRY_LINK} className="wa-btn" id="waBtn" target="_blank" aria-label="WhatsApp">
+          <i className="fab fa-whatsapp" />
+        </Link>
+
+        {/* Back to top */}
+        <button id="btt" className="btt-btn" aria-label="Back to top">
+          <i className="fas fa-arrow-up" />
+        </button>
 
         <Design3Client />
       </body>

@@ -9,7 +9,8 @@
   --at-ink: #231815;
   --at-muted: #6f625d;
   --at-label: #74665f;
-  --at-stone: #f5f1ec;
+  --at-stone: #fff0f2; /* the original site's blush */
+  --at-ivory: #fffdf8; /* the original site's base */
   --at-line: #eee7e1;
   --at-maroon: #8b1a2b;
   --at-maroon-deep: #5e0f1c;
@@ -20,11 +21,6 @@
   --at-r-lg: 24px;
 
   /* Re-point the legacy tokens used by the inner-page templates. */
-  --ivory: #fff;
-  --linen: #f5f1ec;
-  --blush: #f5f1ec;
-  --peach: #f5f1ec;
-  --warm-bg: #fff;
   --dark: #231815;
   --brown: #231815;
   --text: #3a2c28;
@@ -38,7 +34,7 @@
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: #fff; color: var(--at-ink); font-weight: 300; }
+body { background: var(--at-ivory); color: var(--at-ink); font-weight: 300; }
 body::before, body::after { content: none !important; background: none !important; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: inherit; }
 /* Retire the one-accent-word headline treatment everywhere. */
@@ -67,26 +63,27 @@ h1 i, h2 i, h3 i, h1 em, h2 em { font-style: inherit; color: inherit; }
 .at-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 
 /* ---------- Nav ---------- */
-.at-nav { position: sticky; top: 0; z-index: 50; background: #ffffffeb; backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.at-nav { position: sticky; top: 0; z-index: 50; background: #fffdf8eb; backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .at-nav.is-scrolled, .at-nav.is-open { border-bottom-color: var(--at-line); }
 .at-nav-in { max-width: 1320px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .at-mark { font-family: var(--font-display); font-size: 25px; color: var(--at-ink); text-decoration: none; letter-spacing: -.01em; }
-.at-mark--light { color: #fff; }
+.at-mark { display: inline-flex; align-items: center; }
+.at-mark img { height: 52px; width: auto; display: block; }
+.at-mark--light img { height: 84px; background: #fffdf8; border-radius: 16px; padding: 8px 12px; box-sizing: content-box; }
 .at-nav-cta { display: none; }
 .at-menu-btn { min-height: 44px; padding: 0 18px; border: 1px solid #e3d6cc; border-radius: 999px; background: #fff; font: 400 14px var(--font-body); color: var(--at-ink); cursor: pointer; }
 .at-menu-close, .at-nav.is-open .at-menu-open { display: none; }
 .at-nav.is-open .at-menu-close { display: inline; }
 .at-links { display: none; list-style: none; width: 100%; margin: 0; padding: 4px 0 20px; }
 .at-nav.is-open .at-links { display: block; }
+.at-nav.is-open { background: var(--at-ivory); }
 .at-links a { display: flex; align-items: center; min-height: 54px; border-bottom: 1px solid #f2ebe5; font-family: var(--font-display); font-size: 26px; color: var(--at-ink); text-decoration: none; }
 .at-links-cta a { color: var(--at-maroon); border-bottom: 0; }
 
-/* ---------- Phone booking bar ---------- */
-.at-mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 8px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: #fffffff2; border-top: 1px solid var(--at-line); }
-.at-mbar .at-pill { flex: 1; }
-body { padding-bottom: 72px; }
-body.menu-open .at-mbar { display: none; }
-.m-bar, .wa-btn, .btt-btn, #scroll-progress, #preloader { display: none !important; }
+/* ---------- Utility buttons: the original site's m-bar, wa-btn, btt-btn and
+   scroll progress (styled in globals.css) are kept as they were. ---------- */
+body { padding-bottom: 84px; }
+#scroll-progress { background: var(--at-maroon); }
 
 /* ---------- Footer ---------- */
 .at-footer { background: var(--at-ink); color: #cbbdb3; padding: 64px 0 24px; font-size: 15px; }
@@ -120,7 +117,7 @@ body.menu-open .at-mbar { display: none; }
 .at-hero { padding: 48px 0 96px; }
 .at-hero-media { position: relative; width: 100%; margin-top: 30px; }
 .at-hero-media > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
-.at-hero-media video { position: absolute; right: 12px; bottom: -48px; width: 34%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 4px solid #fff; box-shadow: 0 24px 48px -24px #23181580; background: var(--at-ink); }
+.at-hero-media video { position: absolute; right: 12px; bottom: -48px; width: 34%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 4px solid var(--at-ivory); box-shadow: 0 24px 48px -24px #23181580; background: var(--at-ink); }
 
 /* ---------- Season banner + premiere ---------- */
 .at-banner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -129,6 +126,8 @@ body.menu-open .at-mbar { display: none; }
 .at-collage > * { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; background: #2a0a14; }
 .at-collage .tall { grid-row: span 2; }
 .at-collage .wide { grid-column: span 2; }
+.at-collage--page { width: 100%; margin-top: 28px; }
+.at-collage--page > * { background: var(--at-stone); }
 .at-season-copy { padding: 32px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
 .at-season-copy .at-h2 { color: #fff; }
 .at-season-copy p { color: #e5d6cc; line-height: 1.65; margin: 0; max-width: 46ch; }
@@ -170,7 +169,7 @@ body.menu-open .at-mbar { display: none; }
 
 /* ---------- Three ways to plan ---------- */
 .at-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.at-plan { background: #fff; border-radius: var(--at-r-lg); padding: 10px; display: flex; flex-direction: column; }
+.at-plan { background: var(--at-ivory); border-radius: var(--at-r-lg); padding: 10px; display: flex; flex-direction: column; }
 .at-plan > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; }
 .at-plan-body { padding: 22px 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .at-plan-body .at-guests { margin: 0; font-size: 14px; color: var(--at-maroon); }
@@ -226,6 +225,10 @@ body.menu-open .at-mbar { display: none; }
 .at-contact .btn-fill { min-height: 48px; border-radius: 999px; background: var(--at-maroon); box-shadow: none; }
 
 /* ============ Wider screens ============ */
+@media (min-width: 768px) {
+  body { padding-bottom: 0; }
+}
+
 @media (min-width: 640px) {
   .at-rail .at-card { flex-basis: 44%; }
   .at-explore { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -233,8 +236,6 @@ body.menu-open .at-mbar { display: none; }
 }
 
 @media (min-width: 900px) {
-  body { padding-bottom: 0; }
-  .at-mbar { display: none; }
   .at-wrap { padding: 0 5%; }
   .at-nav-in { padding: 16px 5%; flex-wrap: nowrap; }
   .at-links { display: flex !important; order: 0; width: auto; gap: 30px; padding: 0; margin-left: auto; }
@@ -253,6 +254,11 @@ body.menu-open .at-mbar { display: none; }
   .at-season { flex-direction: row; padding: 12px; }
   .at-collage { flex: 1.35; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, 200px); }
   .at-collage > * { min-height: 0; }
+  .at-collage--page { margin-top: 40px; grid-template-rows: repeat(3, 230px); gap: 10px; }
+  .at-collage--page > * { border-radius: 18px; }
+  .at-mark img { height: 64px; }
+  .at-footer-grid { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .at-footer { padding: 88px 0 28px; }
   .at-collage .dwide { grid-column: span 2; }
   .at-season-copy { flex: 1; padding: 40px 32px; justify-content: center; }
   .at-premiere { flex-direction: row; align-items: center; gap: 12px; padding: 12px; }
@@ -305,7 +311,7 @@ body.menu-open .at-mbar { display: none; }
    ============================================ */
 .container { padding-left: 20px; padding-right: 20px; }
 
-.page-hero.at-phero { background: #fff; color: var(--at-ink); padding: 40px 0 56px; overflow: visible; }
+.page-hero.at-phero { background: var(--at-ivory); color: var(--at-ink); padding: 40px 0 56px; overflow: visible; }
 .page-hero.at-phero::after { content: none; }
 .at-phero h1 { color: var(--at-ink); font-size: clamp(36px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -.015em; margin: 10px auto 0; max-width: 18ch; }
 .at-phero-kicker { margin: 18px 0 0; font-size: 15px; color: var(--at-maroon); }

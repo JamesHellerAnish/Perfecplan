@@ -196,17 +196,22 @@ export default function Home() {
         <div className="at-wrap at-center">
           <h2 id="namo-title" className="at-h2">Namo Book Fest</h2>
           <p className="at-lead">Varanasi, October 2026. Books, ideas and young voices, with guests from India and Japan on stage.</p>
-          <Slides
-            className="at-wide"
-            sizes="(min-width: 900px) 90vw, 100vw"
-            caption="The stage, the hall and the keynote"
-            pics={[
-              pic('/img/events/namo-chanting-700.webp', 'Students opening the day with Vedic chanting'),
-              pic('/img/events/namo-audience-700.webp', 'Audience filling the auditorium'),
-              pic('/img/events/namo-keynote-700.webp', 'A guest speaker at a flower-decked podium'),
-              pic('/img/events/namo-anthem-700.webp', 'Guests standing on stage before the Indian flag'),
-            ]}
-          />
+          <div className="at-collage at-collage--page">
+            <video className="tall" autoPlay muted loop playsInline preload="metadata" poster="/img/events/namo-chanting-700.webp" aria-label="Students opening the day with Vedic chanting">
+              <source src="/assets/events/namo-chanting.mp4" type="video/mp4" />
+            </video>
+            <img src="/img/events/namo-audience-700.webp" alt="Audience filling the auditorium" loading="lazy" />
+            <img src="/img/events/namo-anthem-700.webp" alt="Guests standing on stage before the Indian flag" loading="lazy" />
+            <video className="wide" autoPlay muted loop playsInline preload="metadata" poster="/img/events/namo-hall-poster.webp" aria-label="A packed auditorium of students">
+              <source src="/assets/home/namo-hall.mp4" type="video/mp4" />
+            </video>
+            <video autoPlay muted loop playsInline preload="metadata" poster="/img/events/namo-rangoli-poster.webp" aria-label="Red carpet and flower rangoli at the entrance">
+              <source src="/assets/home/namo-rangoli.mp4" type="video/mp4" />
+            </video>
+            <video className="dwide" autoPlay muted loop playsInline preload="metadata" poster="/img/events/namo-stall-poster.webp" aria-label="Students reading at a book stall">
+              <source src="/assets/home/namo-stall.mp4" type="video/mp4" />
+            </video>
+          </div>
           <dl className="at-spec">
             <div><dt>Venue</dt><dd>Rudraksh Convention Centre</dd></div>
             <div><dt>City</dt><dd>Varanasi</dd></div>
