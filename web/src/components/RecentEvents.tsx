@@ -15,6 +15,27 @@ const NAMO_PHOTOS: Photo[] = [
   { slug: 'namo-felicitation', caption: 'Felicitations on the main stage', alt: 'A guest being felicitated with a shawl on stage' },
 ]
 
+const DIWALI_PHOTOS: Photo[] = [
+  { slug: 'diwali-lawn', caption: 'Garden seating under fairy lights', alt: 'Lawn seating framed by glowing light spheres' },
+  { slug: 'diwali-courtyard', caption: 'A courtyard strung with lights', alt: 'Courtyard tables beneath strings of lights' },
+  { slug: 'diwali-buffet', caption: 'Live counters under the canopy', alt: 'Buffet counters under a lit white canopy' },
+  { slug: 'diwali-tree', caption: 'Lanterns in the old tree', alt: 'Colourful lanterns hanging from a large tree' },
+  { slug: 'diwali-entrance', caption: 'A glowing welcome', alt: 'An entrance lined with warm fairy lights' },
+]
+
+function PhotoStrip({ photos }: { photos: Photo[] }) {
+  return (
+    <div className="event-photos" data-anim="stagger">
+      {photos.map((p) => (
+        <figure key={p.slug} className="event-photo">
+          <img {...img(p.slug)} sizes="(min-width: 900px) 20vw, (min-width: 600px) 33vw, 50vw" alt={p.alt} loading="lazy" />
+          <figcaption>{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
 const img = (slug: string) => ({
   src: `/img/events/${slug}-700.webp`,
   srcSet: `/img/events/${slug}-700.webp 700w, /img/events/${slug}-1600.webp 1600w`,
@@ -61,19 +82,13 @@ export function RecentEvents() {
           </div>
         </article>
 
-        <div className="event-photos" data-anim="stagger">
-          {NAMO_PHOTOS.map((p) => (
-            <figure key={p.slug} className="event-photo">
-              <img {...img(p.slug)} sizes="(min-width: 900px) 20vw, (min-width: 600px) 33vw, 50vw" alt={p.alt} loading="lazy" />
-              <figcaption>{p.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <PhotoStrip photos={NAMO_PHOTOS} />
 
         <article className="event-feature event-feature--compact reveal">
-          <div className="event-media event-media--placeholder" aria-hidden="true">
-            <span className="event-diya">🪔</span>
-            <small>Photos coming soon</small>
+          <div className="event-media event-media--portrait">
+            <video autoPlay muted loop playsInline preload="none" poster="/img/events/diwali-poster.webp" aria-label="Walking up the fairy-lit path at Max Mueller Bhavan">
+              <source src="/assets/events/diwali-walkthrough.mp4" type="video/mp4" />
+            </video>
           </div>
           <div className="event-body">
             <span className="event-chip">
@@ -86,10 +101,18 @@ export function RecentEvents() {
               {' Max Mueller Bhavan, New Delhi'}
             </p>
             <p>
-              An evening of diyas, marigolds and music to celebrate the festival of lights with friends old and new.
+              An evening of light in the gardens of Max Mueller Bhavan. Pathways glowed with fairy lights, lanterns
+              swayed in the trees, and guests gathered over dinner on the lawn to celebrate the festival of lights.
             </p>
+            <ul className="event-points">
+              <li><i className="fas fa-lightbulb" aria-hidden="true"></i> Fairy-lit pathways, trees and light spheres</li>
+              <li><i className="fas fa-utensils" aria-hidden="true"></i> Live food counters under a lit canopy</li>
+              <li><i className="fas fa-camera" aria-hidden="true"></i> A selfie mirror booth for guests</li>
+            </ul>
           </div>
         </article>
+
+        <PhotoStrip photos={DIWALI_PHOTOS} />
       </div>
     </section>
   )

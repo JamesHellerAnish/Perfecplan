@@ -5719,11 +5719,12 @@ body.menu-open .m-bar {
 }
 
 .event-feature--compact {
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 340px 1fr;
 }
 
-.event-feature--compact .event-media {
-  min-height: 220px;
+.event-media--portrait {
+  aspect-ratio: 9 / 13;
+  min-height: 0;
 }
 
 .event-media--placeholder {
@@ -5756,6 +5757,9 @@ body.menu-open .m-bar {
   .event-media {
     aspect-ratio: 16 / 9;
     min-height: 0;
+  }
+  .event-media--portrait {
+    aspect-ratio: 4 / 5;
   }
   .event-body {
     padding: 26px 22px;
