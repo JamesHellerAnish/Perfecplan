@@ -5,10 +5,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SITE_URL, OG_IMAGE } from '@/lib/config'
-import { THEMES, COLOR_HEX, getThemeBySlug, getAllThemeSlugs } from '@/lib/constants/themes'
+import { THEMES, getThemeBySlug, getAllThemeSlugs } from '@/lib/constants/themes'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { CTABanner } from '@/components/seo/CTABanner'
 import { PageHero } from '@/components/seo/PageHero'
+import { MoodStrip, SwatchGrid } from '@/components/seo/ThemePalette'
 import { Highlights } from '@/components/seo/Highlights'
 import { RelatedLinks } from '@/components/seo/RelatedLinks'
 import { nextAfter } from '@/lib/related'
@@ -69,7 +70,9 @@ export default async function ThemePage({ params }: Props) {
         chip="Wedding theme"
         title={<><em>{theme.name}</em> — Theme &amp; Decor Ideas</>}
         lead={theme.description}
-      />
+      >
+        <MoodStrip colors={theme.colors} className="mood-strip--hero" />
+      </PageHero>
 
       <section className="content-section">
         <div className="container">
@@ -77,14 +80,7 @@ export default async function ThemePage({ params }: Props) {
             <h2>About the {theme.name} Theme</h2>
             <p>{theme.longDescription}</p>
             <h3>Colour palette</h3>
-            <ul className="palette" aria-label={`Colour palette: ${theme.colors.join(', ')}`}>
-              {theme.colors.map(color => (
-                <li key={color}>
-                  <span className="palette-swatch" style={{ background: COLOR_HEX[color] }} aria-hidden="true" />
-                  {color}
-                </li>
-              ))}
-            </ul>
+            <SwatchGrid colors={theme.colors} />
           </div>
 
           <Highlights title={<>What&apos;s in our {theme.name.toLowerCase()} package</>} items={THEME_PACKAGE} />

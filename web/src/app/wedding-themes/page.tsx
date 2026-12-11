@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { THEMES } from '@/lib/constants/themes'
 import { PageHero } from '@/components/seo/PageHero'
+import { MoodStrip, ColorTag } from '@/components/seo/ThemePalette'
 
 export const metadata: Metadata = {
   title: 'Wedding Themes & Decor Ideas 2026 — Perfecplan',
@@ -26,12 +27,13 @@ export default function ThemesIndex() {
         <div className="container">
           <div className="hub-grid" data-anim="stagger">
             {THEMES.map(theme => (
-              <Link key={theme.slug} href={`/wedding-themes/${theme.slug}`} className="hub-card">
+              <Link key={theme.slug} href={`/wedding-themes/${theme.slug}`} className="hub-card hub-card--theme">
+                <MoodStrip colors={theme.colors} />
                 <h2>{theme.name}</h2>
                 <p>{theme.description}</p>
                 <span className="hub-tags">
                   {theme.colors.map(color => (
-                    <span key={color} className="tag">{color}</span>
+                    <ColorTag key={color} name={color} />
                   ))}
                 </span>
               </Link>
