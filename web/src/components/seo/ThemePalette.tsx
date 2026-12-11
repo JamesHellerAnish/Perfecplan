@@ -41,3 +41,19 @@ export function SwatchGrid({ colors }: { colors: string[] }) {
     </ul>
   )
 }
+
+/** Concept image for a theme, shown whole (4:3) so nothing is cropped. */
+export function ThemeImage({ slug, name, sizes, eager = false }: { slug: string; name: string; sizes: string; eager?: boolean }) {
+  return (
+    <img
+      className="theme-img"
+      src={`/img/themes/${slug}-700.webp`}
+      srcSet={`/img/themes/${slug}-700.webp 700w, /img/themes/${slug}-1600.webp 1600w`}
+      sizes={sizes}
+      alt={`${name} decor concept`}
+      width={700}
+      height={525}
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  )
+}

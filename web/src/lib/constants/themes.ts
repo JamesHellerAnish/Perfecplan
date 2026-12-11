@@ -96,3 +96,12 @@ export const COLOR_HEX: Record<string, string> = {
   Crystal: '#E6F0F5',
   'Ice Blue': '#CFE6F2',
 }
+
+/**
+ * Themes with an AI-generated concept image (Google Flow) in
+ * /public/img/themes/{slug}-{700,1600}.webp. Others fall back to colour cues.
+ */
+export const THEME_IMAGES = new Set([
+  'royal-rajasthani', 'pastel-floral', 'bollywood-glam', 'rustic-vintage', 'south-indian',
+  'mughal-elegance', 'beach-destination', 'garden-enchanted', 'minimalist-modern', 'punjabi-traditional',
+])
