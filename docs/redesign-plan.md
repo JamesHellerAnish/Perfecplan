@@ -305,3 +305,5 @@ Each phase is its own commit, so any step can be reverted alone.
   - back-to-top
   - scroll progress line
 - The experience strip (15+ years, 500+ celebrations, 197 areas, 25 services) is back under the hero.
+- Namo now has a row of three photos of Pragati with guests (Suzene, Anupriya, Ashok Srivastava); names are kept out of the captions and alt text.
+- Instagram is now @events_perfectplan, and Pragati's own Instagram is linked in the contact section.

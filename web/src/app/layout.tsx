@@ -101,7 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <img src="/assets/logo/perfecplan-mark.webp" alt="Perfecplan by Pragati" width="342" height="292" />
               </Link>
               <p>Weddings and cultural events across Delhi NCR, planned and hosted by one family team.</p>
-              <Link href={INSTAGRAM_URL} target="_blank" className="at-footer-ig">Instagram @perfecplan.events</Link>
+              <Link href={INSTAGRAM_URL} target="_blank" className="at-footer-ig">Instagram @events_perfectplan</Link>
             </div>
             <nav aria-label="Services">
               <h2>Services</h2>

@@ -167,6 +167,12 @@ body { padding-bottom: 84px; }
 .at-spec dt { font-size: 14px; color: var(--at-label); }
 .at-spec dd { margin: 0; font-family: var(--font-display); font-size: 19px; text-align: right; }
 
+/* Namo guests row: swipe on phones, three across on desktop */
+.at-guests { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 10px -20px 0; padding: 0 20px; width: calc(100% + 40px); }
+.at-guests::-webkit-scrollbar { display: none; }
+.at-guests > figure { flex: 0 0 78%; aspect-ratio: 4 / 5; margin: 0; scroll-snap-align: center; }
+.at-guests img { width: 100%; height: 100%; object-fit: cover; }
+
 /* ---------- Services rail ---------- */
 .at-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 28px; }
 .at-rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 4px; }
@@ -268,6 +274,8 @@ body { padding-bottom: 84px; }
   .at-collage > * { min-height: 0; }
   .at-collage--page { margin-top: 40px; grid-template-rows: repeat(3, 230px); gap: 10px; }
   .at-collage--page > * { border-radius: 18px; }
+  .at-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; overflow: visible; margin: 10px 0 0; padding: 0; width: 100%; }
+  .at-guests > figure { aspect-ratio: 4 / 5; }
   .at-mark img { height: 64px; }
   .at-footer-grid { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
   .at-footer { padding: 88px 0 28px; }

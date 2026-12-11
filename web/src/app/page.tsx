@@ -7,7 +7,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContactForm } from '@/components/ContactForm'
-import { CALENDLY_URL, EMAIL, INSTAGRAM_URL, PHONE, PHONE_LINK, WHATSAPP_LINK } from '@/lib/config'
+import { FOUNDER_INSTAGRAM_URL, CALENDLY_URL, EMAIL, INSTAGRAM_URL, PHONE, PHONE_LINK, WHATSAPP_LINK } from '@/lib/config'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -222,6 +222,17 @@ export default function Home() {
               <source src="/assets/home/namo-stall.mp4" type="video/mp4" />
             </video>
           </div>
+          <div className="at-guests">
+            {[
+              ['namo-guest-1', 'Pragati with a guest from abroad at the press wall'],
+              ['namo-guest-2', 'Pragati in conversation with a guest backstage'],
+              ['namo-guest-3', 'Pragati with a guest at the press wall'],
+            ].map(([slug, alt]) => (
+              <figure key={slug} className="at-sl">
+                <img src={`/img/events/${slug}-700.webp`} srcSet={`/img/events/${slug}-700.webp 700w, /img/events/${slug}-1600.webp 1600w`} sizes="(min-width: 900px) 30vw, 80vw" alt={alt} loading="lazy" />
+              </figure>
+            ))}
+          </div>
           <dl className="at-spec">
             <div><dt>Venue</dt><dd>Rudraksh Convention Centre</dd></div>
             <div><dt>City</dt><dd>Varanasi</dd></div>
@@ -359,7 +370,8 @@ export default function Home() {
             <div className="at-contact-meta">
               <a href={PHONE_LINK}>{PHONE}</a>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram</a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram @events_perfectplan</a>
+              <a href={FOUNDER_INSTAGRAM_URL} target="_blank" rel="noopener">Pragati on Instagram</a>
             </div>
           </div>
           <div className="at-contact" id="calendly">
