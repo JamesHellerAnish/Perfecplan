@@ -104,4 +104,5 @@ export const COLOR_HEX: Record<string, string> = {
 export const THEME_IMAGES = new Set([
   'royal-rajasthani', 'pastel-floral', 'bollywood-glam', 'rustic-vintage', 'south-indian',
   'mughal-elegance', 'beach-destination', 'garden-enchanted', 'minimalist-modern', 'punjabi-traditional',
+  'art-deco', 'boho-chic', 'celestial-starry', 'cherry-blossom', 'eco-green', 'forest-fairy', 'golden-jubilee', 'lavender-dreams', 'marigold-magic', 'masquerade-ball', 'monsoon-romance', 'neon-glow', 'palace-heritage', 'rose-gold-blush', 'royal-marwari', 'sangeet-carnival', 'sufi-night', 'tropical-paradise', 'vintage-bollywood', 'white-luxury', 'winter-wonderland',
 ])
