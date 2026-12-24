@@ -325,3 +325,4 @@ Each phase is its own commit, so any step can be reverted alone.
 - Each of the 25 services has its own picture. Index pages have hero photos.
 - Still to do: other NCR areas and destinations keep their place photos.
 - "Plan with us" is now a row of panels: the one pointed at widens sideways and shows its line (same behaviour as the Drift & Grow site). Phones get full-width rows.
+- Deployed to perfectplan.co.in on 25 December 2026. `tools/upload.py` uploads the zipped export in resumable chunks.
