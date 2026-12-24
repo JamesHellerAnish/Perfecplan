@@ -100,12 +100,12 @@ const PLANS = [
 ]
 
 const EXPLORE = [
-  { href: '/services', title: 'Services', note: '25 services', img: '/img/events/wed-mandap-700.webp' },
-  { href: '/wedding-planner-in', title: 'Locations', note: '197 areas', img: '/img/venues/lutyens-700.webp' },
-  { href: '/wedding-themes', title: 'Themes', note: '31 themes', img: '/img/decor/mehendi-tents-700.webp' },
-  { href: '/venues', title: 'Venues', note: 'Two farmhouses', img: '/img/own/crystal-farms-lawn-700.webp' },
-  { href: '/guides', title: 'Guides', note: '20 guides', img: '/img/own/gallery-4-700.webp' },
-  { href: '/cost-guide', title: 'Pricing', note: '15 cost guides', img: '/img/events/gala-chandelier-700.webp' },
+  { href: '/services', title: 'Services', note: '25 services', text: 'Mehendi, sangeet, haldi, the wedding, birthdays and corporate evenings.', img: '/img/events/wed-mandap-700.webp' },
+  { href: '/wedding-planner-in', title: 'Locations', note: '197 areas', text: 'Every part of Delhi NCR, and destination cities across India.', img: '/img/venues/lutyens-700.webp' },
+  { href: '/wedding-themes', title: 'Themes', note: '31 themes', text: 'Colours, flowers and décor ideas, from royal Rajasthani to pastel.', img: '/img/decor/mehendi-tents-700.webp' },
+  { href: '/venues', title: 'Venues', note: '2 farmhouses', text: 'Jade Garden and Crystal Farms, with pools, lawns and lounges.', img: '/img/own/crystal-farms-lawn-700.webp' },
+  { href: '/guides', title: 'Guides', note: '20 guides', text: 'Checklists, muhurat dates and ideas for every function.', img: '/img/own/gallery-4-700.webp' },
+  { href: '/cost-guide', title: 'Pricing', note: '15 guides', text: 'What each part of an event costs in Delhi NCR.', img: '/img/events/gala-chandelier-700.webp' },
 ]
 
 const AREAS = [
@@ -336,9 +336,12 @@ export default function Home() {
           <div className="at-explore">
             {EXPLORE.map(e => (
               <Link key={e.href} href={e.href} className="at-ex">
-                <img src={e.img} alt="" loading="lazy" />
-                <strong>{e.title}</strong>
-                <span>{e.note}</span>
+                <img src={e.img} srcSet={srcSet(e.img)} sizes="(min-width: 900px) 520px, 100vw" alt="" loading="lazy" />
+                <span className="at-ex-copy">
+                  <strong>{e.title}</strong>
+                  <span>{e.note}</span>
+                  <span className="at-ex-more"><span>{e.text}</span></span>
+                </span>
               </Link>
             ))}
           </div>
