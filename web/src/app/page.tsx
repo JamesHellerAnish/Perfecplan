@@ -1,17 +1,405 @@
 /**
- * Homepage. Markup mirrors the live build (sections, images, explore tiles).
+ * Homepage — Atelier design, mobile-first (styles in app/atelier.css).
+ *
+ * People in event photos are deliberately not named (safety). Photos in an
+ * `.at-tr` strip swipe on phones and glide on hover on desktop. The banner,
+ * Namo, Premiere and wheel sections move with the scroll (ScrollScenes.tsx).
+ * Event photos and films are exported by tools/media.py.
  */
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { ContactForm } from '@/components/ContactForm'
+import { ScrollScenes } from '@/components/ScrollScenes'
+import { FOUNDER_INSTAGRAM_URL, CALENDLY_URL, EMAIL, INSTAGRAM_URL, PHONE, PHONE_LINK, WHATSAPP_LINK } from '@/lib/config'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
+type Pic = { src: string; alt: string }
+
+/** `/img/<dir>/<slug>-700.webp` with its 1600 px sibling. */
+const pic = (path: string, alt: string): Pic => ({ src: path, alt })
+const srcSet = (src: string) =>
+  src.endsWith('-700.webp') ? `${src} 700w, ${src.replace('-700.webp', '-1600.webp')} 1600w` : undefined
+
+function Slides({ pics, caption, sizes, className = '', eager = false }: {
+  pics: Pic[]; caption?: string; sizes: string; className?: string; eager?: boolean
+}) {
+  return (
+    <div className={`at-sl ${className}`} tabIndex={pics.length > 1 ? 0 : undefined}>
+      <div className="at-tr">
+        {pics.map(p => (
+          <img key={p.src} src={p.src} srcSet={srcSet(p.src)} sizes={sizes} alt={p.alt} loading={eager ? undefined : 'lazy'} />
+        ))}
+      </div>
+      {caption && <span className="at-cap">{caption}</span>}
+    </div>
+  )
+}
+
+const WA_SEASON = `${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Perfecplan! I'd like to book my wedding for the 2026-27 season.")}`
+
+/** An event photo from /img/events; `ratio` shows the whole picture, uncropped. */
+function Photo({ slug, alt, ratio, sizes = '(min-width: 900px) 700px, 90vw', className }: {
+  slug: string; alt: string; ratio?: string; sizes?: string; className?: string
+}) {
+  return (
+    <img
+      className={className}
+      src={`/img/events/${slug}-700.webp`}
+      srcSet={`/img/events/${slug}-700.webp 700w, /img/events/${slug}-1600.webp 1600w`}
+      sizes={sizes}
+      style={ratio ? { aspectRatio: ratio } : undefined}
+      alt={alt}
+      loading="lazy"
+    />
+  )
+}
+
+function Film({ name, label, ratio }: { name: string; label: string; ratio: string }) {
+  const poster = name.endsWith('-loop') ? name : `${name}-poster`
+  return (
+    <video data-film muted loop playsInline preload="none" poster={`/img/events/${poster}.webp`} style={{ aspectRatio: ratio }} aria-label={label}>
+      <source src={`/assets/home/${name}.mp4`} type="video/mp4" />
+    </video>
+  )
+}
+
+const NB = '(min-width: 900px) 30vw, 50vw'
+const PN = '(min-width: 900px) 24vw, 48vw'
+
+/** Photo, alt text, event, line. */
+const WHEEL = [
+  ['wed-garland', 'A bride in pink holding the garland', 'A winter wedding', 'The varmala walk'],
+  ['wed-mandap', 'A mandap draped in marigold orange', 'A winter wedding', 'Mandap on the lawn'],
+  ['wed-dance', 'The bride dancing with her family', 'A winter wedding', 'The dance floor'],
+  ['haldi-stage', 'A white and yellow haldi stage under trees', 'Haldi', 'Garden stage'],
+  ['haldi-family', 'Family in yellow at the haldi', 'Haldi', 'Everyone in yellow'],
+  ['mehendi-hands', 'A circle of hands with fresh mehendi', 'Mehendi', 'Hands around the bride'],
+  ['gala-arch', 'A floral arch at a wedding entrance', 'A VIP wedding', 'The floral entrance'],
+  ['gala-arrival', 'Narendra Modi arriving on the red carpet', 'A VIP wedding', 'Arrival on the red carpet'],
+  ['gala-chandelier', 'A chandelier over the dining arches', 'A VIP wedding', 'Dining décor'],
+  ['diwali-courtyard', 'Courtyard tables beneath strings of lights', 'Diwali at Max Mueller Bhavan', 'The lit courtyard'],
+  ['diwali-tree', 'Colourful lanterns hanging from a large tree', 'Diwali at Max Mueller Bhavan', 'Lanterns in the tree'],
+]
+
+const SERVICES = [
+  { href: '/services/wedding-planning', title: 'Wedding planning', text: 'Mehendi to reception, planned as one celebration.', pics: [pic('/img/events/wed-stage-700.webp', 'A white sofa on a floral wedding stage'), pic('/img/events/wed-mandap-700.webp', 'A mandap draped in marigold orange')] },
+  { href: '/services/sangeet-night', title: 'Sangeet night', text: 'Stage, sound, choreography and a dance floor that fills.', pics: [pic('/img/decor/sangeet-stage-700.webp', 'A lit sangeet stage under chandeliers')] },
+  { href: '/services/mehendi-ceremony', title: 'Mehendi', text: 'Colourful tents, artists and an easy afternoon for guests.', pics: [pic('/img/events/mehendi-detail-700.webp', 'Fresh mehendi on hands and feet'), pic('/img/events/mehendi-smile-700.webp', 'The bride laughing at her mehendi')] },
+  { href: '/services/haldi-ceremony', title: 'Haldi', text: 'Marigold yellows, fresh flowers and room for the mess.', pics: [pic('/img/events/haldi-stage-700.webp', 'A white and yellow haldi stage under trees'), pic('/img/events/haldi-family-700.webp', 'Family in yellow at the haldi')] },
+  { href: '/services/wedding-reception', title: 'Reception', text: 'A tented dinner or a ballroom, with the menu to match.', pics: [pic('/img/events/gala-hall-700.webp', 'A floral walkway under chandeliers'), pic('/img/events/gala-drapes-700.webp', 'Fresh flowers against red and ivory drapes')] },
+  { href: '/services/engagement-ceremony', title: 'Engagement', text: 'A ring exchange set, décor and dinner for the families.', pics: [pic('/img/own/gallery-4-700.webp', 'A floral arch entrance'), pic('/img/own/gallery-2-700.webp', 'A green-and-gold stage setup')] },
+]
+
+const PLANS = [
+  { title: 'Intimate', guests: 'Up to 100 guests', img: '/img/own/crystal-farms-lawn-700.webp', items: ['Venue and décor', 'Catering, veg or non-veg', 'Photography and film', 'DJ and day-of coordination'] },
+  { title: 'Grand', guests: '100 to 500 guests', img: '/img/own/gallery-8-700.webp', items: ['Every function, mehendi to reception', 'Premium venue and décor', 'Multi-cuisine catering', 'Guest management and hospitality'] },
+  { title: 'Destination', guests: '500+ guests', img: '/img/places/udaipur-city-palace-golden-700.webp', items: ['End-to-end destination planning', 'A theme and décor made for you', 'Baraat, fireworks and grand entry', 'Stays and travel for guests'] },
+]
+
+const EXPLORE = [
+  { href: '/services', title: 'Services', note: '25 services', text: 'Mehendi, sangeet, haldi, the wedding, birthdays and corporate evenings.', img: '/img/events/wed-mandap-700.webp' },
+  { href: '/wedding-planner-in', title: 'Locations', note: '197 areas', text: 'Every part of Delhi NCR, and destination cities across India.', img: '/img/venues/lutyens-700.webp' },
+  { href: '/wedding-themes', title: 'Themes', note: '31 themes', text: 'Colours, flowers and décor ideas, from royal Rajasthani to pastel.', img: '/img/decor/mehendi-tents-700.webp' },
+  { href: '/venues', title: 'Venues', note: '2 farmhouses', text: 'Jade Garden and Crystal Farms, with pools, lawns and lounges.', img: '/img/own/crystal-farms-lawn-700.webp' },
+  { href: '/guides', title: 'Guides', note: '20 guides', text: 'Checklists, muhurat dates and ideas for every function.', img: '/img/own/gallery-4-700.webp' },
+  { href: '/cost-guide', title: 'Pricing', note: '15 guides', text: 'What each part of an event costs in Delhi NCR.', img: '/img/events/gala-chandelier-700.webp' },
+]
+
+const AREAS = [
+  ['south-delhi', 'South Delhi'], ['chattarpur', 'Chattarpur'], ['dwarka', 'Dwarka'], ['punjabi-bagh', 'Punjabi Bagh'],
+  ['pitampura', 'Pitampura'], ['aerocity', 'Aerocity'], ['vasant-kunj', 'Vasant Kunj'], ['civil-lines', 'Civil Lines'],
+  ['gurgaon', 'Gurgaon'], ['noida', 'Noida'],
+]
+
+const FAQ = [
+  ['How far in advance should we book?', 'Three to six months for large events and one to two months for smaller ones. For the October to February season, book eight to twelve months ahead.'],
+  ['Do you plan destination weddings?', 'Yes. We plan across India, including Jaipur, Udaipur, Goa and Rishikesh, with vendors we already work with there.'],
+  ['What do your packages include?', 'Venue, décor, catering, entertainment, photography, guest management, logistics and day-of coordination. Each part can be added or left out.'],
+  ['Can you work within our budget?', 'Yes. Tell us the number on the first call and we will plan around it, showing where the money goes.'],
+  ['Do you provide catering?', 'Yes. We run multi-cuisine menus with a focus on Indian food, and plan for every dietary need on the guest list.'],
+  ['Who will we work with?', 'Our founder takes the first call and stays with your event, with one family team planning and hosting it on the day.'],
+]
+
 export default function Home() {
   return (
     <>
-<section id="hero" className="hero-section"><div className="hero-bg"><video autoPlay muted loop playsInline><source src="/assets/entry-grand-2.mp4" type="video/mp4" /></video><div className="hero-dim"></div><div className="hero-floral-overlay"></div></div><div className="hero-body"><div className="hero-chip reveal">✦ Delhi NCR&#x27;s Premier Wedding Planners ✦</div><h1 className="hero-h1 reveal">Your Dream Wedding,<br />{"Crafted to "}<i>Perfection</i></h1><p className="hero-p reveal">From intimate ceremonies to grand celebrations — we curate every detail of your royal Delhi NCR wedding with heritage, heart &amp; flawless execution.</p><div className="hero-btns reveal"><a className="btn-fill" id="heroBookBtn" href="#contact">Plan My Wedding</a><a className="btn-line" href="#gallery">View Our Work</a></div></div><a href="#banner" className="hero-scroll" aria-label="Scroll to explore"><span></span></a><div className="hero-bottom-curve"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,80 C360,140 1080,0 1440,80 L1440,120 L0,120 Z" fill="currentColor" /></svg></div></section><section className="counter-strip" aria-label="Perfecplan in numbers"><div className="wrap"><dl className="counters" data-anim="stagger"><div><dt>Years of legacy</dt><dd><span data-count="15">15</span>+</dd></div><div><dt>Celebrations</dt><dd><span data-count="500">500</span>+</dd></div><div><dt>Areas served</dt><dd><span data-count="197">197</span></dd></div><div><dt>Services</dt><dd><span data-count="25">25</span></dd></div></dl></div></section><section id="banner" className="banner-section"><div className="wrap"><div className="banner-card banner-card--event" data-anim="zoom"><div className="banner-img-wrap"><img src="/img/own/banner-holi-1600.webp" srcSet="/img/own/banner-holi-700.webp 700w, /img/own/banner-holi-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw" alt="Shaadi Season Celebration by Perfecplan" /><div className="banner-img-overlay"></div></div><div className="banner-content"><div className="banner-deco">💍</div><span className="banner-chip"><i className="fas fa-fire"></i>{" Shaadi Season is Here!"}</span><h2>Shaadi Season 2026–27 🎊</h2><p>{"The most auspicious wedding season is upon us!"}{" "}<strong>Book your dream Delhi NCR wedding</strong>{" with Perfecplan — from intimate roka ceremonies to grand sangeet nights & royal wedding celebrations. 15+ years of heritage expertise at your service."}</p><div className="banner-highlight"><i className="fas fa-calendar-check"></i><span><strong>Farmhouse &amp; Banquet Venues Available</strong>{" —"}{" "}<em>Book early for Oct–Feb peak dates</em></span></div><div className="banner-actions"><a className="btn-fill" href="#contact">{"Book Your Wedding "}<i className="fas fa-arrow-right"></i></a><a className="btn-line banner-wa-btn" target="_blank" href="https://wa.me/919910947123?text=Hi%20Perfecplan!%20I&#x27;d%20like%20to%20plan%20my%20wedding%20for%20Shaadi%20Season%202026-27."><i className="fab fa-whatsapp"></i>{" WhatsApp Us"}</a></div></div></div></div></section><section id="about" className="about-section sec"><div className="wrap"><div className="about-flex"><div className="about-photos reveal" data-anim="left"><div className="photo-main"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=550&amp;h=700&amp;fit=crop" alt="Perfecplan event" /></div><div className="photo-accent"><img src="https://images.unsplash.com/photo-1478146059778-26028b07395a?w=300&amp;h=380&amp;fit=crop" alt="Event detail" /></div><div className="photo-badge"><strong>15+</strong><span>Years of Legacy</span></div></div><div className="about-copy reveal" data-anim="right"><span className="label-sm">~ About Us ~</span><h2>{"Delhi NCR's Most Trusted "}<i>Wedding Planners</i></h2><p>Founded by Pragati Sharma, a 2nd-generation event curator with deep roots in hosting Indian-style celebrations, Perfecplan is Delhi NCR&#x27;s go-to wedding event management company. We blend the warmth of tradition with modern luxury — from grand sangeet nights and mehendi ceremonies to royal wedding receptions. Every celebration reflects our dedication, attention to detail, and a legacy of creating moments that families cherish forever.</p><div className="about-pills"><span><i className="fas fa-ring"></i>{" Wedding Specialists"}</span><span><i className="fas fa-heart"></i>{" Heartfelt Service"}</span><span><i className="fas fa-star"></i>{" Flawless Execution"}</span><span><i className="fas fa-handshake"></i>{" 15+ Years Legacy"}</span></div><a className="btn-fill" href="#services">Explore Services</a></div></div></div></section><section id="services" className="services-section sec"><div className="wrap"><div className="sec-head reveal"><span className="label-sm">~ Our Expertise ~</span><h2>{"Wedding & Event "}<i>Services</i></h2><p>Your dream wedding, and every celebration that matters, crafted with perfection</p></div><div className="srv-cards"><div className="srv-card reveal" id="srv-wedding-planning"><div className="srv-img"><img src="/img/own/gallery-5-700.webp" srcSet="/img/own/gallery-5-700.webp 700w, /img/own/gallery-5-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 84vw" alt="Chandelier and floral stage décor by Perfecplan" loading="lazy" /><div className="srv-badge"><i className="fas fa-ring"></i></div></div><div className="srv-body"><h3>Wedding Planning</h3><p>Complete wedding planning from mehendi to reception — curated with 15+ years of heritage expertise.</p><a href="/services/wedding-planning">{"View Details "}<i className="fas fa-arrow-right"></i></a></div></div><div className="srv-card reveal" id="srv-mehendi-ceremony"><div className="srv-img"><img src="/img/decor/mehendi-tents-700.webp" srcSet="/img/decor/mehendi-tents-700.webp 700w, /img/decor/mehendi-tents-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 84vw" alt="Colourful outdoor tents set for a mehendi" loading="lazy" /><div className="srv-badge"><i className="fas fa-paint-brush"></i></div></div><div className="srv-body"><h3>Mehendi Ceremony Planning</h3><p>Beautiful mehendi ceremonies with stunning decor, live mehendi artists, and vibrant entertainment.</p><a href="/services/mehendi-ceremony">{"View Details "}<i className="fas fa-arrow-right"></i></a></div></div><div className="srv-card reveal" id="srv-sangeet-night"><div className="srv-img"><img src="/img/decor/sangeet-stage-700.webp" srcSet="/img/decor/sangeet-stage-700.webp 700w, /img/decor/sangeet-stage-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 84vw" alt="A lit sangeet stage under chandeliers" loading="lazy" /><div className="srv-badge"><i className="fas fa-music"></i></div></div><div className="srv-body"><h3>Sangeet Night Planning</h3><p>High-energy sangeet nights with choreography, DJ, live performances, and spectacular stage setups.</p><a href="/services/sangeet-night">{"View Details "}<i className="fas fa-arrow-right"></i></a></div></div><div className="srv-card reveal" id="srv-haldi-ceremony"><div className="srv-img"><img src="/img/decor/haldi-drapes-700.webp" srcSet="/img/decor/haldi-drapes-700.webp 700w, /img/decor/haldi-drapes-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 84vw" alt="Yellow and orange drapes at an outdoor haldi" loading="lazy" /><div className="srv-badge"><i className="fas fa-sun"></i></div></div><div className="srv-body"><h3>Haldi Ceremony Planning</h3><p>Bright, joyful haldi ceremonies with traditional yellow-themed decor and heartfelt celebrations.</p><a href="/services/haldi-ceremony">{"View Details "}<i className="fas fa-arrow-right"></i></a></div></div><div className="srv-card reveal" id="srv-wedding-reception"><div className="srv-img"><img src="/img/own/gallery-8-700.webp" srcSet="/img/own/gallery-8-700.webp 700w, /img/own/gallery-8-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 84vw" alt="A tented dining setup with chandeliers by Perfecplan" loading="lazy" /><div className="srv-badge"><i className="fas fa-glass-cheers"></i></div></div><div className="srv-body"><h3>Wedding Reception Planning</h3><p>Grand wedding receptions with luxury decor, multi-cuisine catering, and world-class entertainment.</p><a href="/services/wedding-reception">{"View Details "}<i className="fas fa-arrow-right"></i></a></div></div><div className="srv-card reveal" id="srv-engagement-ceremony"><div className="srv-img"><img src="/img/own/gallery-4-700.webp" srcSet="/img/own/gallery-4-700.webp 700w, /img/own/gallery-4-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 84vw" alt="A floral arch entrance by Perfecplan" loading="lazy" /><div className="srv-badge"><i className="fas fa-gem"></i></div></div><div className="srv-body"><h3>Engagement Ceremony Planning</h3><p>Elegant engagement ceremonies with ring exchange setups, decor, and celebration planning.</p><a href="/services/engagement-ceremony">{"View Details "}<i className="fas fa-arrow-right"></i></a></div></div></div><div className="sec-more reveal"><a className="btn-line btn-line--dark" href="/services">{"View all "}{"25"}{" services "}<i className="fas fa-arrow-right"></i></a></div></div></section><section id="packages" className="packages-section"><div className="wrap"><div className="sec-head reveal"><span className="label-sm">~ Wedding Packages ~</span><h2>{"Choose Your "}<i>Wedding Style</i></h2><p>Tailored packages for every vision and budget</p></div><div className="pkg-grid"><div className="pkg-card reveal"><div className="pkg-photo" aria-hidden="true"><img src="/img/own/crystal-farms-lawn-700.webp" alt="" loading="lazy" /></div><div className="pkg-icon"><i className="fas fa-heart"></i></div><h3>Intimate Wedding</h3><p className="pkg-guests">Up to 100 guests</p><ul className="pkg-features"><li><i className="fas fa-check"></i>{" Venue selection & décor"}</li><li><i className="fas fa-check"></i>{" Catering (Veg / Non-Veg)"}</li><li><i className="fas fa-check"></i>{" Photography & videography"}</li><li><i className="fas fa-check"></i>{" DJ & entertainment"}</li><li><i className="fas fa-check"></i>{" Day-of coordination"}</li></ul><a className="btn-fill" href="#contact">Get Quote</a></div><div className="pkg-card featured reveal"><span className="pkg-badge">Most Popular</span><div className="pkg-photo" aria-hidden="true"><img src="/img/own/gallery-8-700.webp" alt="" loading="lazy" /></div><div className="pkg-icon"><i className="fas fa-crown"></i></div><h3>Grand Wedding</h3><p className="pkg-guests">100 – 500 guests</p><ul className="pkg-features"><li><i className="fas fa-check"></i>{" Full wedding planning (Mehendi to Reception)"}</li><li><i className="fas fa-check"></i>{" Premium venue & luxury décor"}</li><li><i className="fas fa-check"></i>{" Multi-cuisine catering"}</li><li><i className="fas fa-check"></i>{" Celebrity DJ & live performers"}</li><li><i className="fas fa-check"></i>{" Photography, drone & cinematic film"}</li><li><i className="fas fa-check"></i>{" Guest management & hospitality"}</li></ul><a className="btn-fill" href="#contact">Get Quote</a></div><div className="pkg-card reveal"><div className="pkg-photo" aria-hidden="true"><img src="/img/places/udaipur-city-palace-golden-700.webp" alt="" loading="lazy" /></div><div className="pkg-icon"><i className="fas fa-gem"></i></div><h3>Royal Wedding</h3><p className="pkg-guests">500+ guests</p><ul className="pkg-features"><li><i className="fas fa-check"></i>{" End-to-end destination wedding"}</li><li><i className="fas fa-check"></i>{" Bespoke theme & couture décor"}</li><li><i className="fas fa-check"></i>{" Celebrity artist performance"}</li><li><i className="fas fa-check"></i>{" Baraat, fireworks & grand entry"}</li><li><i className="fas fa-check"></i>{" Luxury accommodation coordination"}</li><li><i className="fas fa-check"></i>{" Dedicated on-ground team"}</li></ul><a className="btn-fill" href="#contact">Get Quote</a></div></div></div></section><section id="gallery" className="gallery-section sec"><div className="wrap"><div className="sec-head reveal"><span className="label-sm">~ Our Portfolio ~</span><h2>{"Event "}<i>Gallery</i></h2></div><div className="gallery-grid"><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-1-700.webp" srcSet="/img/own/gallery-1-700.webp 700w, /img/own/gallery-1-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="Colourful umbrella and floral décor by Perfecplan" loading="lazy" /></div><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-2-700.webp" srcSet="/img/own/gallery-2-700.webp 700w, /img/own/gallery-2-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="A green-and-gold stage setup by Perfecplan" loading="lazy" /></div><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-3-700.webp" srcSet="/img/own/gallery-3-700.webp 700w, /img/own/gallery-3-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="Crystal chandelier and blossoms by Perfecplan" loading="lazy" /></div><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-4-700.webp" srcSet="/img/own/gallery-4-700.webp 700w, /img/own/gallery-4-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="A floral arch entrance by Perfecplan" loading="lazy" /></div><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-5-700.webp" srcSet="/img/own/gallery-5-700.webp 700w, /img/own/gallery-5-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="Chandelier and floral stage décor by Perfecplan" loading="lazy" /></div><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-6-700.webp" srcSet="/img/own/gallery-6-700.webp 700w, /img/own/gallery-6-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="Table greenery detail by Perfecplan" loading="lazy" /></div><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-7-700.webp" srcSet="/img/own/gallery-7-700.webp 700w, /img/own/gallery-7-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="A floral buffet setup by Perfecplan" loading="lazy" /></div><div className="g-item reveal" data-anim="zoom"><img src="/img/own/gallery-8-700.webp" srcSet="/img/own/gallery-8-700.webp 700w, /img/own/gallery-8-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw" alt="A tented dining setup with chandeliers by Perfecplan" loading="lazy" /></div></div></div></section><section id="team" className="team-section sec"><div className="wrap"><div className="sec-head reveal"><span className="label-sm">~ The Visionary ~</span><h2>{"Meet The "}<i>Founder</i></h2></div><div className="founder-showcase"><div className="founder-card reveal" data-anim="zoom" id="tm-founder"><div className="founder-photo"><img src="/img/own/founder-700.webp" srcSet="/img/own/founder-700.webp 700w, /img/own/founder-1600.webp 1600w" sizes="(min-width: 768px) 420px, 90vw" alt="Pragati Sharma — Founder &amp; Lead Curator" loading="lazy" /><div className="founder-social"><a target="_blank" aria-label="Instagram" href="https://www.instagram.com/pragattisharrma_?stkn=MTcyZjU2anAwMHczMw=="><i className="fab fa-instagram"></i></a></div></div><div className="founder-info"><h3>Pragati Sharma</h3><span className="founder-role">Founder &amp; Lead Curator</span><p>With deep expertise in hosting celebration-style parties and events, Pragati is also a model and an aspiring actress. Yet her true passion and unwavering focus remains on curating unforgettable event experiences.</p><a target="_blank" className="founder-ig-link" href="https://www.instagram.com/pragattisharrma_?stkn=MTcyZjU2anAwMHczMw=="><i className="fab fa-instagram"></i>{" Follow on Instagram"}</a></div></div></div></div></section><section id="farmhouse" className="farmhouse-section sec"><div className="wrap"><div className="sec-head reveal"><span className="label-sm">~ Exclusive Venues ~</span><h2>{"Our Associated "}<i>Venues</i></h2><p>Handpicked luxury farmhouses for your dream celebrations in Delhi NCR</p></div><div className="venue-tabs reveal"><button className="venue-tab-btn active" data-venue="jade-garden"><i className="fas fa-leaf"></i>{" Jade Garden"}</button><button className="venue-tab-btn" data-venue="crystal-farms"><i className="fas fa-gem"></i>{" Crystal Farms"}</button></div><div className="venue-panel active" id="venue-jade-garden"><div className="fh-showcase"><div className="fh-hero reveal"><img src="/assets/farmhouse/photo-3.jpeg" alt="Jade Garden — Poolside Night View" /><div className="fh-hero-overlay"><span className="fh-tag">Featured Venue</span><h3>Jade Garden</h3><p><i className="fas fa-map-marker-alt"></i>{" Delhi NCR, India"}</p></div></div><div className="fh-grid reveal"><div className="fh-grid-item"><img src="/assets/farmhouse/photo-1.jpeg" alt="Jade Garden — Exterior &amp; Pool" /><div className="fh-grid-label">Poolside &amp; Exterior</div></div><div className="fh-grid-item"><img src="/assets/farmhouse/photo-2.jpeg" alt="Jade Garden — Grand Staircase" /><div className="fh-grid-label">Grand Staircase</div></div><div className="fh-grid-item"><img src="/assets/farmhouse/photo-4.jpeg" alt="Jade Garden — Lounge Interior" /><div className="fh-grid-label">Luxury Lounge</div></div></div><div className="fh-info-bar reveal"><div className="fh-amenities"><span><i className="fas fa-swimming-pool"></i>{" Pool"}</span><span><i className="fas fa-couch"></i>{" Lounge"}</span><span><i className="fas fa-tree"></i>{" Garden"}</span><span><i className="fas fa-parking"></i>{" Parking"}</span><span><i className="fas fa-music"></i>{" DJ Setup"}</span></div><div className="fh-actions"><a target="_blank" className="btn-line fh-map-btn" href="https://share.google/MWBMm5aTvBN6uk7K6"><i className="fas fa-map-marker-alt"></i>{" View on Map"}</a><a className="btn-fill" href="#contact">Inquire Now</a></div></div></div></div><div className="venue-panel" id="venue-crystal-farms"><div className="fh-showcase"><div className="fh-hero reveal"><img src="/assets/farmhouse/farmhouse_crystal_farms/2_V7_A0170_DUSK_48763000dd.webp" alt="Crystal Farms — Farmhouse Exterior at Dusk" /><div className="fh-hero-overlay"><span className="fh-tag">New Venue</span><h3>Crystal Farms</h3><p><i className="fas fa-map-marker-alt"></i>{" Delhi NCR, India"}</p></div></div><div className="fh-grid reveal"><div className="fh-grid-item"><img src="/assets/farmhouse/farmhouse_crystal_farms/1_H7_A8804_663ae85725.webp" alt="Crystal Farms — Poolside &amp; Lawn View" /><div className="fh-grid-label">Poolside &amp; Lawn</div></div><div className="fh-grid-item"><img src="/assets/farmhouse/farmhouse_crystal_farms/BAR_and_LIVING_AREA_12_163b6c65fc.webp" alt="Crystal Farms — Grand Living Area" /><div className="fh-grid-label">Grand Living Area</div></div><div className="fh-grid-item"><img src="/assets/farmhouse/farmhouse_crystal_farms/BAR_and_LIVING_AREA_2_9a280a970a.webp" alt="Crystal Farms — Premium Bar" /><div className="fh-grid-label">Premium Bar</div></div></div><div className="fh-info-bar reveal"><div className="fh-amenities"><span><i className="fas fa-swimming-pool"></i>{" Pool"}</span><span><i className="fas fa-glass-cheers"></i>{" Bar & Lounge"}</span><span><i className="fas fa-bed"></i>{" Luxury Rooms"}</span><span><i className="fas fa-seedling"></i>{" Garden Lawn"}</span><span><i className="fas fa-concierge-bell"></i>{" Catering Staff"}</span><span><i className="fas fa-snowflake"></i>{" AC Interiors"}</span></div><div className="fh-actions"><a className="btn-fill" href="#contact">Inquire Now</a></div></div></div></div></div></section><section id="explore" className="explore-section sec"><div className="wrap"><div className="sec-head reveal"><span className="label-sm">~ Explore ~</span><h2>{"Plan by "}<i>What &amp; Where</i></h2><p>Every service, in every area we cover — find the page for your celebration.</p></div><div className="explore-grid" data-anim="stagger"><a className="explore-tile" href="/services"><img className="explore-tile-photo" src="/img/own/gallery-5-700.webp" alt="" aria-hidden="true" loading="lazy" /><i className="fas fa-concierge-bell" aria-hidden="true"></i><strong>25</strong><span>Services</span></a><a className="explore-tile" href="/wedding-planner-in"><img className="explore-tile-photo" src="/img/places/udaipur-city-palace-700.webp" alt="" aria-hidden="true" loading="lazy" /><i className="fas fa-map-marker-alt" aria-hidden="true"></i><strong>197</strong><span>Locations</span></a><a className="explore-tile" href="/wedding-themes"><img className="explore-tile-photo" src="/img/decor/mehendi-tents-700.webp" alt="" aria-hidden="true" loading="lazy" /><i className="fas fa-palette" aria-hidden="true"></i><strong>31</strong><span>Themes</span></a><a className="explore-tile" href="/venues"><img className="explore-tile-photo" src="/img/own/crystal-farms-lawn-700.webp" alt="" aria-hidden="true" loading="lazy" /><i className="fas fa-building" aria-hidden="true"></i><strong>2</strong><span>Venues</span></a><a className="explore-tile" href="/guides"><img className="explore-tile-photo" src="/img/own/gallery-4-700.webp" alt="" aria-hidden="true" loading="lazy" /><i className="fas fa-book-open" aria-hidden="true"></i><strong>20</strong><span>Guides</span></a><a className="explore-tile" href="/cost-guide"><img className="explore-tile-photo" src="/img/own/gallery-8-700.webp" alt="" aria-hidden="true" loading="lazy" /><i className="fas fa-rupee-sign" aria-hidden="true"></i><strong>15</strong><span>Cost guides</span></a></div><div className="explore-popular reveal"><span className="explore-popular-label">Popular areas</span><ul className="chip-list"><li><a className="chip" href="/wedding-planner-in/south-delhi">South Delhi</a></li><li><a className="chip" href="/wedding-planner-in/gurgaon">Gurgaon</a></li><li><a className="chip" href="/wedding-planner-in/noida">Noida</a></li><li><a className="chip" href="/wedding-planner-in/dwarka">Dwarka</a></li><li><a className="chip" href="/wedding-planner-in/faridabad">Faridabad</a></li><li><a className="chip" href="/wedding-planner-in/jaipur">Jaipur</a></li><li><a className="chip" href="/wedding-planner-in/udaipur">Udaipur</a></li><li><a className="chip" href="/wedding-planner-in/goa">Goa</a></li></ul></div></div></section><section id="faq" className="faq-section sec"><div className="wrap"><div className="faq-grid"><div className="faq-intro reveal" data-anim="left"><span className="label-sm">~ FAQ ~</span><h2>{"Common "}<i>Questions</i></h2><p>Everything you need to know before planning your dream event with us.</p><div className="faq-deco">🌺</div><figure className="faq-photo"><img src="/img/own/gallery-4-700.webp" alt="A floral arch entrance by Perfecplan" loading="lazy" /></figure></div><div className="faq-list reveal" data-anim="right"><div className="faq-item" id="fq1"><button className="faq-q"><span>How far in advance should I book?</span><i className="fas fa-chevron-down"></i></button><div className="faq-a"><p>3-6 months for large events, 1-2 months for smaller ones. For peak wedding season (Oct-Feb), book 8-12 months ahead.</p></div></div><div className="faq-item" id="fq2"><button className="faq-q"><span>Do you handle destination events?</span><i className="fas fa-chevron-down"></i></button><div className="faq-a"><p>Absolutely! We plan events across India — Jaipur, Udaipur, Goa, Rishikesh and more with our trusted vendor network.</p></div></div><div className="faq-item" id="fq3"><button className="faq-q"><span>What&#x27;s included in your packages?</span><i className="fas fa-chevron-down"></i></button><div className="faq-a"><p>Venue selection, decor, catering, entertainment, photography, guest management, logistics, and day-of coordination — all customizable.</p></div></div><div className="faq-item" id="fq4"><button className="faq-q"><span>Can you work within my budget?</span><i className="fas fa-chevron-down"></i></button><div className="faq-a"><p>Yes! We create extraordinary events at every budget. We discuss openly and maximize impact within your comfort zone.</p></div></div><div className="faq-item" id="fq5"><button className="faq-q"><span>Do you provide catering services?</span><i className="fas fa-chevron-down"></i></button><div className="faq-a"><p>Yes, we are curators and caterers with multi-cuisine menus. We specialize in Indian cuisine and accommodate all dietary needs.</p></div></div><div className="faq-item" id="fq6"><button className="faq-q"><span>What makes Perfecplan different?</span><i className="fas fa-chevron-down"></i></button><div className="faq-a"><p>2nd-generation expertise, deeply personal touch, premium vendor network, and a passion for Indian celebrations that sets us apart.</p></div></div></div></div></div></section><section id="calendly" className="calendly-section sec"><div className="wrap"><div className="sec-head reveal"><span className="label-sm">~ Schedule ~</span><h2>{"Book a Free "}<i>Consultation</i></h2><p>Pick a convenient time for a complimentary 30-minute call</p></div><div className="cal-embed reveal" data-anim="zoom"><iframe src="https://calendly.com/pragati-sharma-perfecplan/30min" width="100%" height="700" frameBorder="0" loading="lazy" title="Schedule consultation"></iframe></div></div></section><section id="contact" className="contact-section sec"><div className="wrap"><div className="contact-layout"><div className="contact-info reveal" data-anim="left"><span className="label-sm">~ Contact ~</span><h2>{"Let's Create Something "}<i>Beautiful</i></h2><p>Reach out and let&#x27;s start planning your perfect event.</p><div className="c-details"><div className="c-row"><div className="c-ico"><i className="fas fa-envelope"></i></div><div><small>Email</small><a href="mailto:pragati.sharma@perfecplan.in">pragati.sharma@perfecplan.in</a></div></div><div className="c-row"><div className="c-ico"><i className="fas fa-phone-alt"></i></div><div><small>Phone</small><a href="tel:+919910947123">+91 99109 47123</a></div></div><div className="c-row"><div className="c-ico"><i className="fas fa-map-marker-alt"></i></div><div><small>Location</small><p>Delhi NCR, India</p></div></div><div className="c-row"><div className="c-ico"><i className="fab fa-instagram"></i></div><div><small>Instagram</small><a target="_blank" href="https://instagram.com/perfecplan.events">@perfecplan.events</a></div></div></div></div><ContactForm /></div></div></section>
+      <ScrollScenes />
+
+      {/* Shaadi season banner: a film that settles into a card as you scroll */}
+      <section id="season" className="sh" data-scene="pin" aria-labelledby="hero-title">
+        <div className="sh-pin">
+          <div className="sh-media">
+            <picture>
+              <source media="(min-aspect-ratio: 1/1)" srcSet="/img/events/season-wide.webp" />
+              <img src="/img/events/season-tall.webp" alt="A bride walks in under a flower-edged canopy at a wedding we planned" fetchPriority="high" />
+            </picture>
+            <video data-film muted loop playsInline preload="none" aria-hidden="true">
+              <source media="(min-aspect-ratio: 1/1)" src="/assets/home/season-wide.mp4" type="video/mp4" />
+              <source src="/assets/home/season-tall.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div className="sh-copy">
+            <h1 id="hero-title" className="at-h1">Book your shaadi for <span className="nw">2026–27</span></h1>
+            <p>Wedding season dates are open across Delhi NCR. Mehendi to reception, planned by one family team.</p>
+            <div className="at-actions">
+              <a className="at-pill at-pill--light" href="#contact">Book your wedding</a>
+              <a className="at-pill at-pill--ghost" href={WA_SEASON} target="_blank" rel="noopener">WhatsApp us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience strip (same figures as the original site) */}
+      <section className="at-proof" aria-label="Perfecplan in numbers">
+        <dl className="at-wrap at-proof-row">
+          <div><dt>Years of experience</dt><dd>15+</dd></div>
+          <div><dt>Celebrations hosted</dt><dd>500+</dd></div>
+          <div><dt>Areas served</dt><dd>197</dd></div>
+          <div><dt>Services</dt><dd>25</dd></div>
+        </dl>
+      </section>
+
+      {/* Namo Book Fest: the full hall pulls back to show the people on stage */}
+      <section id="events" aria-labelledby="namo-title">
+        <div className="nb" data-scene="pin">
+          <div className="nb-pin">
+            <div className="nb-grid">
+              <Photo slug="namo-podium" alt="Yogi Adityanath speaking at the Namo Book Fest" sizes={NB} className="a" />
+              <Photo slug="namo-abe" alt="The former First Lady of Japan speaking at the Abe Memorial Corridor inauguration" sizes={NB} className="b" />
+              <Photo slug="namo-hall-wide" alt="An auditorium in Varanasi filled with students" sizes="100vw" className="hall" />
+              <Photo slug="namo-present" alt="Guests from India and Japan exchange a gift on stage" sizes={NB} className="c" />
+              <Photo slug="vip-modi" alt="Narendra Modi on the LED screen at Rudraksh Convention Centre" sizes={NB} className="d" />
+            </div>
+            <div className="nb-title">
+              <h2 id="namo-title" className="at-h1">Namo Book Fest</h2>
+              <p>Rudraksh Convention Centre, Varanasi. October 2026.</p>
+            </div>
+          </div>
+        </div>
+        <div className="at-sec st-sec">
+          <p className="at-lead at-wrap st-lead">We ran the stage, the guests and the press room.</p>
+          <div className="st" data-scene="pass" tabIndex={0} role="group" aria-label="More from the Namo Book Fest">
+            <div className="st-track">
+              <Photo slug="namo-talk-3" alt="Pragati with a guest at the press wall" ratio="16 / 9" />
+              <Photo slug="namo-talk-1" alt="Pragati with a guest from abroad at the press wall" ratio="9 / 16" />
+              <Photo slug="namo-talk-2" alt="Pragati in conversation with a guest backstage" ratio="16 / 9" />
+              <Film name="namo-band" label="A band performing on stage" ratio="16 / 9" />
+              <Photo slug="namo-performer" alt="A singer and a host on stage" ratio="2 / 3" />
+              <Photo slug="namo-hands" alt="Students with their hands in the air" ratio="3 / 2" />
+              <Photo slug="namo-talk-4" alt="Pragati talking with a young musician" ratio="9 / 16" />
+              <Photo slug="namo-team" alt="The festival team together on stage" ratio="3 / 2" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Premiere Night: a round opening that widens into the stage */}
+      <section aria-labelledby="premiere-title">
+        <div className="pn" data-scene="pin">
+          <div className="pn-pin">
+            <div className="pn-stage">
+              <picture>
+                <source media="(min-aspect-ratio: 1/1)" srcSet="/img/events/prem-stage-1600.webp" />
+                <img src="/img/events/prem-stage-loop.webp" alt="The floral stage at Perfecplan's Premiere Night" loading="lazy" />
+              </picture>
+              <video data-film muted loop playsInline preload="none" aria-hidden="true">
+                <source media="(max-aspect-ratio: 1/1)" src="/assets/home/prem-stage-loop.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="pn-title">
+              <h2 id="premiere-title" className="at-h1">Premiere Night</h2>
+              <p>Our first year, celebrated on 18 December 2026 at Mitron Farms, Chattarpur.</p>
+            </div>
+          </div>
+        </div>
+        <div className="pn-more">
+          <div className="at-wrap pn-cols" data-scene="pass">
+            <div>
+              <Photo slug="prem-founder" alt="Pragati speaking on the floral stage" ratio="2 / 3" sizes={PN} />
+              <Photo slug="prem-wall" alt="Guests at the photo wall" ratio="3 / 2" sizes={PN} />
+            </div>
+            <div>
+              <Photo slug="prem-cake" alt="Cutting the anniversary cake" ratio="3 / 2" sizes={PN} />
+              <Photo slug="prem-singer" alt="A singer with a guitar" ratio="2 / 3" sizes={PN} />
+            </div>
+            <div>
+              <Film name="prem-logo-loop" label="The Perfecplan logo lit on the stage" ratio="2 / 3" />
+              <Photo slug="prem-lights" alt="Guests under fairy lights" ratio="3 / 2" sizes={PN} />
+            </div>
+            <div>
+              <Photo slug="prem-garden" alt="Garden tables before the guests arrive" ratio="3 / 2" sizes={PN} />
+              <Photo slug="prem-host" alt="The host on stage" ratio="2 / 3" sizes={PN} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Everything else we hosted lately, on one turning wheel */}
+      <section className="wh" data-scene="wheel" style={{ '--n': WHEEL.length } as React.CSSProperties} aria-labelledby="wheel-title">
+        <div className="wh-pin">
+          <h2 id="wheel-title" className="at-h2">More this season</h2>
+          <div className="wh-turn">
+            {WHEEL.map(([slug, alt, title, text], i) => (
+              <figure key={slug} className={`wh-card${i === 0 ? ' is-on' : ''}`} style={{ '--i': i } as React.CSSProperties}>
+                <Photo slug={slug} alt={alt} sizes="(min-width: 900px) 340px, 64vw" />
+                <figcaption><strong>{title}</strong>{text}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="at-sec" style={{ paddingTop: 0 }} aria-labelledby="services-title">
+        <div className="at-wrap">
+          <div className="at-head">
+            <h2 id="services-title" className="at-h2">Every function, one team</h2>
+            <Link className="at-link" href="/services">All 25 services</Link>
+          </div>
+          <div className="at-rail">
+            {SERVICES.map(s => (
+              <Link key={s.href} href={s.href} className="at-card">
+                <Slides pics={s.pics} sizes="(min-width: 900px) 30vw, 74vw" />
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Packages */}
+      <section id="packages" className="at-sec at-sec--stone" aria-labelledby="plans-title">
+        <div className="at-wrap">
+          <div className="at-center" style={{ marginBottom: 36 }}>
+            <h2 id="plans-title" className="at-h2">Three ways to plan</h2>
+            <p className="at-lead">Sized by guest count. Every part can be added or left out.</p>
+          </div>
+          <div className="at-plans">
+            {PLANS.map(p => (
+              <article key={p.title} className="at-plan">
+                <img src={p.img} srcSet={srcSet(p.img)} sizes="(min-width: 900px) 30vw, 100vw" alt="" loading="lazy" />
+                <div className="at-plan-body">
+                  <h3 className="at-h3">{p.title}</h3>
+                  <p className="at-guests">{p.guests}</p>
+                  <ul>{p.items.map(i => <li key={i}>{i}</li>)}</ul>
+                  <a className="at-link" href="#contact">Get a quote</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Venues */}
+      <section id="farmhouse" className="at-sec" style={{ paddingBottom: 8 }} aria-label="Our venues">
+        <div className="at-tiles">
+          <div className="at-tile">
+            <h2 className="at-h3">Jade Garden</h2>
+            <p className="at-lead">A poolside farmhouse for evening functions.</p>
+            <Link className="at-link" href="/venues/jade-garden">See Jade Garden</Link>
+            <Slides
+              sizes="(min-width: 900px) 45vw, 90vw"
+              caption="Pool, lawn and lights"
+              pics={[
+                pic('/img/own/jade-garden-pool-night-700.webp', 'Jade Garden pool lit at night'),
+                pic('/img/own/jade-garden-exterior-700.webp', 'Jade Garden from the lawn'),
+              ]}
+            />
+          </div>
+          <div className="at-tile at-tile--dark">
+            <h2 className="at-h3">Crystal Farms</h2>
+            <p className="at-lead">Lawn, pool, lounge and rooms in one estate.</p>
+            <Link className="at-link" href="/venues/crystal-farms">See Crystal Farms</Link>
+            <Slides
+              sizes="(min-width: 900px) 45vw, 90vw"
+              caption="Pool, lawn, lounge and rooms"
+              pics={[
+                pic('/img/own/crystal-farms-dusk-700.webp', 'Crystal Farms house at dusk'),
+                pic('/img/own/crystal-farms-pool-700.webp', 'Crystal Farms pool'),
+                pic('/img/own/crystal-farms-lawn-700.webp', 'Crystal Farms lawn'),
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Explore */}
+      <section id="explore" className="at-sec" aria-labelledby="explore-title">
+        <div className="at-wrap">
+          <div className="at-head">
+            <h2 id="explore-title" className="at-h2">Plan with us</h2>
+          </div>
+          <div className="at-explore">
+            {EXPLORE.map(e => (
+              <Link key={e.href} href={e.href} className="at-ex">
+                <img src={e.img} srcSet={srcSet(e.img)} sizes="(min-width: 900px) 520px, 100vw" alt="" loading="lazy" />
+                <span className="at-ex-copy">
+                  <strong>{e.title}</strong>
+                  <span>{e.note}</span>
+                  <span className="at-ex-more"><span>{e.text}</span></span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="at-areas">
+            <span>Popular in Delhi NCR:</span>
+            {AREAS.map(([slug, name]) => (
+              <Link key={slug} href={`/wedding-planner-in/${slug}`}>{name}</Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="at-sec at-sec--stone" aria-labelledby="faq-title">
+        <div className="at-wrap at-faq">
+          <div>
+            <h2 id="faq-title" className="at-h2">Questions couples ask</h2>
+            <p className="at-lead" style={{ marginTop: 14 }}>Anything else, ask on the first call.</p>
+          </div>
+          <div>
+            {FAQ.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="at-sec" aria-labelledby="contact-title">
+        <div className="at-wrap">
+          <div className="at-center at-founder">
+            <img src="/img/own/founder-700.webp" alt="Pragati Sharma, founder of Perfecplan" loading="lazy" />
+            <h2 id="contact-title" className="at-h2" style={{ maxWidth: '16ch' }}>
+              Start with a <span style={{ whiteSpace: 'nowrap' }}>30-minute</span> call with Pragati
+            </h2>
+            <p className="at-lead">Bring your date, guest count and budget. Leave with a plan.</p>
+            <div className="at-contact-meta">
+              <a href={PHONE_LINK}>{PHONE}</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram @events_perfectplan</a>
+              <a href={FOUNDER_INSTAGRAM_URL} target="_blank" rel="noopener">Pragati on Instagram</a>
+            </div>
+          </div>
+          <div className="at-contact" id="calendly">
+            <div className="at-contact-col">
+              <h3>Choose a time</h3>
+              <iframe src={CALENDLY_URL} loading="lazy" title="Book a 30-minute call" />
+            </div>
+            <div className="at-contact-col">
+              <h3>Or send a message</h3>
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

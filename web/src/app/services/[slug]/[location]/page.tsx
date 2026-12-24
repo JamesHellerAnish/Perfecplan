@@ -9,6 +9,7 @@ import { SITE_URL, OG_IMAGE } from '@/lib/config'
 import { SERVICES, getServiceBySlug, getServiceFAQs } from '@/lib/constants/services'
 import { ALL_LOCATIONS, getLocationBySlug, getNearbyLocations, getLocationFullName } from '@/lib/constants/locations'
 import { LOCATION_PHOTOS } from '@/lib/constants/placePhotos'
+import { VENUE_PHOTOS } from '@/lib/constants/venuePhotos'
 import { nextAfter } from '@/lib/related'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { PageHero, HERITAGE_STATS } from '@/components/seo/PageHero'
@@ -80,7 +81,8 @@ export default async function ServiceLocationPage({ params }: Props) {
 
   const fullName = getLocationFullName(loc)
   const faqs = getServiceFAQs(service, fullName)
-  const photos = LOCATION_PHOTOS[loc.slug] ?? []
+  const venues = VENUE_PHOTOS[loc.slug]
+  const photos = venues ?? LOCATION_PHOTOS[loc.slug] ?? []
   const shortLower = service.shortName.toLowerCase()
 
   // Same service, next locations in the list
@@ -130,7 +132,7 @@ export default async function ServiceLocationPage({ params }: Props) {
             )}
           </div>
 
-          <PlacePhotos ids={photos} city={photos.some(p => p.includes(loc.slug)) ? loc.name : loc.city} />
+          <PlacePhotos ids={photos} city={venues || photos.some(p => p.includes(loc.slug)) ? loc.name : loc.city} />
 
           <Highlights
             title={<>Why hire Perfecplan in {loc.name}?</>}

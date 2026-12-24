@@ -11,6 +11,7 @@ import { nextAfter } from '@/lib/related'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { FAQSection } from '@/components/seo/FAQSection'
 import { CTABanner } from '@/components/seo/CTABanner'
+import { servicePhoto } from '@/lib/constants/venuePhotos'
 import { PageHero } from '@/components/seo/PageHero'
 import { Highlights } from '@/components/seo/Highlights'
 import { LocationDirectory } from '@/components/seo/LocationDirectory'
@@ -59,6 +60,7 @@ export default async function ServicePage({ params }: Props) {
       <FAQPageJsonLd faqs={faqs} />
 
       <PageHero
+        photo={servicePhoto(slug)}
         breadcrumbs={
           <Breadcrumbs items={[
             { label: 'Services', href: '/services' },

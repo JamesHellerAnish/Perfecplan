@@ -58,7 +58,7 @@ A static export cannot run Next.js route handlers, so
 [public/send-mail.php](public/send-mail.php), which runs on Hostinger's PHP
 runtime and returns `{ status, message }`.
 
-The handler mails `pragati.sharma@perfecplan.in` via PHP `mail()` and also
+The handler mails `pragati.sharma@perfectplan.co.in` via PHP `mail()` and also
 appends every lead to `leads_backup.json` one directory **above** `public_html`,
 so a mail failure never loses an inquiry. If that parent directory is not
 writable it falls back to `public_html` — where `.htaccess` denies access to it.

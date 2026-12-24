@@ -92,7 +92,7 @@ export default async function OpengraphImage() {
             color: '#E8C96A',
           }}
         >
-          perfecplan.in
+          perfectplan.co.in
         </div>
       </div>
     ),

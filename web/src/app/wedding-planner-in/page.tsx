@@ -17,6 +17,7 @@ export default function LocationsIndex() {
   return (
     <>
       <PageHero
+        photo="venues/lutyens"
         chip="Our locations"
         title={<>Wedding Planner in <em>Your City</em></>}
         lead={`Serving ${ALL_LOCATIONS.length} areas across Delhi NCR and India's favourite destination-wedding cities.`}

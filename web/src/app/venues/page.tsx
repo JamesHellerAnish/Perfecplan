@@ -17,6 +17,7 @@ export default function VenuesIndex() {
   return (
     <>
       <PageHero
+        photo="venues/farmhouse"
         chip="Exclusive venues"
         title={<>Our Associated <em>Venues</em></>}
         lead="Handpicked luxury farmhouses and event spaces for your celebrations in Delhi NCR."
