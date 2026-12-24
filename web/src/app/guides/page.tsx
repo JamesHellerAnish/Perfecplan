@@ -17,6 +17,7 @@ export default function GuidesIndex() {
   return (
     <>
       <PageHero
+        photo="events/wed-stage"
         chip="Planning guides"
         title={<>Wedding &amp; Event <em>Guides</em></>}
         lead="Expert guides from 15+ years of real event planning in Delhi NCR."

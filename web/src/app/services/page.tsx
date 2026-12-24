@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/config'
 import { SERVICES } from '@/lib/constants/services'
+import { photoBase, servicePhoto } from '@/lib/constants/venuePhotos'
 import { PageHero } from '@/components/seo/PageHero'
 
 export const metadata: Metadata = {
@@ -27,13 +28,14 @@ export default function ServicesIndex() {
           <div className="hub-grid" data-anim="stagger">
             {SERVICES.map(service => (
               <Link key={service.slug} href={`/services/${service.slug}`} className="hub-card">
-                <span className="hub-card-ico" aria-hidden="true"><i className={service.icon} /></span>
+                <img className="hub-card-pic" src={`${photoBase(servicePhoto(service.slug))}-700.webp`} alt="" loading="lazy" />
                 <h2>{service.name}</h2>
                 <p>{service.description}</p>
                 <span className="hub-card-go" aria-hidden="true">Explore <i className="fas fa-arrow-right" /></span>
               </Link>
             ))}
           </div>
+          <p className="at-pic-note">Pictures are from our own events or are AI-generated concepts.</p>
         </div>
       </section>
     </>

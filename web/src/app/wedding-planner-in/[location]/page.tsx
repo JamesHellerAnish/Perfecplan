@@ -16,6 +16,7 @@ import { PlacePhotos } from '@/components/seo/PlacePhotos'
 import { Highlights } from '@/components/seo/Highlights'
 import { RelatedLinks } from '@/components/seo/RelatedLinks'
 import { LOCATION_PHOTOS } from '@/lib/constants/placePhotos'
+import { VENUE_PHOTOS } from '@/lib/constants/venuePhotos'
 import { nextAfter } from '@/lib/related'
 import { LocalBusinessJsonLd, FAQPageJsonLd } from '@/components/seo/JsonLd'
 
@@ -52,7 +53,8 @@ export default async function LocationPage({ params }: Props) {
 
   const fullName = getLocationFullName(loc)
   const faqs = getLocationFAQs(loc)
-  const photos = LOCATION_PHOTOS[loc.slug] ?? []
+  const venues = VENUE_PHOTOS[loc.slug]
+  const photos = venues ?? LOCATION_PHOTOS[loc.slug] ?? []
   const network = loc.region === 'Delhi NCR' ? 'Delhi NCR' : loc.state
 
   // Next locations in the list
@@ -102,7 +104,7 @@ export default async function LocationPage({ params }: Props) {
             )}
           </div>
 
-          <PlacePhotos ids={photos} city={photos.some(p => p.includes(loc.slug)) ? loc.name : loc.city} />
+          <PlacePhotos ids={photos} city={venues || photos.some(p => p.includes(loc.slug)) ? loc.name : loc.city} />
 
           <Highlights
             title={<>Why choose Perfecplan in {loc.name}?</>}

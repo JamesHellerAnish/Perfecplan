@@ -17,6 +17,7 @@ export default function CostGuideIndex() {
   return (
     <>
       <PageHero
+        photo="events/gala-hall"
         chip="Pricing guides"
         title={<>Event <em>Cost Guides</em> — Delhi NCR 2026</>}
         lead="Transparent pricing from real market rates. Know your budget before you plan."

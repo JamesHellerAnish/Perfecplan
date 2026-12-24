@@ -3,6 +3,7 @@
  * title, lead, an optional place photo and a row of facts.
  */
 import type { ReactNode } from 'react'
+import { isConcept, photoBase } from '@/lib/constants/venuePhotos'
 
 interface Props {
   chip: ReactNode
@@ -10,7 +11,7 @@ interface Props {
   lead?: ReactNode
   /** rendered before the chip (usually <Breadcrumbs/>) */
   breadcrumbs?: ReactNode
-  /** place photo id (see constants/placePhotos), shown under the lead */
+  /** photo id (constants/venuePhotos or placePhotos), shown under the lead */
   photo?: string
   /** facts row under the photo, e.g. HERITAGE_STATS */
   stats?: Stat[]
@@ -27,14 +28,17 @@ export function PageHero({ chip, title, lead, breadcrumbs, photo, stats, childre
         {lead && <p className="page-hero-lead">{lead}</p>}
         {children}
         {photo && (
-          <img
-            className="at-phero-photo"
-            src={`/img/places/${photo}-1600.webp`}
-            srcSet={`/img/places/${photo}-700.webp 700w, /img/places/${photo}-1600.webp 1600w`}
-            sizes="(min-width: 900px) 90vw, 100vw"
-            alt=""
-            fetchPriority="high"
-          />
+          <figure className="at-phero-fig">
+            <img
+              className="at-phero-photo"
+              src={`${photoBase(photo)}-1600.webp`}
+              srcSet={`${photoBase(photo)}-700.webp 700w, ${photoBase(photo)}-1600.webp 1600w`}
+              sizes="(min-width: 900px) 90vw, 100vw"
+              alt=""
+              fetchPriority="high"
+            />
+            {isConcept(photo) && <figcaption>AI-generated concept of the setting, not a specific venue</figcaption>}
+          </figure>
         )}
         {stats && <StatsRow stats={stats} />}
       </div>

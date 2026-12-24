@@ -3,7 +3,8 @@
 /**
  * Site-wide client behaviour for the Atelier design.
  *
- * The redesign keeps motion to the hover slides in CSS, so the old preloader,
+ * Motion lives in the hover slides (CSS) and the homepage scenes
+ * (ScrollScenes.tsx), so the old preloader,
  * floating petals, scroll reveal and count-ups are gone. Kept from the original:
  * the phone menu, scroll progress, back-to-top and the nav's scrolled state;
  * new: waking slider photos.

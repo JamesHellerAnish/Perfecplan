@@ -310,3 +310,17 @@ Each phase is its own commit, so any step can be reverted alone.
 - Section backgrounds use the original site's pink gradients again (ivory to blush), not plain white.
 - Namo interview photos are shown whole, never cropped.
 - The cover now shows a collage of the fest's important guests (Narendra Modi on the Rudraksh LED screen, Yogi Adityanath, the First Lady of Japan, and Pragati with guests) in place of the venue photo.
+
+### 25 December 2026: shaadi season, recent events, Delhi venues
+
+- The banner now asks for shaadi 2026–27 bookings, over a graded film from real events. The guests' collage moved into the Namo section.
+- Homepage scroll scenes (`web/src/components/ScrollScenes.tsx`, styles at the end of `atelier.css`):
+  - banner film settles into a card
+  - Namo: the full hall pulls back into a grid, then a swipeable strip of uncropped photos
+  - Premiere Night (18 December, now in the past tense): a round opening widens into the stage, then drifting photo columns
+  - wedding, haldi, mehendi, VIP wedding and Diwali share one turning wheel
+  - with reduced motion or no JavaScript, everything is laid out plainly
+- Event pictures and films use the Drift & Grow grade. `tools/media.py` exports them; ids are listed there.
+- All 99 Delhi areas, plus the Gurgaon and Noida pages, show banquet looks instead of monuments (`venuePhotos.ts`). They are AI-generated concepts, labelled as such, never named venues. Each area also has one real photo from our events.
+- Each of the 25 services has its own picture. Index pages have hero photos.
+- Still to do: other NCR areas and destinations keep their place photos.
